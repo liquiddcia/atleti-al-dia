@@ -96,6 +96,9 @@ def ficha(datos, salida, W=1920, H=1272):
             for a, b in zip(lista, lista[1:]):
                 hueco = (a[0] + a[1] / 2 + 24) - (b[0] - b[1] / 2)
                 if hueco > 0: a[0] -= hueco / 2; b[0] += hueco / 2
+            if lista and lista[0][0] - lista[0][1] / 2 < tx0 - 40:   # que no pise los escudos
+                dx = tx0 - 40 - (lista[0][0] - lista[0][1] / 2)
+                for e in lista: e[0] += dx
         for x, _, t, y in lista:
             d.text((x, y), t, font=F(28), fill=BLANCO, anchor="mm")
     # campo con los onces
