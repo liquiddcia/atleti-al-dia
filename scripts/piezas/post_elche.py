@@ -60,10 +60,10 @@ for k, (n, t) in enumerate((("64'", "Koke salva bajo palos tras una mala salida 
 im.convert("RGB").save(OUT + "05_sufrir.png")
 
 # 06 lo que viene
-im, d = base("AHORA, EL BARÇA", "Miércoles · sin Pubill")
-esc(im, ATM, 500, 620, 400); esc(im, ESC + "barcelona.png", 1420, 620, 400); d = ImageDraw.Draw(im)
+im, d = base("AHORA, EL BARÇA", "Miércoles · en el Camp Nou · sin Pubill")
+esc(im, ESC + "barcelona.png", 500, 620, 400); esc(im, ATM, 1420, 620, 400); d = ImageDraw.Draw(im)
 d.text((960, 620), "VS", font=F(170), fill=BLANCO, anchor="mm")
-for k, t in enumerate(("34 puntos tras sumar en Elche", "Pubill, sancionado por acumulación")):
+for k, t in enumerate(("El Atleti viaja a Barcelona", "Pubill, sancionado por acumulación")):
     w = d.textlength(t, font=F(54)); y = 960 + k * 125
     d.rounded_rectangle([960 - w / 2 - 40, y - 52, 960 + w / 2 + 40, y + 52], 24, fill=ROJO if k == 0 else CARD)
     d.text((960, y), t, font=F(54), fill=BLANCO, anchor="mm")
