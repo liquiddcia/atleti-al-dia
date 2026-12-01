@@ -7,6 +7,7 @@ FCB = ESC + "barcelona.png"; AZUL = (40, 70, 170)
 
 def cara(im, ruta, cx, base_y, alto, glow):
     j = Image.open(ruta).convert("RGBA"); j = j.resize((round(j.width * alto / j.height), alto), Image.LANCZOS)
+    a_ = j.getchannel("A"); j = ImageEnhance.Brightness(ImageEnhance.Contrast(j.convert("RGB")).enhance(1.12)).enhance(1.12).filter(ImageFilter.UnsharpMask(2, 80)).convert("RGBA"); j.putalpha(a_)
     aa = np.asarray(j.getchannel("A"), dtype=np.float32); n = int(alto * 0.2)
     aa[-n:] *= np.linspace(1, 0, n)[:, None]; j.putalpha(Image.fromarray(aa.astype(np.uint8)))
     h = Image.new("RGBA", im.size, (0, 0, 0, 0)); ImageDraw.Draw(h).ellipse([cx - 330, base_y - alto, cx + 330, base_y - alto * 0.1], fill=glow + (120,))
@@ -54,14 +55,15 @@ im.convert("RGB").save(OUT + "03_forma.png")
 
 # 04 Flick vs Simeone
 im, d = base("FLICK VS SIMEONE", "El 12.º duelo en menos de dos años")
-cara(im, REC + "flick.png", 330, H, 620, AZUL); cara(im, REC + "simeone.png", 1600, H, 740, ROJO); d = ImageDraw.Draw(im)
+cara(im, REC + "flick.png", 330, 1110, 740, AZUL); cara(im, REC + "simeone.png", 1600, 1110, 660, ROJO); d = ImageDraw.Draw(im)
 for k, (n, t, col) in enumerate((("7", "victorias del Barça", BLANCO), ("1", "empate", BLANCO), ("3", "victorias del Atleti", AMARILLO))):
-    y = 360 + k * 215
-    d.rounded_rectangle([640, y, 1280, y + 185], 26, fill=CARD, outline=ROJO if k == 2 else (120, 128, 150), width=4)
-    d.text((730, y + 92), n, font=F(110), fill=col, anchor="mm")
-    d.text((810, y + 92), t, font=ajustar(d, t, 48, 440), fill=BLANCO, anchor="lm")
+    y = 330 + k * 230
+    d.rounded_rectangle([680, y, 1200, y + 200], 26, fill=CARD, outline=ROJO if k == 2 else (120, 128, 150), width=4)
+    d.text((765, y + 100), n, font=F(110), fill=col, anchor="mm")
+    d.text((840, y + 100), t, font=ajustar(d, t, 48, 340), fill=BLANCO, anchor="lm")
+d.text((330, 1180), "FLICK", font=F(60), fill=BLANCO, anchor="mm"); d.text((1600, 1180), "SIMEONE", font=F(60), fill=BLANCO, anchor="mm")
 t = "Pero el Atleti le eliminó en Champions y en Copa"; w = d.textlength(t, font=F(44))
-d.rounded_rectangle([960 - w / 2 - 30, 1030, 960 + w / 2 + 30, 1120], 22, fill=ROJO); d.text((960, 1075), t, font=F(44), fill=BLANCO, anchor="mm")
+d.rounded_rectangle([960 - w / 2 - 30, 1020, 960 + w / 2 + 30, 1100], 22, fill=ROJO); d.text((960, 1060), t, font=F(44), fill=BLANCO, anchor="mm")
 im.convert("RGB").save(OUT + "04_flick_simeone.png")
 
 # 05 cara a cara
@@ -77,14 +79,13 @@ im.convert("RGB").save(OUT + "05_cara.png")
 
 # 06 duelo
 im, d = base("EL DUELO", "Raphinha vs Julián · LaLiga")
-esc(im, FCB, 420, 700, 460); jugador(im, REC + "julian.png", 1500, 900, ROJO); d = ImageDraw.Draw(im)
-d.text((420, 1010), "RAPHINHA", font=F(70), fill=BLANCO, anchor="mm")
+jugador(im, REC + "raphinha.png", 340, 860, AZUL); jugador(im, REC + "julian.png", 1590, 860, ROJO); d = ImageDraw.Draw(im)
 for k, (a, t, b) in enumerate((("18", "Goles", "2"), ("3", "Asistencias", "4"), ("13", "Partidos", "10"))):
-    y = 430 + k * 220
-    d.rounded_rectangle([700, y, 1220, y + 180], 26, fill=CARD, outline=ROJO, width=4)
-    d.text((780, y + 90), a, font=F(90), fill=AMARILLO if int(a) > int(b) else BLANCO, anchor="mm")
-    d.text((1140, y + 90), b, font=F(90), fill=AMARILLO if int(b) > int(a) else BLANCO, anchor="mm")
-    d.text((960, y + 90), t, font=F(40, False), fill=GRIS, anchor="mm")
+    y = 400 + k * 230
+    d.rounded_rectangle([680, y, 1240, y + 190], 26, fill=CARD, outline=ROJO, width=4)
+    d.text((770, y + 95), a, font=F(90), fill=AMARILLO if int(a) > int(b) else BLANCO, anchor="mm")
+    d.text((1150, y + 95), b, font=F(90), fill=AMARILLO if int(b) > int(a) else BLANCO, anchor="mm")
+    d.text((960, y + 95), t, font=F(40, False), fill=GRIS, anchor="mm")
 im.convert("RGB").save(OUT + "06_duelo.png")
 
 # 07 / 08 onces
@@ -104,7 +105,7 @@ def once(nombre, sub, lineas, archivo, dudas=()):
         d.text((1790 - 25, 352 + k * 80), t, font=F(40), fill=AMARILLO, anchor="rm")
     im.convert("RGB").save(OUT + archivo)
 once("EL POSIBLE ONCE", "Atlético · 4-2-3-1", [["Julián"], ["Baena", "Kang-In Lee", "Giuliano"], ["Hjulmand", "Johnny"], ["Grimaldo", "Hancko", "Le Normand", "Llorente"], ["Oblak"]], "07_once.png", ("Pubill, sancionado",))
-once("EL ONCE DEL BARÇA", "Probable · 4-3-3", [["Gordon", "Raphinha", "Yamal"], ["Pedri", "Olmo", "Rodri"], ["Cancelo", "Cubarsí", "Martín", "Eric"], ["García"]], "08_once_barca.png", ("Rodri, ex del Atleti",))
+once("EL ONCE DEL BARÇA", "Probable · 4-3-3", [["Gordon", "Raphinha", "Yamal"], ["Pedri", "Olmo", "Rodri"], ["Cancelo", "Cubarsí", "Martín", "Eric"], ["García"]], "08_once_barca.png")
 
 # 09 Simeone dice
 im, d = base("HABLA SIMEONE", "Rueda de prensa")
