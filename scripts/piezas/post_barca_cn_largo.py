@@ -8,7 +8,7 @@ FCB = ESC + "barcelona.png"
 # 07 números del partido
 im, d = base("EL PARTIDO EN NÚMEROS", "Barcelona · Atlético")
 esc(im, FCB, 560, 330, 120); esc(im, ATM, 1360, 330, 120); d = ImageDraw.Draw(im)
-filas = (("Goles esperados", "2,2", "0,42"), ("Pases completados", "549", "382"), ("Ataques", "108", "65"),
+filas = (("Posesión", "57%", "43%"), ("Pases completados", "549", "382"), ("Ataques", "108", "65"),
          ("Grandes ocasiones", "6", "1"), ("Intercepciones", "6", "15"), ("Duelos ganados", "49", "51"))
 for k, (n, a, b) in enumerate(filas):
     y = 430 + k * 128

@@ -24,7 +24,7 @@ fp.ficha({"fecha": "2 dic 2026", "jornada": "LaLiga · Jornada 15", "estadio": "
 # 02 goles
 im, d = base("LOS GOLES", "Dos golpes del Barça y uno tardío")
 goles = (("27'", FCB, "Raphinha", "Penalti de Koke sobre Yamal"), ("50'", FCB, "Yamal", "Asistencia de Olmo · al primer toque"),
-         ("88'", ATM, "Jonathan David", "Pase de Julián · el VAR lo da"))
+         ("88'", ATM, "Jonathan David", "Pase de Julián · punterazo a la escuadra"))
 for k, (mn, e_, txt, sub) in enumerate(goles):
     y = 330 + k * 250
     atm = e_ == ATM
@@ -38,7 +38,7 @@ im.convert("RGB").save(OUT + "02_goles.png")
 # 03 Oblak
 im, d = base("OBLAK SOSTUVO AL ATLETI", "El Barça pudo hacer más")
 jugador(im, REC + "oblak.png", 1460, 960, ROJO); d = ImageDraw.Draw(im)
-tarjetas(d, 110, [("5", "paradas en el partido"), ("63'", "doble parada a Raphinha y Gordon"), ("2,2", "goles esperados del Barça")], ancho=1000, y0=340, alto=200, paso=260)
+tarjetas(d, 110, [("5", "paradas en el partido"), ("63'", "doble parada a Raphinha y Gordon"), ("13", "remates del Barça, 7 a puerta")], ancho=1000, y0=340, alto=200, paso=260)
 im.convert("RGB").save(OUT + "03_oblak.png")
 
 # 04 ocasiones
