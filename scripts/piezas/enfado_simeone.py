@@ -68,4 +68,15 @@ borde(d, (PW / 2, 1520), "CON EL CHOLO", F(118), AMARILLO, 12)
 t = "Sus palabras molestan al club"; w = d.textlength(t, font=F(46))
 d.rounded_rectangle([PW / 2 - w / 2 - 36, 1640, PW / 2 + w / 2 + 36, 1720], 22, fill=(0, 0, 0, 215)); d.text((PW / 2, 1680), t, font=F(46), fill=BLANCO, anchor="mm")
 logo(p, PW / 2, 1780, 80)
-p.convert("RGB").save(OUT + "00_portada.jpg", quality=92); p.convert("RGB").save(R + "entregas/miniatura-enfado-simeone.jpg", quality=92)
+# portada: la sustituye la imagen del usuario
+
+# 045 ultimátum (añadido): título o despido
+im, d = base("TÍTULO O DESPIDO", "El futuro del Cholo, en el aire")
+jugador(im, REC + "simeone.png", 1480, 960, ROJO); d = ImageDraw.Draw(im)
+d.rounded_rectangle([110, 380, 1180, 640], 30, fill=ROJO)
+d.text((645, 470), "Si no gana un título", font=F(76), fill=BLANCO, anchor="mm")
+d.text((645, 565), "esta temporada…", font=F(62, False), fill=BLANCO, anchor="mm")
+d.rounded_rectangle([110, 700, 1180, 900], 30, fill=CARD, outline=AMARILLO, width=6)
+d.text((645, 800), "SERÁ DESPEDIDO", font=F(96), fill=AMARILLO, anchor="mm")
+d.text((645, 1010), "Según Fabrizio Romano", font=F(48, False), fill=GRIS, anchor="mm")
+im.convert("RGB").save(OUT + "045_ultimatum.png")

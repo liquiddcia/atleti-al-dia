@@ -1,11 +1,11 @@
 {
   "titular": [
-    "ENFADO",
-    "CON EL CHOLO"
+    "DIRECTIVA ENFADADA",
+    "CON SIMEONE"
   ],
   "frases": [
     {
-      "hablado": "Enfado en el Atlético con Simeone. Sus palabras tras perder en el Camp Nou no han gustado nada en el club.",
+      "hablado": "La directiva del Atlético, enfadada con Simeone. Sus palabras tras perder en el Camp Nou no han gustado nada en el club.",
       "subtitulo": ""
     },
     {
@@ -22,6 +22,10 @@
     },
     {
       "hablado": "Kiko Narváez no lo comparte: cree que sus palabras están fuera de lugar, porque el equipo compitió bien en Barcelona y, con estos fichajes, está más cerca que nunca.",
+      "subtitulo": ""
+    },
+    {
+      "hablado": "Y ojo, porque según Fabrizio Romano, si el Cholo no gana un título esta temporada, será despedido.",
       "subtitulo": ""
     },
     {
@@ -56,6 +60,11 @@
       },
       {
         "ruta": "videos/imagenes/enfado-simeone/04_kiko.png",
+        "completa": true,
+        "frases": 1
+      },
+      {
+        "ruta": "videos/imagenes/enfado-simeone/045_ultimatum.png",
         "completa": true,
         "frases": 1
       },
