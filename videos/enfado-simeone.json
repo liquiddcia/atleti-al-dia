@@ -1,0 +1,69 @@
+{
+  "titular": [
+    "ENFADO",
+    "CON EL CHOLO"
+  ],
+  "frases": [
+    {
+      "hablado": "Enfado en el Atlético con Simeone. Sus palabras tras perder en el Camp Nou no han gustado nada en el club.",
+      "subtitulo": ""
+    },
+    {
+      "hablado": "El Cholo dijo que el equipo todavía tiene que mejorar para competir de tú a tú con el Barça, y que no estaban tan cerca como se pensaba.",
+      "subtitulo": ""
+    },
+    {
+      "hablado": "En la directiva lo ven como una falta de respeto al club, a los jugadores y a la afición. Recuerdan el esfuerzo económico en fichajes como Cuti Romero, Grimaldo, Kang In Li, Jonathan David o Hjulmand, y que la temporada pasada el Atleti eliminó al Barça en Copa y en Champions.",
+      "subtitulo": ""
+    },
+    {
+      "hablado": "Simeone se ha explicado: quería ser realista. Contra estos rivales se puede competir en una eliminatoria, pero en Liga la distancia engaña. Y recuerda que el equipo va a un ritmo de ochenta y seis puntos.",
+      "subtitulo": ""
+    },
+    {
+      "hablado": "Kiko Narváez no lo comparte: cree que sus palabras están fuera de lugar, porque el equipo compitió bien en Barcelona y, con estos fichajes, está más cerca que nunca.",
+      "subtitulo": ""
+    },
+    {
+      "hablado": "¿Tiene razón el Cholo o se equivocó con su mensaje? Os leo en comentarios. Esto es Diario Colchonero.",
+      "subtitulo": ""
+    }
+  ],
+  "imagen": {
+    "tipo": "foto",
+    "grande": true,
+    "ruta": "videos/imagenes/enfado-simeone/01_rueda.png"
+  },
+  "portada": "videos/imagenes/enfado-simeone/00_portada.jpg",
+  "suscribete": "medio",
+  "hueco": 0.1,
+  "plato": {
+    "paneles": [
+      {
+        "ruta": "videos/imagenes/enfado-simeone/01_rueda.png",
+        "completa": true,
+        "frases": 2
+      },
+      {
+        "ruta": "videos/imagenes/enfado-simeone/02_club.png",
+        "completa": true,
+        "frases": 1
+      },
+      {
+        "ruta": "videos/imagenes/enfado-simeone/03_cholo.png",
+        "completa": true,
+        "frases": 1
+      },
+      {
+        "ruta": "videos/imagenes/enfado-simeone/04_kiko.png",
+        "completa": true,
+        "frases": 1
+      },
+      {
+        "ruta": "videos/imagenes/enfado-simeone/05_pregunta.png",
+        "completa": true,
+        "frases": 1
+      }
+    ]
+  }
+}
