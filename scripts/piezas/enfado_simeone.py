@@ -78,5 +78,5 @@ d.text((645, 470), "Si no gana un título", font=F(76), fill=BLANCO, anchor="mm"
 d.text((645, 565), "esta temporada…", font=F(62, False), fill=BLANCO, anchor="mm")
 d.rounded_rectangle([110, 700, 1180, 900], 30, fill=CARD, outline=AMARILLO, width=6)
 d.text((645, 800), "SERÁ DESPEDIDO", font=F(96), fill=AMARILLO, anchor="mm")
-d.text((645, 1010), "Según Fabrizio Romano", font=F(48, False), fill=GRIS, anchor="mm")
+d.text((645, 1010), "Según Fabrizio Fauno", font=F(48, False), fill=GRIS, anchor="mm")
 im.convert("RGB").save(OUT + "045_ultimatum.png")
