@@ -160,4 +160,4 @@ borde(d, (PW / 2, 1330), "EL CHOLO", F(160), BLANCO, 13)
 borde(d, (PW / 2, 1500), "ESTALLA", F(190), (255, 70, 60), 14)
 borde(d, (PW / 2, 1650), "Y AHORA, EL BETIS", F(86), AMARILLO, 10)
 logo(p, PW / 2, 1800, 80)
-p.convert("RGB").save(OUT + "00_portada.jpg", quality=93); p.convert("RGB").save(R + "entregas/miniatura-previa-betis.jpg", quality=93)
+# portada: la sustituye la imagen del usuario
