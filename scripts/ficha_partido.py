@@ -19,7 +19,9 @@ OSCURO, TARJETA, VERDE = (14, 16, 34), (30, 34, 58), (40, 170, 90)
 def F(t, n=True): return v.fuente(t, negrita=n)
 
 def _escudo(im, ruta, cx, cy, alto):
-    e = Image.open(ruta).convert("RGBA"); e.thumbnail((alto, alto), Image.LANCZOS)
+    e = Image.open(ruta).convert("RGBA"); e = e.crop(e.getbbox() or (0, 0, e.width, e.height))
+    # Todos los escudos a la misma altura (con tope de ancho para los muy anchos)
+    s = min(alto / e.height, alto * 1.3 / e.width); e = e.resize((max(1, round(e.width * s)), max(1, round(e.height * s))), Image.LANCZOS)
     im.alpha_composite(e, (int(cx - e.width / 2), int(cy - e.height / 2)))
 
 def _barras(d, x, y, w, h, a, b, col_a, col_b):

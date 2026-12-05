@@ -26,7 +26,9 @@ def base(titulo, sub):
     return im, d
 
 def esc(im, ruta, cx, cy, alto):
-    e = Image.open(ruta).convert("RGBA"); e.thumbnail((alto, alto), Image.LANCZOS)
+    e = Image.open(ruta).convert("RGBA"); e = e.crop(e.getbbox() or (0, 0, e.width, e.height))
+    # Todos los escudos a la misma altura (con tope de ancho para los muy anchos)
+    s = min(alto / e.height, alto * 1.3 / e.width); e = e.resize((max(1, round(e.width * s)), max(1, round(e.height * s))), Image.LANCZOS)
     im.alpha_composite(e, (int(cx - e.width / 2), int(cy - e.height / 2)))
 
 def jugador(im, ruta, cx, alto, glow, base_y=H):
@@ -66,7 +68,9 @@ def jugador_luz(lienzo, ruta, cx, base_y, alto, color=(255, 60, 50)):
     lienzo.alpha_composite(ImageEnhance.Contrast(j).enhance(1.12), (int(cx - j.width / 2), base_y - alto))
 
 def esc_halo(im, ruta, cx, cy, alto):
-    e = Image.open(ruta).convert("RGBA"); e.thumbnail((alto, alto), Image.LANCZOS)
+    e = Image.open(ruta).convert("RGBA"); e = e.crop(e.getbbox() or (0, 0, e.width, e.height))
+    # Todos los escudos a la misma altura (con tope de ancho para los muy anchos)
+    s = min(alto / e.height, alto * 1.3 / e.width); e = e.resize((max(1, round(e.width * s)), max(1, round(e.height * s))), Image.LANCZOS)
     h = Image.new("RGBA", im.size, (0, 0, 0, 0)); a = e.getchannel("A").filter(ImageFilter.GaussianBlur(18))
     g = Image.new("RGBA", e.size, (255, 255, 255, 0)); g.putalpha(a.point(lambda p: int(p * 0.7)))
     h.alpha_composite(g, (int(cx - e.width / 2), int(cy - e.height / 2))); im.alpha_composite(h)
