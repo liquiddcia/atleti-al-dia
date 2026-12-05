@@ -17,6 +17,8 @@ PRONUNCIACION = {
     "Tripić": "Trípich",
     "Viking": "Váiking",
     "Giuliano": "Yuliano",
+    "Pellegrini": "Pelegrini",
+    "Ez Abde": "Es Abde",
 }
 
 def pronunciar(texto):
