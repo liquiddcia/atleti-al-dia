@@ -1,0 +1,163 @@
+{
+  "titular": [
+    "TODO O NADA",
+    "EN EL CAMP NOU"
+  ],
+  "frases": [
+    {
+      "hablado": "Todo o nada en el Camp Nou. El Atlético visita al Barcelona este miércoles a las nueve y media de la noche.",
+      "subtitulo": ""
+    },
+    {
+      "hablado": "Es el partido que puede decidir si el Atleti sigue en la pelea por la Liga.",
+      "subtitulo": ""
+    },
+    {
+      "hablado": "El Barça es líder con treinta y nueve puntos y el Atleti, segundo con treinta y cuatro, uno más que el Real Madrid.",
+      "subtitulo": ""
+    },
+    {
+      "hablado": "A cinco puntos del líder, perder en el Camp Nou sería casi despedirse de la Liga.",
+      "subtitulo": ""
+    },
+    {
+      "hablado": "El Barça llega lanzado: cinco victorias en sus últimos cinco partidos, con tres goles y medio por partido.",
+      "subtitulo": ""
+    },
+    {
+      "hablado": "El Atleti ha ganado tres de sus últimos cinco, el último en Elche, sufriendo, por dos a tres.",
+      "subtitulo": ""
+    },
+    {
+      "hablado": "Flick contra Simeone, por duodécima vez en menos de dos años: de media, se ven las caras cada dos meses.",
+      "subtitulo": ""
+    },
+    {
+      "hablado": "El balance es claro para el Barça: siete victorias, un empate y tres derrotas. Pero el Atleti le eliminó en Champions y en Copa.",
+      "subtitulo": ""
+    },
+    {
+      "hablado": "En los últimos duelos, el Atleti ganó cero a dos en el campo del Barça en Champions.",
+      "subtitulo": ""
+    },
+    {
+      "hablado": "Pero en Liga perdió uno a dos los dos últimos partidos, el último hace menos de un mes en el Metropolitano.",
+      "subtitulo": ""
+    },
+    {
+      "hablado": "El gran peligro es Raphinha: dieciocho goles y tres asistencias en trece partidos de Liga.",
+      "subtitulo": ""
+    },
+    {
+      "hablado": "Julián, con el morbo de su frustrada llegada al Barça, suma dos goles y cuatro asistencias.",
+      "subtitulo": ""
+    },
+    {
+      "hablado": "El posible once del Atleti: Oblak; Llorente, Le Normand, Janco y Grimaldo; Hjulmand y Johnny.",
+      "subtitulo": ""
+    },
+    {
+      "hablado": "Por delante, Yuliano, Kang In Li y Baena, y arriba Julián. Pubill no estará: está sancionado.",
+      "subtitulo": ""
+    },
+    {
+      "hablado": "El Barça podría salir con García; Cancelo, Cubarsí, Martín y Eric; Pedri, Olmo y Rodri.",
+      "subtitulo": ""
+    },
+    {
+      "hablado": "Arriba, Gordon, Raphinha y Yamal. Y ojo a Rodri, que jugó a las órdenes de Simeone: nos conoce.",
+      "subtitulo": ""
+    },
+    {
+      "hablado": "Simeone avisa: el rival es de los mejores de Europa, y ante ellos el uno a cero no te alcanza.",
+      "subtitulo": ""
+    },
+    {
+      "hablado": "Pero deja un mensaje: también han recibido muchos goles de local. Y de Julián dice que está suelto y con alegría.",
+      "subtitulo": ""
+    },
+    {
+      "hablado": "Arbitra Munuera Montero: tres tarjetas por partido y cinco penaltis en siete encuentros esta temporada.",
+      "subtitulo": ""
+    },
+    {
+      "hablado": "Con él, el Atleti ha ganado catorce de veinticinco partidos, y le han pitado cuatro penaltis en contra.",
+      "subtitulo": ""
+    },
+    {
+      "hablado": "¿Qué resultado ves en el Camp Nou? ¿Puede el Atleti ganar y meterse en la pelea? Os leo en comentarios.",
+      "subtitulo": ""
+    },
+    {
+      "hablado": "Esto es Diario Colchonero, nos vemos tras el partido.",
+      "subtitulo": ""
+    }
+  ],
+  "imagen": {
+    "tipo": "foto",
+    "grande": true,
+    "ruta": "videos/imagenes/previa-barca-camp-nou/01_partido.png"
+  },
+  "suscribete": "medio",
+  "hueco": 0.12,
+  "plato": {
+    "paneles": [
+      {
+        "ruta": "videos/imagenes/previa-barca-camp-nou/01_partido.png",
+        "completa": true,
+        "frases": 2
+      },
+      {
+        "ruta": "videos/imagenes/previa-barca-camp-nou/02_tabla.png",
+        "completa": true,
+        "frases": 2
+      },
+      {
+        "ruta": "videos/imagenes/previa-barca-camp-nou/03_forma.png",
+        "completa": true,
+        "frases": 2
+      },
+      {
+        "ruta": "videos/imagenes/previa-barca-camp-nou/04_flick_simeone.png",
+        "completa": true,
+        "frases": 2
+      },
+      {
+        "ruta": "videos/imagenes/previa-barca-camp-nou/05_cara.png",
+        "completa": true,
+        "frases": 2
+      },
+      {
+        "ruta": "videos/imagenes/previa-barca-camp-nou/06_duelo.png",
+        "completa": true,
+        "frases": 2
+      },
+      {
+        "ruta": "videos/imagenes/previa-barca-camp-nou/07_once.png",
+        "completa": true,
+        "frases": 2
+      },
+      {
+        "ruta": "videos/imagenes/previa-barca-camp-nou/08_once_barca.png",
+        "completa": true,
+        "frases": 2
+      },
+      {
+        "ruta": "videos/imagenes/previa-barca-camp-nou/09_simeone.png",
+        "completa": true,
+        "frases": 2
+      },
+      {
+        "ruta": "videos/imagenes/previa-barca-camp-nou/10_arbitro.png",
+        "completa": true,
+        "frases": 2
+      },
+      {
+        "ruta": "videos/imagenes/previa-barca-camp-nou/11_pronostico.png",
+        "completa": true,
+        "frases": 2
+      }
+    ]
+  },
+  "portada_horizontal": "videos/imagenes/previa-barca-camp-nou/00_portada_horizontal.jpg"
+}
