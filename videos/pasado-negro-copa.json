@@ -1,0 +1,78 @@
+{
+  "titular": [
+    "EL PASADO NEGRO",
+    "DEL ATLETI EN COPA"
+  ],
+  "frases": [
+    {
+      "hablado": "El pasado negro del Atlético en Copa vuelve a asomar. El sorteo de dieciseisavos le manda a Galicia: el Arosa, en el campo de A Lomba, entre el quince y el diecisiete de diciembre.",
+      "subtitulo": ""
+    },
+    {
+      "hablado": "Ojo al rival: juega en Segunda Federación, su campo tiene unos cinco mil asientos… y en la ronda anterior eliminó al Celta con un gol en el minuto noventa y cuatro.",
+      "subtitulo": ""
+    },
+    {
+      "hablado": "Y el Atleti ya sabe lo que es pasar vergüenza contra modestos. En dos mil once, el Albacete de Segunda B lo eliminó: dos a uno en la ida y cero a uno en el Calderón.",
+      "subtitulo": ""
+    },
+    {
+      "hablado": "En dos mil veinte cayó en León ante la Cultural, en la prórroga. Y un año después llegó el golpe más duro: siendo líder de Liga, perdió uno a cero en Cornellà.",
+      "subtitulo": ""
+    },
+    {
+      "hablado": "Desde entonces ha pasado siempre, pero sufriendo: Arenteiro, Lugo, Marbella… y el año pasado, un dos a tres en Baleares con un penalti en contra en el noventa.",
+      "subtitulo": ""
+    },
+    {
+      "hablado": "Y otra vez toca Galicia, donde Arenteiro y Lugo ya le complicaron la vida.",
+      "subtitulo": ""
+    },
+    {
+      "hablado": "¿Pasa el Atleti sin sustos o vemos otro Cornellà? Os leo en comentarios. Esto es Diario Colchonero.",
+      "subtitulo": ""
+    }
+  ],
+  "imagen": {
+    "tipo": "foto",
+    "grande": true,
+    "ruta": "videos/imagenes/pasado-negro-copa/01_sorteo.png"
+  },
+  "portada": "videos/imagenes/pasado-negro-copa/00_portada.jpg",
+  "suscribete": "medio",
+  "hueco": 0.1,
+  "plato": {
+    "paneles": [
+      {
+        "ruta": "videos/imagenes/pasado-negro-copa/01_sorteo.png",
+        "completa": true,
+        "frases": 1
+      },
+      {
+        "ruta": "videos/imagenes/pasado-negro-copa/02_arosa.png",
+        "completa": true,
+        "frases": 1
+      },
+      {
+        "ruta": "videos/imagenes/pasado-negro-copa/03_negro.png",
+        "completa": true,
+        "frases": 2
+      },
+      {
+        "ruta": "videos/imagenes/pasado-negro-copa/04_sufre.png",
+        "completa": true,
+        "frases": 1
+      },
+      {
+        "ruta": "videos/imagenes/pasado-negro-copa/05_galicia.png",
+        "completa": true,
+        "frases": 1
+      },
+      {
+        "ruta": "videos/imagenes/pasado-negro-copa/06_pregunta.png",
+        "completa": true,
+        "frases": 1
+      }
+    ]
+  }
+}
