@@ -5,6 +5,12 @@ from paneles import *
 OUT = R + "videos/imagenes/previa-betis/"; os.makedirs(OUT, exist_ok=True)
 BET = ESC + "betis.png"; VERDEB = (20, 140, 70)
 
+def esc2(im, ruta, cx, cy, alto):
+    """Escudo escalado por altura, para que todos midan lo mismo."""
+    e = Image.open(ruta).convert("RGBA"); e = e.crop(e.getbbox())
+    e = e.resize((round(e.width * alto / e.height), alto), Image.LANCZOS)
+    im.alpha_composite(e, (int(cx - e.width / 2), int(cy - e.height / 2)))
+
 def chip(d, cx, y, t, tam, fondo, col=BLANCO):
     w = d.textlength(t, font=F(tam))
     d.rounded_rectangle([cx - w / 2 - 36, y - tam * 0.95, cx + w / 2 + 36, y + tam * 0.95], 24, fill=fondo)
@@ -27,7 +33,7 @@ def cara(im, ruta, cx, base_y, alto, glow):
 
 # 01 partido
 im, d = base("ATLÉTICO - BETIS", "LaLiga · Metropolitano")
-esc(im, ATM, 480, 620, 440); esc(im, BET, 1440, 620, 400); d = ImageDraw.Draw(im)
+esc2(im, ATM, 470, 620, 420); esc2(im, BET, 1450, 620, 420); d = ImageDraw.Draw(im)
 d.text((960, 620), "VS", font=F(170), fill=BLANCO, anchor="mm")
 chip(d, W / 2, 960, "Domingo 6 · 21:00", 58, ROJO)
 chip(d, W / 2, 1100, "3.º contra 4.º", 56, CARD, AMARILLO)
@@ -55,7 +61,7 @@ for k, (pos, nom, pj, pts, e_) in enumerate((("1", "Barcelona", "15", "42", ESC 
     atm = e_ in (ATM, BET)
     d.rounded_rectangle([130, y, 1790, y + 145], 24, fill=CARD, outline=ROJO if e_ == ATM else (VERDEB if e_ == BET else (120, 128, 150)), width=5 if atm else 2)
     d.text((220, y + 72), pos, font=F(70), fill=AMARILLO, anchor="mm")
-    esc(im, e_, 370, y + 72, 105); d = ImageDraw.Draw(im)
+    esc2(im, e_, 370, y + 72, 100); d = ImageDraw.Draw(im)
     d.text((470, y + 72), nom, font=F(62), fill=BLANCO, anchor="lm")
     d.text((1460, y + 72), pj, font=F(56, False), fill=GRIS, anchor="mm")
     d.text((1660, y + 72), pts, font=F(80), fill=AMARILLO if e_ == ATM else BLANCO, anchor="mm")
@@ -78,7 +84,7 @@ for k, (fecha, comp, l, r, a, b) in enumerate((("8/2", "LaLiga", ATM, BET, 0, 1)
     gana = (a > b and l == ATM) or (b > a and r == ATM)
     d.rounded_rectangle([200, y, 1720, y + 160], 24, fill=CARD, outline=VERDE if gana else (200, 60, 60), width=5)
     d.text((260, y + 55), fecha, font=F(40), fill=AMARILLO, anchor="lm"); d.text((260, y + 115), comp, font=F(34, False), fill=GRIS, anchor="lm")
-    esc(im, l, 780, y + 80, 110); esc(im, r, 1340, y + 80, 110); d = ImageDraw.Draw(im)
+    esc2(im, l, 770, y + 80, 105); esc2(im, r, 1350, y + 80, 105); d = ImageDraw.Draw(im)
     d.text((1060, y + 80), f"{a} - {b}", font=F(84), fill=BLANCO, anchor="mm")
 im.convert("RGB").save(OUT + "05_cara.png")
 
@@ -100,7 +106,7 @@ d.text((850, 400), "BAENA", font=F(64), fill=AMARILLO, anchor="lm")
 for i, l in enumerate(envolver(d, "Ha participado en 4 goles (3 goles y 1 asistencia) en sus últimos 5 contra el Betis", 46, 900)):
     d.text((850, 480 + i * 60), l, font=F(46, False), fill=BLANCO, anchor="lm")
 d.rounded_rectangle([800, 700, 1810, 1010], 30, fill=CARD, outline=VERDEB, width=5)
-esc(im, BET, 1720, 785, 120); d = ImageDraw.Draw(im)
+esc2(im, BET, 1720, 785, 120); d = ImageDraw.Draw(im)
 d.text((850, 770), "ANTONY", font=F(64), fill=(90, 210, 120), anchor="lm")
 for i, l in enumerate(envolver(d, "Abrió el marcador en 6 de sus últimos 7 goles", 46, 820)):
     d.text((850, 850 + i * 60), l, font=F(46, False), fill=BLANCO, anchor="lm")
@@ -140,7 +146,7 @@ im.convert("RGB").save(OUT + "10_bajas.png")
 
 # 11 pronóstico
 im, d = base("¿Y TÚ QUÉ DICES?", "Tu pronóstico")
-esc(im, ATM, 520, 600, 400); esc(im, BET, 1400, 600, 380); d = ImageDraw.Draw(im)
+esc2(im, ATM, 500, 600, 380); esc2(im, BET, 1420, 600, 380); d = ImageDraw.Draw(im)
 d.text((960, 600), "?-?", font=F(200), fill=BLANCO, anchor="mm")
 chip(d, W / 2, 920, "Probabilidad de victoria: Atleti 56% · Betis 22%", 44, CARD)
 chip(d, W / 2, 1090, "Os leo en comentarios", 62, ROJO)
