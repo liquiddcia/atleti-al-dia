@@ -9,7 +9,11 @@
       "subtitulo": ""
     },
     {
-      "hablado": "Ojo al rival: juega en Segunda Federación, su campo tiene unos cinco mil asientos… y en la ronda anterior eliminó al Celta con un gol en el minuto noventa y cuatro.",
+      "hablado": "Ojo al rival: juega en Segunda Federación y en la ronda anterior eliminó al Celta con un gol en el minuto noventa y cuatro.",
+      "subtitulo": ""
+    },
+    {
+      "hablado": "Y lo recibirá en A Lomba, un campo pequeño, de unos cinco mil asientos, con la grada encima del césped.",
       "subtitulo": ""
     },
     {
@@ -50,6 +54,11 @@
       },
       {
         "ruta": "videos/imagenes/pasado-negro-copa/02_arosa.png",
+        "completa": true,
+        "frases": 1
+      },
+      {
+        "ruta": "videos/imagenes/pasado-negro-copa/025_lomba.png",
         "completa": true,
         "frases": 1
       },
