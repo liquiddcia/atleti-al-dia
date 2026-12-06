@@ -78,8 +78,9 @@ def ficha(datos, salida, W=1920, H=1272):
     # línea de goles
     ty = 705; tx0, tx1 = 260, W - 260; dur = datos.get("duracion", 90)
     d.line([(tx0, ty), (tx1, ty)], fill=VERDE, width=14)
-    d.ellipse([(tx0 + tx1) / 2 - 26, ty - 26, (tx0 + tx1) / 2 + 26, ty + 26], fill=TARJETA, outline=VERDE, width=4)
-    d.text(((tx0 + tx1) / 2, ty), "2.ª", font=F(26), fill=BLANCO, anchor="mm")
+    xm = tx0 + (tx1 - tx0) * 45.5 / dur   # inicio de la 2.ª parte
+    d.ellipse([xm - 26, ty - 26, xm + 26, ty + 26], fill=TARJETA, outline=VERDE, width=4)
+    d.text((xm, ty), "2.ª", font=F(26), fill=BLANCO, anchor="mm")
     d.rounded_rectangle([tx1 - 10, ty - 30, tx1 + 90, ty + 30], 30, fill=TARJETA, outline=VERDE, width=4)
     d.text((tx1 + 40, ty), "FIN", font=F(28), fill=BLANCO, anchor="mm")
     _escudo(im, L["escudo"], 150, ty - 38, 60); _escudo(im, V["escudo"], 150, ty + 38, 60); d = ImageDraw.Draw(im)

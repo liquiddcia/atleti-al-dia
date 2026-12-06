@@ -19,6 +19,8 @@ PRONUNCIACION = {
     "Giuliano": "Yuliano",
     "Pellegrini": "Pelegrini",
     "Ez Abde": "Es Abde",
+    "Parrott": "Párrot",
+    "Kang-In Lee": "Kang In Li",
 }
 
 def pronunciar(texto):
