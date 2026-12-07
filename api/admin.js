@@ -10,6 +10,7 @@
 //   GET ?ranking=1                        -> devuelve las noticias más leídas (vistas) y más votadas
 
 const supabase = require("../lib/supabase");
+const { noticiasDeResultado } = require("../lib/noticiaPartido");
 const { publicarBorradores, HORAS_AUTOPUBLICAR } = require("../lib/borradores");
 
 const SITIO = "https://diariocolchonero.com";
@@ -19,14 +20,7 @@ const MAX_RESUMEN = 6;
 // (si lo hay) y después las noticias más votadas de las últimas 24 horas.
 async function textoResumen() {
   const desde = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
-  const { data: resultados } = await supabase
-    .from("noticias")
-    .select("id, titular")
-    .eq("oculta", false)
-    .gte("publicado_en", desde)
-    .like("titulo_original", "final partido %")
-    .order("publicado_en", { ascending: false })
-    .limit(2);
+  const resultados = await noticiasDeResultado(desde, "id, titular");
   const { data: populares, error } = await supabase
     .from("noticias")
     .select("id, titular")

@@ -4,6 +4,7 @@ const fuentes = require("../lib/fuentes");
 const { leerArticulo } = require("../lib/leerarticulo");
 const { avisarBorradores } = require("../lib/borradores");
 const { publicarEnTelegram } = require("../lib/telegram");
+const { noticiaAutomatica, ocultarAutomaticas } = require("../lib/noticiaPartido");
 
 // Crónica larga del partido: cuando termina un partido del Atlético, junta las crónicas que han
 // publicado los medios y escribe UNA crónica propia de 800-1.200 palabras. Solo se hace una vez por
@@ -131,8 +132,13 @@ ${fuentesTexto.map((x, i) => `--- Texto ${i + 1} ---\n${x.t.slice(0, 5000)}`).jo
         guardada = data;
         try { await avisarBorradores(data || []); } catch (e) { console.error("Error avisando de borradores:", e.message); }
       } else {
-        const { data, error } = await supabase.from("noticias").insert(fila).select("id, categoria, titular, resumen");
+        // Una sola noticia por partido: la crónica sustituye a la noticia automática del resultado
+        const auto = await noticiaAutomatica(m.id);
+        const { data, error } = auto
+          ? await supabase.from("noticias").update(fila).eq("id", auto.id).select("id, categoria, titular, resumen")
+          : await supabase.from("noticias").insert(fila).select("id, categoria, titular, resumen");
         if (error) throw error;
+        if (auto) await ocultarAutomaticas(m.id, auto.id);
         guardada = data;
         await publicarEnTelegram(data || []);
       }
