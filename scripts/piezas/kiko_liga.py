@@ -120,6 +120,17 @@ def paneles():
         for i, l in enumerate(ls): d.text((x + 270, 760 + i * 64), l, font=F(52), fill=BLANCO, anchor="mm")
     chip(d, W / 2, 1080, "Once puntos no son una sentencia… pero casi", 56, ROJO)
     im.convert("RGB").save(OUT + "05_queda.png")
+    # 07 las cuentas
+    im, d = base("LAS CUENTAS", "Lo que haría falta para pelear la Liga")
+    d.rounded_rectangle([110, 340, 1810, 640], 30, fill=CARD, outline=ROJO, width=6)
+    d.text((300, 490), "4", font=F(230), fill=AMARILLO, anchor="mm")
+    d.text((470, 440), "derrotas del Barça", font=F(70), fill=BLANCO, anchor="lm")
+    d.text((470, 545), "…y que el Atleti gane todos esos partidos", font=ajustar(d, "…y que el Atleti gane todos esos partidos", 52, 1300), fill=GRIS, anchor="lm")
+    d.rounded_rectangle([110, 700, 1810, 1000], 30, fill=CARD, outline=(20, 140, 70), width=6)
+    esc(im, ESC + "betis.png", 300, 850, 200); d = ImageDraw.Draw(im)
+    d.text((470, 800), "Ojo por detrás: el Betis", font=F(70), fill=BLANCO, anchor="lm")
+    d.text((470, 905), "a 4 puntos y con un partido menos", font=F(60), fill=(110, 220, 140), anchor="lm")
+    im.convert("RGB").save(OUT + "07_cuentas.png")
     # 06 pregunta
     im, d = base("¿Y TÚ QUÉ DICES?", "Te leo en comentarios")
     jugador(im, OUT + "_kiko_busto.png", 1500, 880, ROJO); d = ImageDraw.Draw(im)
