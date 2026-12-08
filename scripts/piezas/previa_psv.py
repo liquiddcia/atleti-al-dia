@@ -57,4 +57,4 @@ def portada():
     im.convert("RGB").save(OUT + "00_portada.jpg", quality=93)
 
 if __name__ == "__main__":
-    portada()
+    # portada()  # portada del usuario (editada: escudos reales y Julián)
