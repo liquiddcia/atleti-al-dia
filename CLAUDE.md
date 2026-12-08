@@ -21,6 +21,7 @@ Canal de YouTube/TikTok "Diario Colchonero" sobre el Atlético de Madrid. Web: d
 ## Entrega y subida
 - Entregar siempre los archivos con SendUserFile.
 - Con cada vídeo: título, descripción (con serie), etiquetas, comentario fijado y hora de subida; textos de TikTok si se piden.
+- Con cada vídeo, también título y descripción en INGLÉS para añadir en YouTube Studio → Idiomas → Añadir idioma → Inglés → Título y descripción (desde el navegador en versión ordenador). El vídeo sigue siendo en español: no subir versiones en inglés al canal ni mezclar idiomas en el título.
 - Recordar marcar contenido generado con IA en YouTube/TikTok.
 - Los mp4 no se suben al repo.
 - Nunca publicar en el canal público de Telegram.
