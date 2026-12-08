@@ -1,0 +1,82 @@
+{
+ "titular": [
+  "¿ADIÓS A",
+  "LA LIGA?"
+ ],
+ "frases": [
+  {
+   "hablado": "Una leyenda del Atleti ha dicho en voz alta lo que muchos colchoneros piensan y pocos se atreven a decir.",
+   "subtitulo": ""
+  },
+  {
+   "hablado": "Kiko Narváez, campeón del doblete del noventa y seis, no se ha mordido la lengua tras el cinco a seis contra el Betis.",
+   "subtitulo": ""
+  },
+  {
+   "hablado": "Para él, es un batacazo importante.",
+   "subtitulo": ""
+  },
+  {
+   "hablado": "Y va más allá: esta derrota desengancha al Atleti casi definitivamente de la pelea por la Liga.",
+   "subtitulo": ""
+  },
+  {
+   "hablado": "Los números le dan parte de razón: el Atleti es tercero con treinta y cuatro puntos, a once del Barça y a tres del Madrid.",
+   "subtitulo": ""
+  },
+  {
+   "hablado": "Y duele cómo se perdió: el equipo se puso por delante dos veces y acabó cayendo en el minuto noventa y nueve.",
+   "subtitulo": ""
+  },
+  {
+   "hablado": "Pero quedan veintidós jornadas y sesenta y seis puntos en juego. Once puntos no son una sentencia… aunque se parecen mucho.",
+   "subtitulo": ""
+  },
+  {
+   "hablado": "¿Tiene razón Kiko? ¿Está la Liga perdida? Te leo en comentarios. Esto es Diario Colchonero.",
+   "subtitulo": ""
+  }
+ ],
+ "imagen": {
+  "tipo": "foto",
+  "grande": true,
+  "ruta": "videos/imagenes/kiko-liga/01_kiko.png"
+ },
+ "suscribete": "medio",
+ "hueco": 0.12,
+ "plato": {
+  "paneles": [
+   {
+    "ruta": "videos/imagenes/kiko-liga/01_kiko.png",
+    "completa": true,
+    "frases": 2
+   },
+   {
+    "ruta": "videos/imagenes/kiko-liga/02_frase.png",
+    "completa": true,
+    "frases": 2
+   },
+   {
+    "ruta": "videos/imagenes/kiko-liga/03_distancia.png",
+    "completa": true,
+    "frases": 1
+   },
+   {
+    "ruta": "videos/imagenes/kiko-liga/04_como.png",
+    "completa": true,
+    "frases": 1
+   },
+   {
+    "ruta": "videos/imagenes/kiko-liga/05_queda.png",
+    "completa": true,
+    "frases": 1
+   },
+   {
+    "ruta": "videos/imagenes/kiko-liga/06_pregunta.png",
+    "completa": true,
+    "frases": 1
+   }
+  ]
+ },
+ "portada": "videos/imagenes/kiko-liga/00_portada.jpg"
+}
