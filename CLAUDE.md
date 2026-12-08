@@ -18,6 +18,16 @@ Canal de YouTube/TikTok "Diario Colchonero" sobre el Atlético de Madrid. Web: d
 - Pronunciación: aplicar siempre `scripts/nombres.py` (Giuliano→Yuliano, etc.); añadir ahí los nombres nuevos.
 - El usuario no graba su voz.
 
+## Shorts (según los datos de retención del canal, dic 2026)
+- Lo que decide las vistas es "Se quedaron viendo" (vistos vs deslizados): >55 % → +1.000 vistas; <45 % → 100-200.
+- Duración: 40-55 s (no "lo más largo posible"). Los de 1:10+ retienen mucho peor.
+- Segundo 0: frase de choque + titular grande, sin presentación ni contexto.
+- Segundos 3-10: el dato o la respuesta clave (ahí es donde más gente se va).
+- Temas que funcionan: Barça/Madrid/liderato, polémicas del Cholo, fichajes de nombres conocidos con rival grande, relevo de Oblak. Noticias "tranquilas" → buscarles un ángulo de conflicto.
+- Previas: un solo ángulo fuerte, no un repaso de once/bajas/datos.
+- Títulos: el gancho delante (nunca empezar por "POST PARTIDO |" o "PREVIA COLCHONERA |").
+- Un tema por Short; si hay más, dos Shorts.
+
 ## Entrega y subida
 - Entregar siempre los archivos con SendUserFile.
 - Con cada vídeo: título, descripción (con serie), etiquetas, comentario fijado y hora de subida; textos de TikTok si se piden.
