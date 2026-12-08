@@ -88,6 +88,14 @@ def portada_usuario():
     band = np.zeros((H, W), bool); band[1240:1780, :] = True
     txt = ndimage.binary_fill_holes(ndimage.binary_closing((hsv[..., 2] < 75) & band, iterations=2)); txt[1775:] = True
     o = src.convert("RGBA"); o.putalpha(Image.fromarray((txt * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(2))); im.alpha_composite(o)
+    # banda de abajo: el nombre del estadio en lugar de "PSV vs ATLETI · 21:00"
+    banda = Image.new("RGBA", (W, H), (0, 0, 0, 0)); db = ImageDraw.Draw(banda)
+    db.polygon([(100, 1762), (1015, 1745), (995, 1895), (85, 1912)], fill=(200, 20, 25, 255))
+    im.alpha_composite(banda.filter(ImageFilter.GaussianBlur(1.5)))
+    t = Image.new("RGBA", (W, 200), (0, 0, 0, 0)); dt = ImageDraw.Draw(t)
+    dt.text((W / 2, 100), "PHILIPS STADION", font=F(84), fill=BLANCO, anchor="mm", stroke_width=6, stroke_fill=(0, 0, 0))
+    t = t.transform(t.size, Image.AFFINE, (1, 0.22, -22, 0, 1, 0), resample=Image.BICUBIC)  # cursiva
+    im.alpha_composite(t, (0, 1728))
     im.convert("RGB").save(OUT + "00_portada.jpg", quality=94)
 
 if __name__ == "__main__":
