@@ -3,7 +3,7 @@
 Canal de YouTube/TikTok "Diario Colchonero" sobre el Atlético de Madrid. Web: diariocolchonero.com (no "Atlético al Día").
 
 ## Imagen
-- **Escudos: siempre del mismo tamaño (misma altura).** `esc`, `esc_halo` (scripts/paneles.py) y `_escudo` (scripts/ficha_partido.py) ya los escalan por altura; usar el mismo tamaño para escudos emparejados.
+- **Escudos: siempre del mismo tamaño (misma altura).** `esc`, `esc_halo` (scripts/paneles.py) y `_escudo` (scripts/ficha_partido.py) ya los escalan por altura; usar el mismo tamaño para escudos emparejados. Con escudos muy anchos (p. ej. el óvalo del PSV) meter los dos en la MISMA CAJA (mismo alto máximo y mismo ancho máximo) para que se vean iguales; si no, el ancho parece más grande.
 - Logo: el oso (`public/imagenes/logo-canal.jpg`, `public/banner.png`). No usar `public/logo.png` (logo antiguo).
 - No usar la foto del Cholo de Bolavip que se borró.
 - Si el usuario manda su propia portada, sustituye a la generada (comentar la línea que guarda la portada en el script).

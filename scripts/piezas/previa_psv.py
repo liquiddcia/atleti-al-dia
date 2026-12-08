@@ -79,8 +79,10 @@ def portada_usuario():
     sh = Image.new("RGBA", (W, H), (60, 0, 10, 0)); sh.putalpha(Image.fromarray(np.repeat(al, W, 1).astype(np.uint8))); im.alpha_composite(sh)
     # escudos: local (PSV) a la izquierda, Atleti a la derecha; misma altura
     for ruta, cx in ((PSV, 225), (ATM, 875)):
-        e = Image.open(ruta).convert("RGBA"); e = e.crop(e.getbbox()); e = e.resize((round(e.width * 270 / e.height), 270), Image.LANCZOS)
-        x, y = int(cx - e.width / 2), 225 - 135
+        e = Image.open(ruta).convert("RGBA"); e = e.crop(e.getbbox())
+        sc = min(270 / e.height, 300 / e.width)  # misma caja: el óvalo del PSV no puede verse más grande
+        e = e.resize((round(e.width * sc), round(e.height * sc)), Image.LANCZOS)
+        x, y = int(cx - e.width / 2), int(225 - e.height / 2)
         gl = Image.new("L", (W, H), 0); gl.paste(e.getchannel("A"), (x, y))
         g = Image.new("RGBA", (W, H), (255, 255, 255, 0)); g.putalpha(gl.filter(ImageFilter.GaussianBlur(22)).point(lambda p: int(p * 0.85))); im.alpha_composite(g)
         im.alpha_composite(e, (x, y))
