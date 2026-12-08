@@ -56,5 +56,40 @@ def portada():
     d.text((VW / 2, 1750), "PSV vs ATLETI · 21:00", font=F(56), fill=BLANCO, anchor="mm")
     im.convert("RGB").save(OUT + "00_portada.jpg", quality=93)
 
+def portada_usuario():
+    """Portada del usuario (IA) con escudos reales (PSV local a la izquierda) y Julián en lugar del jugador inventado."""
+    import cv2
+    from scipy import ndimage
+    O = OUT + "originales/"
+    src = Image.open(O + "portada_usuario.png").convert("RGB"); a = np.asarray(src).copy(); H, W = a.shape[:2]
+    pm = ndimage.binary_dilation(np.asarray(Image.open(O + "portada_usuario_mascara.png")) > 60, iterations=18); pm[1250:] = False
+    cm = np.zeros((H, W), np.uint8)
+    cv2.rectangle(cm, (40, 35), (395, 440), 255, -1); cv2.ellipse(cm, (880, 215), (215, 165), 0, 0, 360, 255, -1)
+    mask = ((pm | (cm > 0)) * 255).astype(np.uint8)
+    inp = cv2.inpaint(cv2.cvtColor(cv2.resize(a, (W // 3, H // 3)), cv2.COLOR_RGB2BGR), cv2.resize(mask, (W // 3, H // 3)), 25, cv2.INPAINT_TELEA)
+    inp = cv2.GaussianBlur(cv2.cvtColor(cv2.resize(inp, (W, H), interpolation=cv2.INTER_CUBIC), cv2.COLOR_BGR2RGB), (0, 0), 6)
+    mf = cv2.GaussianBlur(mask.astype(np.float32) / 255, (0, 0), 8)[..., None]
+    im = Image.fromarray((a * (1 - mf) + inp * mf).astype(np.uint8)).convert("RGBA")
+    j = Image.open(REC + "julian.png").convert("RGBA"); j = j.crop(j.getbbox()); j = j.resize((1080, round(j.height * 1080 / j.width)), Image.LANCZOS)
+    ak = Image.new("L", (W, H), 0); ak.paste(j.getchannel("A"), (0, 330))
+    for col, bl in (((60, 120, 255), 40), ((255, 40, 30), 16)):
+        g = Image.new("RGBA", (W, H), col + (0,)); g.putalpha(ak.filter(ImageFilter.GaussianBlur(bl))); im.alpha_composite(g)
+    im.alpha_composite(j, (0, 330))
+    yy = np.arange(H)[:, None]; al = np.clip((yy - 1450) / 250, 0, 1) * 235
+    sh = Image.new("RGBA", (W, H), (60, 0, 10, 0)); sh.putalpha(Image.fromarray(np.repeat(al, W, 1).astype(np.uint8))); im.alpha_composite(sh)
+    # escudos: local (PSV) a la izquierda, Atleti a la derecha; misma altura
+    for ruta, cx in ((PSV, 225), (ATM, 875)):
+        e = Image.open(ruta).convert("RGBA"); e = e.crop(e.getbbox()); e = e.resize((round(e.width * 270 / e.height), 270), Image.LANCZOS)
+        x, y = int(cx - e.width / 2), 225 - 135
+        gl = Image.new("L", (W, H), 0); gl.paste(e.getchannel("A"), (x, y))
+        g = Image.new("RGBA", (W, H), (255, 255, 255, 0)); g.putalpha(gl.filter(ImageFilter.GaussianBlur(22)).point(lambda p: int(p * 0.85))); im.alpha_composite(g)
+        im.alpha_composite(e, (x, y))
+    hsv = cv2.cvtColor(np.asarray(src), cv2.COLOR_RGB2HSV)
+    band = np.zeros((H, W), bool); band[1240:1780, :] = True
+    txt = ndimage.binary_fill_holes(ndimage.binary_closing((hsv[..., 2] < 75) & band, iterations=2)); txt[1775:] = True
+    o = src.convert("RGBA"); o.putalpha(Image.fromarray((txt * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(2))); im.alpha_composite(o)
+    im.convert("RGB").save(OUT + "00_portada.jpg", quality=94)
+
 if __name__ == "__main__":
-    # portada()  # portada del usuario (editada: escudos reales y Julián)
+    # portada()  # la portada es la del usuario, retocada:
+    portada_usuario()
