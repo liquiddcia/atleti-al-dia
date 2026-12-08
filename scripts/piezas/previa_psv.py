@@ -100,6 +100,132 @@ def portada_usuario():
     im.alpha_composite(t, (0, 1728))
     im.convert("RGB").save(OUT + "00_portada.jpg", quality=94)
 
+def paneles():
+    from paneles import base, jugador, ajustar, tarjetas, CARD, GRIS, VERDE, W
+    PSVC = (215, 220, 235)
+    def escc(im, ruta, cx, cy, alto, ancho=None):
+        ancho = ancho or alto * 1.1
+        e = Image.open(ruta).convert("RGBA"); e = e.crop(e.getbbox()); sc = min(alto / e.height, ancho / e.width)
+        e = e.resize((round(e.width * sc), round(e.height * sc)), Image.LANCZOS); im.alpha_composite(e, (int(cx - e.width / 2), int(cy - e.height / 2)))
+    def chip(d, cx, y, t, tam, fondo, col=BLANCO):
+        w = d.textlength(t, font=F(tam)); d.rounded_rectangle([cx - w / 2 - 36, y - tam * 0.95, cx + w / 2 + 36, y + tam * 0.95], 24, fill=fondo)
+        d.text((cx, y), t, font=F(tam), fill=col, anchor="mm")
+    def filas(d, items, y0=330, alto=200, paso=235, x=110, ancho=1700, tam=58, tam2=44):
+        for k, (t, s_, col) in enumerate(items):
+            y = y0 + k * paso
+            d.rounded_rectangle([x, y, x + ancho, y + alto], 28, fill=CARD, outline=col, width=6)
+            if s_:
+                d.text((x + 60, y + alto * 0.36), t, font=ajustar(d, t, tam, ancho - 120), fill=BLANCO, anchor="lm")
+                d.text((x + 60, y + alto * 0.74), s_, font=ajustar(d, s_, tam2, ancho - 120, False), fill=GRIS, anchor="lm")
+            else:
+                d.text((x + 60, y + alto / 2), t, font=ajustar(d, t, tam, ancho - 120), fill=BLANCO, anchor="lm")
+
+    # 01 el partido
+    im, d = base("PSV - ATLÉTICO", "Champions League · Jornada 6")
+    escc(im, PSV, 480, 560, 300, 330); escc(im, ATM, 1440, 560, 300, 330); d = ImageDraw.Draw(im)
+    d.text((960, 560), "VS", font=F(130), fill=BLANCO, anchor="mm")
+    chip(d, W / 2, 880, "Miércoles 9 de diciembre · 21:00", 56, ROJO)
+    chip(d, W / 2, 1020, "Philips Stadion · Eindhoven", 52, CARD)
+    chip(d, W / 2, 1150, "TV: M+ Liga de Campeones 2", 46, CARD, AMARILLO)
+    im.convert("RGB").save(OUT + "01_partido.png")
+
+    # 02 la clasificación
+    im, d = base("ASÍ ESTÁN", "Champions · fase de liga, tras 5 jornadas")
+    for k, (pos, nom, pts, e_, col) in enumerate((("18.º", "Atlético", "7", ATM, ROJO), ("30.º", "PSV", "4", PSV, PSVC))):
+        y = 340 + k * 220; atm = e_ == ATM
+        d.rounded_rectangle([110, y, 1300, y + 190], 28, fill=ROJO if atm else CARD, outline=AMARILLO if atm else col, width=5)
+        d.text((210, y + 95), pos, font=F(70), fill=BLANCO, anchor="mm")
+        escc(im, e_, 400, y + 95, 130, 150); d = ImageDraw.Draw(im)
+        d.text((510, y + 95), nom, font=F(72), fill=BLANCO, anchor="lm")
+        d.text((1240, y + 95), pts + " pts", font=F(72), fill=BLANCO, anchor="rm")
+    for k, (t, col) in enumerate((("1.º a 8.º", VERDE), ("9.º a 24.º", (150, 90, 220)), ("25.º a 36.º", (200, 60, 60)))):
+        y = 340 + k * 150
+        d.rounded_rectangle([1370, y, 1810, y + 125], 22, fill=CARD, outline=col, width=5)
+        d.text((1590, y + 42), t, font=F(46), fill=BLANCO, anchor="mm")
+        d.text((1590, y + 92), ("octavos", "playoff", "eliminado")[k], font=F(36, False), fill=GRIS, anchor="mm")
+    chip(d, W / 2, 1060, "Quedan 3 jornadas: ganar acerca la clasificación", 50, CARD, AMARILLO)
+    im.convert("RGB").save(OUT + "02_tabla.png")
+
+    # 03 historial
+    im, d = base("NUNCA NOS HA GANADO", "7 duelos: 6 victorias y 1 empate del Atleti")
+    for k, (f, loc, res, vis) in enumerate((("dic 2025", "PSV", "2-3", "Atleti"), ("nov 2016", "Atleti", "2-0", "PSV"), ("sep 2016", "PSV", "0-1", "Atleti"),
+                                            ("mar 2016", "Atleti", "0-0", "PSV"), ("feb 2016", "PSV", "0-0", "Atleti"))):
+        y = 320 + k * 165
+        d.rounded_rectangle([210, y, 1710, y + 140], 24, fill=CARD, outline=ROJO if k == 0 else (90, 100, 130), width=5 if k == 0 else 2)
+        d.text((290, y + 70), f, font=F(42, False), fill=GRIS, anchor="lm")
+        d.text((850, y + 70), loc, font=F(56), fill=BLANCO, anchor="rm")
+        d.text((1000, y + 70), res, font=F(66), fill=AMARILLO, anchor="mm")
+        d.text((1150, y + 70), vis, font=F(56), fill=BLANCO, anchor="lm")
+    im.convert("RGB").save(OUT + "03_historial.png")
+
+    # 04 el PSV
+    im, d = base("EL PSV", "Fuerte en casa… en su liga")
+    filas(d, ((" 5 victorias seguidas en la liga neerlandesa", "22 goles en esos partidos", VERDE),
+              (" 1 victoria en sus últimos 8 de Champions", "y 4 partidos en casa sin ganar en Europa", (200, 60, 60)),
+              (" Encaja en casa: 10 partidos seguidos", "en Champions como local", (200, 60, 60)),
+              (" Viene de perder 5-1 en el Bernabéu", "", PSVC)), paso=225)
+    im.convert("RGB").save(OUT + "04_psv.png")
+
+    # 05 el Atleti
+    im, d = base("EL ATLETI", "Llega tocado")
+    filas(d, (("Dos derrotas seguidas en Liga", "2-1 en el Camp Nou y 5-6 contra el Betis", (200, 60, 60)),
+              ("En Champions ganó 2-0 al Viking", "en la jornada 5", VERDE),
+              ("Fuera de casa en Champions, le cuesta", "1 victoria en sus últimos 7 a domicilio", (200, 60, 60)),
+              ("Sus últimos 4 partidos de Champions", "terminaron con 2 goles exactos", AMARILLO)), paso=225)
+    im.convert("RGB").save(OUT + "05_atleti.png")
+
+    # 06 bajas
+    im, d = base("BAJAS", "Y dudas")
+    d.text((520, 330), "ATLÉTICO", font=F(56), fill=ROJO, anchor="mm"); d.text((1400, 330), "PSV", font=F(56), fill=PSVC, anchor="mm")
+    izq = (("Cuti Romero", "permiso por motivos personales"), ("Sorloth", "lesión muscular"), ("Lookman", "esguince de rodilla"), ("Giuliano", "DUDA · se retiró ante el Betis"))
+    der = (("Mijnans", "10 goles y 4 asistencias"), ("Mauro Junior", "lateral izquierdo"), ("Pléa y Nagalo", "también fuera"), ("Ouaissa y Schouten", "DUDA"))
+    for col_, items, x in ((ROJO, izq, 110), (PSVC, der, 990)):
+        for k, (n, t) in enumerate(items):
+            y = 400 + k * 205; duda = "DUDA" in t
+            d.rounded_rectangle([x, y, x + 820, y + 180], 24, fill=CARD, outline=AMARILLO if duda else col_, width=5)
+            d.text((x + 40, y + 62), n, font=ajustar(d, n, 58, 740), fill=BLANCO, anchor="lm")
+            d.text((x + 40, y + 132), t, font=ajustar(d, t, 40, 740, False), fill=AMARILLO if duda else GRIS, anchor="lm")
+    im.convert("RGB").save(OUT + "06_bajas.png")
+
+    # 07 / 08 onces
+    def once(nombre, sub, lineas, archivo, color=ROJO):
+        im, d = base(nombre, sub)
+        d.rounded_rectangle([110, 300, 1810, 1220], 30, fill=(28, 90, 50))
+        d.line([(110, 760), (1810, 760)], fill=(90, 160, 110), width=4); d.ellipse([860, 660, 1060, 860], outline=(90, 160, 110), width=4)
+        paso = 840 / len(lineas)
+        for k, fila_ in enumerate(lineas):
+            y = 370 + k * paso
+            for i, n in enumerate(fila_):
+                x = 110 + 1700 * (i + 1) / (len(fila_) + 1)
+                d.ellipse([x - 26, y - 26, x + 26, y + 26], fill=color, outline=BLANCO, width=4)
+                d.text((x, y + 66), n, font=F(46), fill=BLANCO, anchor="mm", stroke_width=4, stroke_fill=(0, 0, 0))
+        im.convert("RGB").save(OUT + archivo)
+    once("EL POSIBLE ONCE", "Atlético · 4-4-2", [["J. David", "Julián"], ["Baena", "Barrios", "Koke", "Giuliano"], ["Grimaldo", "Hancko", "Le Normand", "Llorente"], ["Oblak"]], "07_once.png")
+    once("EL ONCE DEL PSV", "Probable · 4-4-2", [["Pepi", "Til"], ["Van Bommel", "Sano", "Wanner", "Perisic"], ["Kostic", "Obispo", "Geertruida", "Dest"], ["Kovar"]], "08_once_psv.png", (200, 30, 40))
+
+    # 09 Julián
+    im, d = base("JULIÁN, EL HOMBRE", "Su momento")
+    jugador(im, REC + "julian.png", 1500, 920, ROJO); d = ImageDraw.Draw(im)
+    tarjetas(d, 110, [("8", "seguidos marcando o asistiendo (club y selección)"), ("5+5", "goles y asistencias en esa racha"), ("85'", "participa en un gol cada 85 min en Champions")],
+             ancho=1060, y0=340, alto=200, paso=260)
+    im.convert("RGB").save(OUT + "09_julian.png")
+
+    # 10 claves
+    im, d = base("CLAVES", "Lo que puede decidir el partido")
+    filas(d, (("Ojo a Kostic", "abrió el marcador en 2 de los últimos 4 partidos del PSV", (200, 30, 40)),
+              ("El PSV siempre encaja en casa", "10 partidos seguidos en Champions", VERDE),
+              ("La defensa, tras los 6 del Betis", "el Atleti necesita volver a ser sólido", AMARILLO)), paso=270, alto=230)
+    im.convert("RGB").save(OUT + "10_claves.png")
+
+    # 11 pronóstico
+    im, d = base("¿Y TÚ QUÉ DICES?", "Tu pronóstico")
+    escc(im, PSV, 500, 600, 330, 380); escc(im, ATM, 1420, 600, 330, 380); d = ImageDraw.Draw(im)
+    d.text((960, 600), "?-?", font=F(200), fill=BLANCO, anchor="mm")
+    chip(d, W / 2, 920, "Probabilidad de victoria: PSV 30% · Atleti 45%", 46, CARD)
+    chip(d, W / 2, 1090, "Os leo en comentarios", 62, ROJO)
+    im.convert("RGB").save(OUT + "11_pronostico.png")
+
 if __name__ == "__main__":
     # portada()  # la portada es la del usuario, retocada:
     portada_usuario()
+    paneles()

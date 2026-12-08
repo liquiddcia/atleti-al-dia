@@ -1,0 +1,143 @@
+{
+ "titular": [
+  "OBLIGADOS",
+  "A GANAR"
+ ],
+ "frases": [
+  {
+   "hablado": "El Atleti se juega media Champions en Eindhoven. Y después del cinco a seis contra el Betis, no hay margen: está obligado a ganar.",
+   "subtitulo": ""
+  },
+  {
+   "hablado": "PSV contra Atlético, este miércoles a las nueve de la noche en el Philips Stadion. Jornada seis de la fase de liga.",
+   "subtitulo": ""
+  },
+  {
+   "hablado": "El Atleti es decimoctavo con siete puntos, en zona de playoff. El PSV, trigésimo con cuatro. Quedan tres jornadas, y ganar aquí acerca mucho la clasificación.",
+   "subtitulo": ""
+  },
+  {
+   "hablado": "Y hay un dato que ilusiona: el PSV nunca le ha ganado al Atleti. Siete duelos, seis victorias rojiblancas y un empate.",
+   "subtitulo": ""
+  },
+  {
+   "hablado": "El último, hace justo un año en este mismo estadio: dos a tres para el Atleti.",
+   "subtitulo": ""
+  },
+  {
+   "hablado": "Cuidado, porque el PSV llega lanzado en su liga: cinco victorias seguidas y veintidós goles.",
+   "subtitulo": ""
+  },
+  {
+   "hablado": "Pero en Europa es otro equipo: una sola victoria en sus últimos ocho partidos de Champions, y viene de perder cinco a uno en el Bernabéu.",
+   "subtitulo": ""
+  },
+  {
+   "hablado": "El Atleti, en cambio, llega tocado: perdió en el Camp Nou y cayó cinco a seis con el Betis. Y lejos de casa le cuesta en Europa: una victoria en sus últimos siete partidos fuera.",
+   "subtitulo": ""
+  },
+  {
+   "hablado": "Bajas: Cuti Romero no viaja por motivos personales, con permiso del club. Sorloth y Lookman siguen lesionados, y Giuliano es duda tras retirarse contra el Betis.",
+   "subtitulo": ""
+  },
+  {
+   "hablado": "El PSV tampoco llega entero: no estará Mijnans, su máximo goleador, con diez goles y cuatro asistencias, ni Mauro Junior.",
+   "subtitulo": ""
+  },
+  {
+   "hablado": "El posible once del Atleti, en cuatro cuatro dos: Oblak; Llorente, Le Normand, Hancko y Grimaldo; Giuliano, Koke, Barrios y Baena; y arriba Julián y Jonathan David.",
+   "subtitulo": ""
+  },
+  {
+   "hablado": "El PSV, también con dos puntas, Pepi y Til, y veteranos como Perisic y Kostic.",
+   "subtitulo": ""
+  },
+  {
+   "hablado": "La gran esperanza es Julián: lleva ocho partidos seguidos marcando o dando asistencias entre club y selección, y en Champions participa en un gol cada ochenta y cinco minutos.",
+   "subtitulo": ""
+  },
+  {
+   "hablado": "Las claves: ojo a Kostic, que abrió el marcador en dos de los últimos cuatro partidos del PSV. Y el PSV siempre encaja en casa: diez partidos seguidos en Champions.",
+   "subtitulo": ""
+  },
+  {
+   "hablado": "Pero el Atleti tiene que volver a ser sólido. Después de los seis goles del Betis, la defensa está en el punto de mira.",
+   "subtitulo": ""
+  },
+  {
+   "hablado": "Las estadísticas dan favorito al Atleti: cuarenta y cinco por ciento de victoria rojiblanca, por un treinta del PSV.",
+   "subtitulo": ""
+  },
+  {
+   "hablado": "Mi pronóstico: uno a dos para el Atleti, con gol de Julián. ¿Y el tuyo? Déjalo en comentarios. Esto es Diario Colchonero.",
+   "subtitulo": ""
+  }
+ ],
+ "imagen": {
+  "tipo": "foto",
+  "grande": true,
+  "ruta": "videos/imagenes/previa-psv/01_partido.png"
+ },
+ "suscribete": "medio",
+ "hueco": 0.12,
+ "plato": {
+  "paneles": [
+   {
+    "ruta": "videos/imagenes/previa-psv/01_partido.png",
+    "completa": true,
+    "frases": 2
+   },
+   {
+    "ruta": "videos/imagenes/previa-psv/02_tabla.png",
+    "completa": true,
+    "frases": 1
+   },
+   {
+    "ruta": "videos/imagenes/previa-psv/03_historial.png",
+    "completa": true,
+    "frases": 2
+   },
+   {
+    "ruta": "videos/imagenes/previa-psv/04_psv.png",
+    "completa": true,
+    "frases": 2
+   },
+   {
+    "ruta": "videos/imagenes/previa-psv/05_atleti.png",
+    "completa": true,
+    "frases": 1
+   },
+   {
+    "ruta": "videos/imagenes/previa-psv/06_bajas.png",
+    "completa": true,
+    "frases": 2
+   },
+   {
+    "ruta": "videos/imagenes/previa-psv/07_once.png",
+    "completa": true,
+    "frases": 1
+   },
+   {
+    "ruta": "videos/imagenes/previa-psv/08_once_psv.png",
+    "completa": true,
+    "frases": 1
+   },
+   {
+    "ruta": "videos/imagenes/previa-psv/09_julian.png",
+    "completa": true,
+    "frases": 1
+   },
+   {
+    "ruta": "videos/imagenes/previa-psv/10_claves.png",
+    "completa": true,
+    "frases": 2
+   },
+   {
+    "ruta": "videos/imagenes/previa-psv/11_pronostico.png",
+    "completa": true,
+    "frases": 2
+   }
+  ]
+ },
+ "portada": "videos/imagenes/previa-psv/00_portada.jpg"
+}

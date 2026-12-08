@@ -21,6 +21,12 @@ PRONUNCIACION = {
     "Ez Abde": "Es Abde",
     "Parrott": "Párrot",
     "Kang-In Lee": "Kang In Li",
+    "Kostic": "Kóstich",
+    "Perisic": "Périsich",
+    "Mijnans": "Méinans",
+    "Philips Stadion": "Fílips Stadion",
+    "Eindhoven": "Áindjofen",
+    "Sorloth": "Sórlot",
 }
 
 def pronunciar(texto):
