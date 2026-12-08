@@ -27,6 +27,7 @@ PRONUNCIACION = {
     "Philips Stadion": "Fílips Stadion",
     "Eindhoven": "Áindjofen",
     "Sorloth": "Sórlot",
+    "Mauro Junior": "Mauro Yúnior",
 }
 
 def pronunciar(texto):
