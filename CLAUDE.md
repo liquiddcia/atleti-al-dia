@@ -17,7 +17,7 @@ Canal de YouTube/TikTok "Diario Colchonero" sobre el Atlético de Madrid. Web: d
 - Short y largo no dicen lo mismo con las mismas palabras.
 - Pronunciación: aplicar siempre `scripts/nombres.py` (Giuliano→Yuliano, etc.); añadir ahí los nombres nuevos.
 - El usuario no graba su voz.
-- La voz no debe sonar siempre igual: poner "tono" a cada frase del json (entusiasmo, alegre, preocupado, dubitativo, indignado, serio, neutro; ver TONOS en scripts/plato/demo.py) según lo que se cuenta, y usar ¡! y ¿? en el texto hablado.
+- Voz: la de siempre, sin "tono" por frase (se probó con tonos y el usuario prefiere la de siempre). La opción "tono" existe en scripts/plato/demo.py solo si la pide.
 
 ## Shorts (según los datos de retención del canal, dic 2026)
 - Lo que decide las vistas es "Se quedaron viendo" (vistos vs deslizados): >55 % → +1.000 vistas; <45 % → 100-200.
