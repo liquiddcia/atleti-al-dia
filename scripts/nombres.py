@@ -28,6 +28,8 @@ PRONUNCIACION = {
     "Eindhoven": "Áindjofen",
     "Sorloth": "Sórlot",
     "Mauro Junior": "Mauro Yúnior",
+    "Hjulmand": "Yúlmand",
+    "Kovar": "Kóvar",
 }
 
 def pronunciar(texto):

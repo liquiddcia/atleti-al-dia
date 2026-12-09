@@ -52,13 +52,30 @@ def panel(info):
         d.text((tx + 25, y + 37), etq, font=f, fill=BLANCO if info.get("color", ROJO) != AMARILLO else (30, 20, 10), anchor="lm")
     return im
 
+class PanelVideo:
+    """Panel con una animación (mp4): se lee fotograma a fotograma; si dura menos que sus frases, se queda en el último."""
+    def __init__(self, ruta, w, h):
+        self.w, self.h, self.n, self.ultimo = w, h, 0, None
+        self.p = subprocess.Popen([pr.FFMPEG, "-v", "error", "-i", ruta, "-vf", f"scale={w}:{h},fps={FPS}", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+                                  stdout=subprocess.PIPE)
+        self.m = Image.new("L", (w, h), 0); ImageDraw.Draw(self.m).rounded_rectangle([0, 0, w - 1, h - 1], 26, fill=255)
+    def en(self, tt):
+        while self.n <= int(tt * FPS) and self.p:
+            raw = self.p.stdout.read(self.w * self.h * 3)
+            if len(raw) < self.w * self.h * 3: self.p = None; break
+            foto = Image.frombytes("RGB", (self.w, self.h), raw)
+            im = Image.new("RGBA", (self.w, self.h), (0, 0, 0, 0)); im.paste(foto, (0, 0), self.m)
+            ImageDraw.Draw(im).rounded_rectangle([0, 0, self.w - 1, self.h - 1], 26, outline=ROJO + (255,), width=6)
+            self.ultimo = im; self.n += 1
+        return self.ultimo
+
 def render(noticia, paneles, tramos, voz_wav, salida, audio_final):
     lienzo = extender(os.path.join(RAIZ, "videos", "plato", "fondos", "escudo_centro.png"))
     pres = pr.Presentador()
     # Fondo del vertical: el plató desenfocado y oscurecido
     fondo = lienzo.resize((W, round(lienzo.height * W / lienzo.width))).resize((W, H)).filter(ImageFilter.GaussianBlur(25))
     fondo = Image.blend(fondo, Image.new("RGB", (W, H), (6, 8, 18)), 0.55).convert("RGBA")
-    imgs = [panel(p) for p in paneles]
+    imgs = [PanelVideo(p["video"], B[2] - B[0], B[3] - B[1]) if p.get("video") else panel(p) for p in paneles]
     # rótulo del titular (bajo el presentador)
     rotulo = Image.new("RGBA", (W, 130), (0, 0, 0, 0)); dr = ImageDraw.Draw(rotulo)
     dr.rectangle([0, 0, W, 130], fill=(0, 0, 0, 170)); dr.rectangle([0, 0, 18, 130], fill=ROJO)
@@ -109,6 +126,7 @@ def render(noticia, paneles, tramos, voz_wav, salida, audio_final):
         j = max(i for i, x in enumerate(tramos) if x[0] <= t)
         ini, fin = tramos[j][0], tramos[j][1]
         def pan(i, tt):
+            if isinstance(imgs[i], PanelVideo): return imgs[i].en(max(0.0, tt - tramos[i][0])), (B[0], B[1])
             im = imgs[i]; zz = 1 + 0.03 * (tt - tramos[i][0]) / (tramos[i][1] - tramos[i][0])
             w2, h2 = round(im.width * zz), round(im.height * zz)
             return im.resize((w2, h2), Image.BILINEAR), (B[0] - (w2 - im.width) // 2, B[1] - (h2 - im.height) // 2)
@@ -129,7 +147,12 @@ def main(ruta_json, salida):
     global A_ALTO, B, VENTANA
     if all(p.get("completa") for p in paneles):
         A_ALTO, B, VENTANA = 800, (40, 818, 1040, 1480), (450, 215, 1235, 796)
+    tmp = os.path.join(os.path.dirname(os.path.abspath(salida)), "plato_tmp"); os.makedirs(tmp, exist_ok=True)
     for p in paneles:
+        if p.get("anim"):  # jugada animada (scripts/piezas/jugada_animada.py)
+            p["video"] = os.path.join(tmp, p["anim"] + ".mp4")
+            subprocess.run([sys.executable, os.path.join(RAIZ, "scripts", "piezas", "jugada_animada.py"), p["anim"], p["video"]], check=True)
+            p.setdefault("ruta", p["video"])
         if not os.path.isabs(p["ruta"]): p["ruta"] = os.path.join(RAIZ, p["ruta"])
         if "brillo" in p: p["brillo"] = tuple(p["brillo"])
         if "color" in p: p["color"] = tuple(p["color"])
