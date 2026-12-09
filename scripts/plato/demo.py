@@ -23,6 +23,11 @@ INICIO = 0.15      # silencio antes de la primera frase (s)
 HUECO = 0.3        # silencio entre frases (s); el json puede cambiarlo con "hueco"
 VELOCIDAD = "+12%"  # velocidad de la voz; el json puede cambiarla con "velocidad"   # tramo sin voz (por ejemplo, la imagen del canal al final)
 
+TONO = "__TONO:"
+# Tono de cada frase (en el json: "tono" en la frase): (velocidad extra %, tono Hz, volumen %)
+TONOS = {"neutro": (0, -6, 0), "entusiasmo": (8, 6, 12), "alegre": (5, 3, 6), "preocupado": (-8, -16, -6),
+         "dubitativo": (-12, -11, -8), "indignado": (4, -2, 15), "serio": (-4, -10, 0)}
+
 def voz(texto, wav):
     if texto == PAUSA:
         return np.zeros(int(2.2 * SR), dtype=np.float32)
@@ -34,10 +39,15 @@ def voz(texto, wav):
                         "-ac", "1", "-ar", str(SR), "-sample_fmt", "s16", wav], check=True)
         with wave.open(wav) as w:
             return np.frombuffer(w.readframes(w.getnframes()), "<i2").astype(np.float32) / 32768
+    tono = "neutro"
+    if texto.startswith(TONO):   # "__TONO:entusiasmo__texto": cambia velocidad, tono y volumen de esa frase
+        tono, texto = texto[len(TONO):].split("__", 1)
+    rate, pitch, vol = TONOS.get(tono, TONOS["neutro"])
     texto = pronunciar(nombres(texto))
     import edge_tts
     mp3 = wav.replace(".wav", ".mp3")
-    asyncio.run(edge_tts.Communicate(texto, "es-ES-AlvaroNeural", rate=VELOCIDAD, pitch="-6Hz").save(mp3))
+    base = int(VELOCIDAD.rstrip("%"))
+    asyncio.run(edge_tts.Communicate(texto, "es-ES-AlvaroNeural", rate=f"{base + rate:+d}%", pitch=f"{pitch:+d}Hz", volume=f"{vol:+d}%").save(mp3))
     subprocess.run([FF, "-y", "-loglevel", "error", "-i", mp3, "-af",
                     "aresample=44100,silenceremove=start_periods=1:start_threshold=-45dB:stop_periods=-1:stop_duration=0.18:stop_threshold=-45dB:stop_silence=0.15,bass=g=3:f=120,acompressor=threshold=0.1:ratio=2.5:attack=20:release=250",
                     "-ac", "1", "-ar", str(SR), "-sample_fmt", "s16", wav], check=True)

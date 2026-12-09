@@ -120,5 +120,15 @@ def portada():
     d.text((VW / 2, 1772), t, font=F(60), fill=BLANCO, anchor="mm")
     im.convert("RGB").save(OUT + "00_portada.jpg", quality=93)
 
+def portada_usuario():
+    """Portada del usuario (ChatGPT): solo se ponen los escudos reales en los círculos (PSV local a la izquierda)."""
+    im = Image.open(OUT + "originales/portada_usuario.png").convert("RGBA").resize((VW, VH), Image.LANCZOS)
+    for ruta, cx in ((PSV, 222), (ATM, 857)):
+        g = Image.new("RGBA", (VW, VH), (0, 0, 0, 0)); ImageDraw.Draw(g).ellipse([cx - 78, 255 - 78, cx + 78, 255 + 78], fill=(255, 255, 255, 70))
+        im.alpha_composite(g.filter(ImageFilter.GaussianBlur(18)))
+        escudo_caja(im, ruta, cx, 255, 118, 128)   # misma caja para los dos
+    im.convert("RGB").save(OUT + "00_portada.jpg", quality=93)
+
 if __name__ == "__main__":
-    portada(); p01_resultado(); p03_baena(); p05_stats(); p07_diez(); p08_tabla(); p09_pregunta()
+    # portada()   # la sustituye la portada del usuario
+    portada_usuario(); p01_resultado(); p03_baena(); p05_stats(); p07_diez(); p08_tabla(); p09_pregunta()

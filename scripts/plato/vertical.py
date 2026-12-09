@@ -156,7 +156,7 @@ def main(ruta_json, salida):
         if not os.path.isabs(p["ruta"]): p["ruta"] = os.path.join(RAIZ, p["ruta"])
         if "brillo" in p: p["brillo"] = tuple(p["brillo"])
         if "color" in p: p["color"] = tuple(p["color"])
-    frases = [f["hablado"] if isinstance(f, dict) else f for f in n["frases"]]
+    frases = [(demo.TONO + f["tono"] + "__" if f.get("tono") else "") + f.get("hablado", "") if isinstance(f, dict) else f for f in n["frases"]]
     # Frases grabadas por el autor: {"audio": "videos/voz/xxx.m4a", "subtitulo": "..."} en lugar de "hablado"
     frases = [demo.AUDIO + (f["audio"] if os.path.isabs(f["audio"]) else os.path.join(RAIZ, f["audio"]))
               if isinstance(f, dict) and f.get("audio") else x for f, x in zip(n["frases"], frases)]

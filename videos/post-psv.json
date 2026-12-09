@@ -6,43 +6,53 @@
   "frases": [
     {
       "hablado": "Empate en el ochenta y cinco, y el Atleti se queda a un punto de la eliminación.",
-      "subtitulo": "Empate en el 85' y el Atleti, a un punto de la eliminación"
+      "subtitulo": "Empate en el 85' y el Atleti, a un punto de la eliminación",
+      "tono": "preocupado"
     },
     {
-      "hablado": "Kovar se lleva por delante a Baena, y el VAR pita penalti.",
-      "subtitulo": "Kovar se lleva a Baena y el VAR pita penalti"
+      "hablado": "¡Kovar se lleva por delante a Baena, y el VAR pita penalti!",
+      "subtitulo": "Kovar se lleva a Baena y el VAR pita penalti",
+      "tono": "entusiasmo"
     },
     {
-      "hablado": "Grimaldo la pone por el centro, con Kovar tirado a su derecha. Cero a uno.",
-      "subtitulo": "Grimaldo, por el centro: 0-1"
+      "hablado": "Grimaldo la pone por el centro, con Kovar tirado a su derecha. ¡Cero a uno!",
+      "subtitulo": "Grimaldo, por el centro: 0-1",
+      "tono": "alegre"
     },
     {
       "hablado": "Mala noticia: Baena se retira lesionado en el treinta y dos.",
-      "subtitulo": "Baena se retira lesionado en el 32'"
+      "subtitulo": "Baena se retira lesionado en el 32'",
+      "tono": "preocupado"
     },
     {
       "hablado": "Barrios regatea al portero, pero Yarek saca el segundo sobre la línea.",
-      "subtitulo": "Yarek saca el segundo sobre la línea"
+      "subtitulo": "Yarek saca el segundo sobre la línea",
+      "tono": "entusiasmo"
     },
     {
       "hablado": "Quince tiros, cinco a puerta y dos ocasiones claras falladas. El Atleti no lo mata.",
-      "subtitulo": "15 tiros, 5 a puerta… y no lo mata"
+      "subtitulo": "15 tiros, 5 a puerta… y no lo mata",
+      "tono": "dubitativo"
     },
     {
       "hablado": "Y lo paga: centro de Dest, cabezazo de Lammers, paradón de Oblak… y Pepi la pica en el rechace.",
-      "subtitulo": "Dest, Lammers, paradón de Oblak… y Pepi"
+      "subtitulo": "Dest, Lammers, paradón de Oblak… y Pepi",
+      "tono": "preocupado"
     },
     {
-      "hablado": "Y encima, el árbitro manda a Hjulmand a la banda con Cardoso ya fuera. El Atleti, con diez.",
-      "subtitulo": "El árbitro deja al Atleti con diez en el 88'"
+      "hablado": "Y encima, el árbitro manda a Hjulmand a la banda con Cardoso ya fuera. ¡El Atleti, con diez!",
+      "subtitulo": "El árbitro deja al Atleti con diez en el 88'",
+      "tono": "indignado"
     },
     {
       "hablado": "El Atleti es decimonoveno con ocho puntos. El vigésimo quinto, que hoy estaría eliminado, tiene siete.",
-      "subtitulo": "19.º con 8 puntos; el 25.º tiene 7"
+      "subtitulo": "19.º con 8 puntos; el 25.º tiene 7",
+      "tono": "serio"
     },
     {
       "hablado": "¿Faltó matar el partido, o nos lo quitó el árbitro? Te leo en comentarios.",
-      "subtitulo": "¿Faltó matar el partido o fue el árbitro?"
+      "subtitulo": "¿Faltó matar el partido o fue el árbitro?",
+      "tono": "dubitativo"
     }
   ],
   "imagen": {
