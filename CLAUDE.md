@@ -8,6 +8,7 @@ Canal de YouTube/TikTok "Diario Colchonero" sobre el Atlético de Madrid. Web: d
 - No usar la foto del Cholo de Bolavip que se borró.
 - Si el usuario manda su propia portada, sustituye a la generada (comentar la línea que guarda la portada en el script).
 - Portadas del Short y del largo, siempre distintas.
+- Logo del canal (el oso) en TODAS las portadas: arriba a la izquierda, pequeño (~140 px en 1080x1920, `logo(im, 110, 40, 140)` de scripts/paneles.py) y sin texto, para que no quite fuerza al titular. También en las portadas que mande el usuario.
 
 ## Textos y guion
 - Escribir "Oblak" (nunca "Jan Oblak") y "River" (no "River Plate").

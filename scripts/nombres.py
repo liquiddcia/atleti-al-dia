@@ -29,6 +29,7 @@ PRONUNCIACION = {
     "Sorloth": "Sórlot",
     "Mauro Junior": "Mauro Yúnior",
     "Hjulmand": "Yúlmand",
+    "Le Normand": "Le Normán",
     "Kovar": "Kóvar",
 }
 
