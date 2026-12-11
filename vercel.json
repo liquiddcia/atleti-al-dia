@@ -11,6 +11,14 @@
     }
   },
   "rewrites": [
-    { "source": "/api/comentarios", "destination": "/api/like?tipo=comentarios" }
-  ]
+    {
+      "source": "/api/comentarios",
+      "destination": "/api/like?tipo=comentarios"
+    }
+  ],
+  "git": {
+    "deploymentEnabled": {
+      "granja-datos": false
+    }
+  }
 }

@@ -1,0 +1,66 @@
+{
+  "canal": "Diario Colchonero",
+  "web": "diariocolchonero.com",
+  "nicho": "Atlético de Madrid: actualidad, partidos, fichajes y polémicas del club rojiblanco",
+  "idioma": "español de España",
+  "zona_horaria": "Europe/Madrid",
+
+  "tendencias": {
+    "umbral": 10,
+    "max_videos_por_ejecucion": 2,
+    "max_candidatos": 25,
+    "busquedas_noticias": [
+      "\"Atlético de Madrid\"",
+      "Simeone Atlético",
+      "Atlético de Madrid fichajes",
+      "Metropolitano Atlético"
+    ],
+    "busquedas_youtube": ["Atlético de Madrid", "Atleti noticias"],
+    "dias_sin_repetir_tema": 7
+  },
+
+  "guion": {
+    "duracion_objetivo_segundos": 240,
+    "escenas_min": 8,
+    "escenas_max": 14,
+    "buscar_en_internet": true
+  },
+
+  "voz": {
+    "voz": "es-ES-AlvaroNeural",
+    "velocidad": "+16%",
+    "tono": "-6Hz"
+  },
+
+  "miniaturas": {
+    "versiones": 10,
+    "rotar_mejores": 3,
+    "horas_por_miniatura": 48
+  },
+
+  "publicacion": {
+    "privacidad_final": "public",
+    "categoria_youtube": "17",
+    "margen_minutos": 45,
+    "horas_pico": {
+      "lunes": ["19:00"],
+      "martes": ["19:00"],
+      "miercoles": ["19:00"],
+      "jueves": ["19:00"],
+      "viernes": ["18:00"],
+      "sabado": ["12:00", "18:00"],
+      "domingo": ["12:00", "18:00"]
+    }
+  },
+
+  "retencion": {
+    "segundos_gancho": 3,
+    "minimo_a_los_3s": 0.70,
+    "horas_minimas_para_medir": 48,
+    "dias_maximos_para_medir": 7,
+    "rehacer_video": true,
+    "max_reintentos": 1
+  },
+
+  "modelo": "claude-opus-5-5"
+}

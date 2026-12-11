@@ -1,0 +1,6 @@
+anthropic>=2.20
+pydantic>=2
+edge-tts
+imageio-ffmpeg
+pillow
+numpy

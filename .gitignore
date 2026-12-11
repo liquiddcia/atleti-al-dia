@@ -2,3 +2,6 @@ node_modules/
 .vercel
 .env
 .env.local
+granja/datos/
+granja/trabajo/
+__pycache__/
