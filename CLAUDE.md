@@ -29,6 +29,12 @@ Canal de YouTube/TikTok "Diario Colchonero" sobre el Atlético de Madrid. Web: d
 - Previas: un solo ángulo fuerte, no un repaso de once/bajas/datos.
 - Títulos: el gancho delante (nunca empezar por "POST PARTIDO |" o "PREVIA COLCHONERA |").
 - Un tema por Short; si hay más, dos Shorts.
+- Fórmula "nombre grande" (un Short de otro canal, "¿Phil Foden al Atlético?", 33K vistas con 500 suscriptores): cuando haya un rumor REAL con una estrella (aunque sea un sondeo), Short de ~50 s:
+  - Segundo 0: "¿[ESTRELLA] AL ATLETI?" en titular y la primera frase ("El Atlético quiere fichar a X y esto podría cambiarlo todo"), sin presentación.
+  - Luego: por qué encaja (2-3 virtudes), el problema (su club, el precio) y el plan o el dato real.
+  - Cierre con una pregunta fácil: "¿Te imaginas a X en el Atleti?".
+  - Portada con la cara del jugador muy grande y la pregunta.
+  - Solo con datos reales (los que pase el usuario, p. ej. Fabrizio Fauno): nunca inventar fichajes ni inflar rumores.
 
 ## Entrega y subida
 - Entregar siempre los archivos con SendUserFile.
