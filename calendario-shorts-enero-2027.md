@@ -16,7 +16,7 @@ Formato: 25-35 s, vertical, subtítulos grandes, el primer segundo es el gancho.
 
 | Fecha | Jugador | Tipo | Gancho (primeros 2 s) |
 |---|---|---|---|
-| Vie 12 dic | **Plan de enero (portada de la serie)** | Resumen | "5 nombres. 4 puestos. El plan secreto del Atleti para enero" |
+| Vie 12 dic | **Capítulo 1: ¿qué puestos necesita el Atleti?** | Análisis | "El Atleti tiene 4 agujeros. ¿Sabes cuáles?" |
 | Sáb 13 dic | **Lisandro Martínez** | Fichaje | "El Atleti quiere a un campeón del mundo… y lo quiere cedido" |
 | Dom 14 dic | **Zubimendi** | Fichaje | "El Arsenal pide 90 millones por él. ¿Locura?" |
 | Lun 15 dic | **Sergi Cardona** | Fichaje | "Simeone necesita laterales YA" |
@@ -35,6 +35,17 @@ Formato: 25-35 s, vertical, subtítulos grandes, el primer segundo es el gancho.
 | 3-10 ene | **Reservado a novedades** (3 huecos) | Última hora | Short rápido con el rumor que más se mueva |
 
 ## Guiones de ejemplo (para que copies el estilo)
+
+**Capítulo 1: puestos que necesita el Atleti (12 dic)**
+- Gancho: "El Atleti tiene cuatro agujeros. ¿Sabes cuáles?"
+- Cuerpo, un puesto cada 4-5 s con una pizarra o campo en pantalla (según la prensa que cito más abajo):
+  1. **Lateral izquierdo:** prioridad absoluta de Simeone. Suena Cardona.
+  2. **Lateral derecho:** el otro fichaje que pide el míster.
+  3. **Mediocentro:** solo si hay salidas, según Fichajes.net. Aquí encaja el nombre de Zubimendi.
+  4. **Delantero centro:** si se va Sørloth, hará falta un nueve.
+- Giro: "Pero ojo, esto es lo que dice la prensa. ¿Tú qué puesto cambiarías primero?"
+- Cierre: "Alemany tiene cinco nombres para estos puestos. Desde mañana, uno por día. Sígueme."
+- Opcional: añade tu opinión ("yo creo que el más urgente es…"). Señala que es tu opinión, no un dato.
 
 **Lisandro Martínez (13 dic)**
 - Gancho: "El Atleti quiere a un campeón del mundo."
