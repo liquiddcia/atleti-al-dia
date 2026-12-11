@@ -1,0 +1,36 @@
+# Proceso de Shorts: rumores del Atleti, enero 2027
+
+Documento de traspaso. Si lo lees en una sesión nueva, esto es todo el contexto.
+
+## Objetivo
+Un Short vertical (1080x1920, 25-40 s) por jugador sobre rumores de fichajes y salidas del Atlético para el mercado de invierno, del 12 dic 2026 al 10 ene 2027. Canal: Diario Colchonero.
+
+## Archivos
+- `calendario-shorts-enero-2027.md`: fechas, jugador de cada día, gancho, estructura y guiones de ejemplo.
+- `portadas-shorts-enero-2027.md`: prompt de portada (9:16) y título en pantalla de cada vídeo.
+- `.github/workflows/video-short-puestos.yml`: capítulo 1 (puestos que necesita el Atleti). Es la plantilla para los demás.
+
+## Formato del workflow (igual que las previas)
+- `workflow_dispatch`, ubuntu, Python: Pillow para las imágenes, edge-tts (voz `es-ES-AlvaroNeural`, rate +16 %, pitch -6Hz) y ffmpeg de imageio-ffmpeg.
+- Un script crea las imágenes (`short.py`) y otro monta el vídeo (`montar.py`): lista `SEG` de (imagen, locución), zoom alterno, pausas recortadas.
+- Escudos desde `public/escudos/`; si falta, respaldo dibujado.
+- Resultado: artifact con el `.mp4` y las imágenes. Un workflow por capítulo.
+
+## Reglas de contenido
+- Todo es **rumor de prensa**: "según...", "suena", "se estudia". Nunca "ficha" ni "oficial".
+- Etiqueta **RUMOR** visible en cada vídeo.
+- Los jugadores marcados con ⚠️ en el calendario vienen de una sola fuente: verificar antes de publicar.
+- Sin rostros generados de jugadores reales; fotos solo propias o con licencia.
+- Cada vídeo cierra con una pregunta para comentarios y el teaser del siguiente.
+
+## Estado
+- Hecho: capítulo 1 (workflow, probado solo en imagen), calendario, prompts de portada.
+- Pendiente: capítulo 2 (Lisandro Martínez) y siguientes, uno por día en el orden del calendario.
+- Pendiente de decidir: quitar o no a Varela, frase de opinión propia, música de fondo.
+- Limitación: la sesión en la nube no llega al servicio de voz; el vídeo se genera en GitHub Actions. El workflow debe estar en `main` para poder lanzarlo.
+
+## Material que hace falta por vídeo
+Portada 9:16 en `videos/imagenes/`, 1-2 fotos del jugador (con licencia), escudo PNG del club en `public/escudos/`, captura del titular (opcional), música en `assets/musica/` (opcional).
+
+## Cómo pedir un capítulo
+"Lee PROCESO-SHORTS.md y haz el capítulo N siguiendo el de `video-short-puestos.yml`."
