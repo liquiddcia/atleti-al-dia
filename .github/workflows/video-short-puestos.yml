@@ -1,0 +1,155 @@
+name: Short cap 1 - Puestos que necesita el Atleti
+on: workflow_dispatch
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar
+        run: pip install edge-tts imageio-ffmpeg pillow numpy
+      - name: Crear imagenes y short vertical
+        run: |
+          mkdir w && cd w
+          cat > short.py <<'PYEOF'
+          from PIL import Image, ImageDraw, ImageFont, ImageFilter as _F
+          import glob, os
+          def find(n): return [f for f in glob.glob('/usr/share/fonts/**/*.ttf',recursive=True) if f.endswith('/'+n)][0]
+          FB, FR = find('LiberationSans-Bold.ttf'), find('LiberationSans-Regular.ttf')
+          B=lambda s:ImageFont.truetype(FB,s); R=lambda s:ImageFont.truetype(FR,s)
+          W,H=1080,1920   # vertical (Shorts)
+          RED=(203,53,43); WHITE=(255,255,255); GREY=(200,204,220); CARD=(255,255,255,24); AMB=(240,175,45)
+          ESC=Image.open('../public/escudos/escudoB.png').convert('RGBA') if os.path.isfile('../public/escudos/escudoB.png') else None
+          def pegar(im,cx,cy,size):
+              if ESC is None: return
+              e=ESC.copy(); e.thumbnail((size,size)); im.paste(e,(int(cx-e.width/2),int(cy-e.height/2)),e)
+          def _fondo():
+              g=Image.new('RGB',(W,H)); px=g.load()
+              for y in range(0,H,2):
+                  for x in range(0,W,2):
+                      k=(x/W*0.4+y/H*0.6); px[x,y]=(int(8+40*k),int(12+4*k),int(30+8*(1-k)))
+              g=g.resize((W//2,H//2)).resize((W,H),Image.BILINEAR).convert('RGBA')
+              luz=Image.new('RGBA',(W,H),(0,0,0,0)); dl=ImageDraw.Draw(luz)
+              dl.ellipse([-400,-300,800,500],fill=(203,53,43,95)); dl.ellipse([500,1300,1500,2300],fill=(40,80,200,80))
+              g=Image.alpha_composite(g,luz.filter(_F.GaussianBlur(150)))
+              vin=Image.new('L',(W,H),0); ImageDraw.Draw(vin).ellipse([-W*0.3,-H*0.2,W*1.3,H*1.2],fill=255)
+              vin=vin.filter(_F.GaussianBlur(200))
+              return Image.composite(g,Image.new('RGBA',(W,H),(0,0,0,255)),vin).convert('RGB')
+          FONDO=_fondo()
+          def base(kicker="MERCADO DE ENERO 2027"):
+              im=FONDO.copy(); d=ImageDraw.Draw(im,'RGBA')
+              d.rounded_rectangle([60,110,72,190],6,fill=RED)
+              d.text((96,150),kicker,font=B(40),fill=GREY,anchor="lm")
+              pegar(im,W-130,150,110)
+              d.rectangle([0,H-130,W,H],fill=(0,0,0,150)); d.rectangle([0,H-130,W,H-126],fill=RED)
+              d.text((W//2,H-65),"DIARIO COLCHONERO · diariocolchonero.com",font=B(30),fill=WHITE,anchor="mm")
+              return im,d
+          def rumor(d,y):
+              d.rounded_rectangle([W//2-110,y,W//2+110,y+62],31,fill=AMB); d.text((W//2,y+31),"RUMOR",font=B(36),fill=(30,20,10),anchor="mm")
+          def campo(d,x0,y0,w,h,zona):
+              # campo vertical (portería abajo, ataque arriba); zona = (cx,cy) en fracciones 0-1
+              L=(220,230,225)
+              d.rounded_rectangle([x0,y0,x0+w,y0+h],18,fill=(20,96,62,235),outline=L,width=4)
+              d.line([(x0,y0+h//2),(x0+w,y0+h//2)],fill=L,width=3)
+              r=int(w*0.14); d.ellipse([x0+w//2-r,y0+h//2-r,x0+w//2+r,y0+h//2+r],outline=L,width=3)
+              for yy,s in ((y0,1),(y0+h,-1)):
+                  d.rectangle([x0+w*0.25,min(yy,yy+s*h*0.17),x0+w*0.75,max(yy,yy+s*h*0.17)],outline=L,width=3)
+              if zona:
+                  cx,cy=x0+w*zona[0],y0+h*zona[1]
+                  glow=Image.new('RGBA',(W,H),(0,0,0,0)); dg=ImageDraw.Draw(glow)
+                  dg.ellipse([cx-120,cy-120,cx+120,cy+120],fill=(203,53,43,170))
+                  return glow.filter(_F.GaussianBlur(30)),(cx,cy)
+              return None,None
+          out=[]
+          def save(im,name): im.convert("RGB").save(name); out.append(name)
+          def puesto(n,titulo,linea1,linea2,zona,nombre):
+              im,d=base()
+              d.text((W//2,330),f"PUESTO {n} DE 4",font=B(44),fill=RED,anchor="mm")
+              d.text((W//2,430),titulo,font=B(92),fill=WHITE,anchor="mm")
+              glow,pt=campo(d,190,520,700,830,zona)
+              if glow is not None:
+                  im.paste(glow,(0,0),glow); d=ImageDraw.Draw(im,'RGBA')
+                  d.ellipse([pt[0]-34,pt[1]-34,pt[0]+34,pt[1]+34],fill=RED,outline=WHITE,width=5)
+                  d.text((pt[0],pt[1]),"?",font=B(44),fill=WHITE,anchor="mm")
+              d.rounded_rectangle([60,1390,W-60,1690],28,fill=CARD,outline=(255,255,255,45),width=2)
+              d.text((W//2,1470),linea1,font=B(58),fill=WHITE,anchor="mm")
+              d.text((W//2,1550),linea2,font=R(44),fill=GREY,anchor="mm")
+              d.text((W//2,1630),nombre,font=B(50),fill=AMB,anchor="mm")
+              rumor(d,1712)
+              return im
+          # 0 gancho
+          im,d=base("CAPÍTULO 1 · SERIE ENERO")
+          pegar(im,W//2,560,380)
+          d.text((W//2,900),"EL ATLETI",font=B(120),fill=WHITE,anchor="mm")
+          d.text((W//2,1030),"TIENE 4",font=B(150),fill=RED,anchor="mm")
+          d.text((W//2,1170),"AGUJEROS",font=B(120),fill=WHITE,anchor="mm")
+          d.text((W//2,1360),"¿Sabes cuáles?",font=R(70),fill=GREY,anchor="mm")
+          save(im,"00_gancho.png")
+          save(puesto(1,"LATERAL IZQUIERDO","Prioridad absoluta de Simeone","Según la prensa, el primer fichaje",(0.12,0.62),"Suena: Sergi Cardona"),"01_lateral_izq.png")
+          save(puesto(2,"LATERAL DERECHO","El otro fichaje que pide el míster","Dos laterales, la gran necesidad",(0.88,0.62),"Nombre: aún sin confirmar"),"02_lateral_der.png")
+          save(puesto(3,"MEDIOCENTRO","Solo si hay salidas","Habría que liberar masa salarial",(0.5,0.52),"Suena: Zubimendi (80-90 M€)"),"03_mediocentro.png")
+          save(puesto(4,"DELANTERO CENTRO","Si se va Sørloth, hará falta un 9","Un fichaje de unos 25 millones",(0.5,0.12),"Suena: Gustavo Varela"),"04_delantero.png")
+          # 5 cierre
+          im,d=base("CAPÍTULO 1 · SERIE ENERO")
+          d.text((W//2,520),"¿QUÉ PUESTO",font=B(130),fill=WHITE,anchor="mm")
+          d.text((W//2,660),"CAMBIARÍAS",font=B(130),fill=WHITE,anchor="mm")
+          d.text((W//2,800),"PRIMERO?",font=B(150),fill=RED,anchor="mm")
+          d.text((W//2,1000),"Cuéntamelo en comentarios",font=R(60),fill=GREY,anchor="mm")
+          d.rounded_rectangle([90,1180,W-90,1500],30,fill=CARD,outline=(255,255,255,45),width=2)
+          d.text((W//2,1260),"MAÑANA · CAPÍTULO 2",font=B(46),fill=RED,anchor="mm")
+          d.text((W//2,1360),"Lisandro Martínez",font=B(84),fill=WHITE,anchor="mm")
+          d.text((W//2,1445),"¿El campeón del mundo que busca Alemany?",font=R(38),fill=GREY,anchor="mm")
+          save(im,"05_cierre.png")
+          cs=Image.new('RGB',(1080*3//3,640),(10,10,14))
+          for i,n in enumerate(out):
+              t=Image.open(n).resize((180,320)); cs.paste(t,(i*180,0))
+          cs.save("contacto.png"); print(len(out))
+          PYEOF
+          cat > montar.py <<'PYEOF'
+          import os, re, subprocess, asyncio
+          FF = os.environ.get("FF", "ffmpeg")
+          FAKE = os.environ.get("FAKE") == "1"
+          OUT = "salida"; os.makedirs(OUT, exist_ok=True)
+          SEG = [
+          ("00_gancho.png", """El Atleti tiene cuatro agujeros. ¿Sabes cuáles? Según la prensa, esto es lo que necesita el equipo en el mercado de enero."""),
+          ("01_lateral_izq.png", """Uno. Lateral izquierdo. Según Fichajes punto net, es la prioridad absoluta de Simeone, y por aquí ya ha sonado Sergi Cardona."""),
+          ("02_lateral_der.png", """Dos. Lateral derecho. El míster quiere dos laterales, y este es el segundo hueco que hay que cubrir."""),
+          ("03_mediocentro.png", """Tres. Mediocentro, pero solo si hay salidas. Aquí encaja el nombre de Zubimendi, aunque el Arsenal pediría entre ochenta y noventa millones."""),
+          ("04_delantero.png", """Cuatro. Delantero centro. Si Sørloth se marcha, haría falta un nueve de unos veinticinco millones. Y suena Gustavo Varela, del Monza."""),
+          ("05_cierre.png", """Todo esto son rumores de prensa. ¿Y tú, qué puesto cambiarías primero? Cuéntamelo en comentarios. Mañana, capítulo dos: Lisandro Martínez. Síguenos para no perderte el mercado de enero."""),
+          ]
+          def run(cmd): subprocess.run(cmd, check=True, capture_output=True)
+          def dur(p):
+              r = subprocess.run([FF, "-i", p], capture_output=True, text=True).stderr
+              m = re.search(r"Duration: (\d+):(\d+):([\d.]+)", r)
+              return int(m[1])*3600 + int(m[2])*60 + float(m[3])
+          def tts(t, p):
+              if FAKE:
+                  run([FF,"-y","-f","lavfi","-i",f"anullsrc=r=22050:cl=mono:d={len(t)/14}",p]); return
+              import edge_tts
+              t = " ".join(t.split())
+              asyncio.run(edge_tts.Communicate(t, "es-ES-AlvaroNeural", rate="+16%", pitch="-6Hz").save(p))
+          partes = []
+          for i, (img, txt) in enumerate(SEG):
+              raw, fx, seg = f"{OUT}/r{i}.mp3", f"{OUT}/f{i}.wav", f"{OUT}/s{i:02d}.mp4"
+              tts(txt, raw)
+              run([FF,"-y","-i",raw,"-af","aresample=44100,silenceremove=start_periods=1:start_threshold=-45dB:stop_periods=-1:stop_duration=0.18:stop_threshold=-45dB:stop_silence=0.15,bass=g=3:f=120,acompressor=threshold=0.1:ratio=2.5:attack=20:release=250,apad=pad_dur=0.12",fx])
+              d = dur(fx); n = int(d*25)+1
+              z = f"1+0.10*on/{n}" if i % 2 == 0 else f"1.10-0.10*on/{n}"
+              fc = f"[0:v]scale=1620:2880,zoompan=z='{z}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=25,format=yuv420p[v]"
+              run([FF,"-y","-loop","1","-framerate","25","-i",img,"-i",fx,"-filter_complex",fc,"-map","[v]","-map","1:a","-t",f"{d:.2f}","-c:v","libx264","-crf","27","-preset","veryfast","-c:a","aac","-b:a","160k",seg])
+              partes.append(seg); print("segmento", i, round(d,1), "s", flush=True)
+          with open(f"{OUT}/lista.txt","w") as f:
+              for p in partes: f.write("file '"+os.path.basename(p)+"'\n")
+          run([FF,"-y","-f","concat","-safe","0","-i",f"{OUT}/lista.txt","-c","copy",f"{OUT}/short_puestos.mp4"])
+          print("OK", dur(f"{OUT}/short_puestos.mp4"))
+          PYEOF
+          python short.py
+          export FF=$(python -c "import imageio_ffmpeg;print(imageio_ffmpeg.get_ffmpeg_exe())")
+          python montar.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: short-puestos
+          path: |
+            w/salida/short_puestos.mp4
+            w/*.png
