@@ -1,0 +1,29 @@
+{
+  "titular": ["13 AÑOS EN EL ATLETI…", "¿Y AHORA ESTO?"],
+  "frases": [
+    {"hablado": "Trece años en el Atleti… y ahora Giménez dice que el Real Madrid es el más grande del fútbol mundial.", "subtitulo": "«El Madrid es el más grande del mundo»"},
+    {"hablado": "El central uruguayo, que ahora juega en el Depor, habló antes de medirse al Madrid el veinte de diciembre.", "subtitulo": "Ahora en el Depor; el 20 de diciembre, contra el Madrid"},
+    {"hablado": "«El Real Madrid es el más grande del fútbol mundial. Tiene jugadores de clase mundial».", "subtitulo": "«Tiene jugadores de clase mundial»"},
+    {"hablado": "Y fue más allá: «Si vas a nivel individual, son mejores que nosotros. Hay que ser realista».", "subtitulo": "«A nivel individual son mejores que nosotros»"},
+    {"hablado": "Eso sí, ya piensa en cómo hacerles daño: no desesperarse, estar ordenados y defender bien.", "subtitulo": "No desesperarse, orden y defender bien"},
+    {"hablado": "«Tienen atacantes muy veloces. Con espacios, son muy buenos».", "subtitulo": "«Con espacios son muy buenos»"},
+    {"hablado": "Una frase que no va a gustar nada en el Metropolitano, después de más de una década defendiendo la rojiblanca.", "subtitulo": "No va a gustar en el Metropolitano"},
+    {"hablado": "¿Te ha dolido lo de Giménez, o es solo realismo? Te leo en comentarios.", "subtitulo": "¿Te ha dolido o es realismo?"}
+  ],
+  "imagen": {"tipo": "foto", "grande": true, "ruta": "videos/imagenes/gimenez-madrid/01_grande.png"},
+  "suscribete": "medio",
+  "hueco": 0.12,
+  "plato": {
+    "paneles": [
+      {"ruta": "videos/imagenes/gimenez-madrid/01_grande.png", "completa": true, "frases": 1},
+      {"ruta": "videos/imagenes/gimenez-madrid/02_depor.png", "completa": true, "frases": 1},
+      {"ruta": "videos/imagenes/gimenez-madrid/03_clase.png", "completa": true, "frases": 1},
+      {"ruta": "videos/imagenes/gimenez-madrid/04_mejores.png", "completa": true, "frases": 1},
+      {"ruta": "videos/imagenes/gimenez-madrid/05_plan.png", "completa": true, "frases": 1},
+      {"ruta": "videos/imagenes/gimenez-madrid/06_veloces.png", "completa": true, "frases": 1},
+      {"ruta": "videos/imagenes/gimenez-madrid/07_metropolitano.png", "completa": true, "frases": 1},
+      {"ruta": "videos/imagenes/gimenez-madrid/08_pregunta.png", "completa": true, "frases": 1}
+    ]
+  },
+  "portada": "videos/imagenes/gimenez-madrid/00_portada.jpg"
+}
