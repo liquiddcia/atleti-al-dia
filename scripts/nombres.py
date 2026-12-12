@@ -10,6 +10,7 @@ NOMBRES = {
 
 # Cómo debe PRONUNCIAR la voz algunos nombres (solo afecta a lo que se dice, no a lo que se escribe)
 PRONUNCIACION = {
+    "Danjuma": "Danjúma",  # con jota, como se escribe
     "Raphinha": "Rafiña",
     "Aston Villa": "Aston Vila",
     "Hancko": "Janco",

@@ -122,11 +122,12 @@ def paneles():
     # 06 el duelo en la banda
     im, d = base("EL DUELO", "En la banda derecha del Atleti")
     jugador(im, REC + "giuliano.png", 520, 900, ROJO)
-    escc(im, VAL, 1400, 620, 420, 360); d = ImageDraw.Draw(im)
+    jugador(im, REC + "danjuma.png", 1400, 900, NARANJA)
+    escc(im, VAL, 1700, 420, 150, 130); d = ImageDraw.Draw(im)
     borde(d, (960, 620), "VS", F(150), BLANCO, 10)
     for cx, n in ((520, "GIULIANO"), (1400, "DANJUMA")):
         d.rectangle([cx - 300, 1130, cx + 300, 1232], fill=(0, 0, 0)); d.text((cx, 1181), n, font=F(66), fill=BLANCO, anchor="mm")
-    chip(d, 1400, 950, "El más en forma del Valencia", 42, CARD, NARANJA)
+    chip(d, 1400, 1060, "El más en forma del Valencia", 42, CARD, NARANJA)
     im.convert("RGB").save(OUT + "06_duelo.png")
 
     # 07 la tabla
