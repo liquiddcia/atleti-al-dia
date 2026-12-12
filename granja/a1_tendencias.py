@@ -1,8 +1,9 @@
 """AGENTE 1 · TENDENCIAS
-Mira qué está pasando en el nicho (Google News + vídeos que despuntan en YouTube), puntúa cada
-tema de 0 a 10 y solo los que llegan al umbral (10/10 por defecto) pasan al guionista."""
-import datetime, html, re, urllib.parse, urllib.request
-import xml.etree.ElementTree as ET
+Decide de qué será el próximo documental. Mira qué vídeos de viajes y naturaleza están despuntando en
+YouTube (los que multiplican las visitas medias de su canal), propone temas y puntúa cada uno de 0 a 10.
+Solo pasan los que llegan al umbral, y con topes para no gastar de más: máximo de vídeos por semana y
+máximo de temas esperando miniatura."""
+import datetime
 from typing import List
 from pydantic import BaseModel
 import comun as c
@@ -12,36 +13,16 @@ A = "1·tendencias"
 T = c.CFG["tendencias"]
 
 
-def noticias():
-    out = []
-    for q in T["busquedas_noticias"]:
-        url = "https://news.google.com/rss/search?" + urllib.parse.urlencode({"q": q + " when:2d", "hl": "es", "gl": "ES", "ceid": "ES:es"})
-        try:
-            raiz = ET.fromstring(urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=30).read())
-        except Exception as e:
-            c.log(A, "RSS falló", q, e); continue
-        for it in raiz.iter("item"):
-            desc = re.sub("<[^>]+>", " ", html.unescape(it.findtext("description") or ""))
-            out.append({"tipo": "noticia", "titulo": it.findtext("title"), "fecha": it.findtext("pubDate"),
-                        "resumen": " ".join(desc.split())[:300], "url": it.findtext("link")})
-    vistos, unicos = set(), []
-    for n in out:
-        k = n["titulo"].lower()[:70]
-        if k not in vistos:
-            vistos.add(k); unicos.append(n)
-    return unicos[:80]
-
-
 def videos_youtube():
-    """Vídeos de las últimas 72 h en el nicho, con su multiplicador: visitas / media del canal que lo sube."""
+    """Vídeos recientes del nicho con su multiplicador: visitas / media de visitas por vídeo de su canal."""
     if not yt.puede_buscar():
-        c.log(A, "sin credenciales de YouTube: solo se usan noticias"); return []
-    desde = (datetime.datetime.utcnow() - datetime.timedelta(hours=72)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        c.log(A, "sin credenciales de YouTube: se puntúa solo con el conocimiento de Claude"); return []
+    desde = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=T["dias_ventana_youtube"])).strftime("%Y-%m-%dT%H:%M:%SZ")
     ids = []
     for q in T["busquedas_youtube"]:
         try:
             r = yt.get("search", part="id", q=q, type="video", order="viewCount", publishedAfter=desde,
-                       regionCode="ES", relevanceLanguage="es", maxResults=15)
+                       relevanceLanguage="en", videoDuration="long", maxResults=12)
             ids += [i["id"]["videoId"] for i in r.get("items", [])]
         except Exception as e:
             c.log(A, "búsqueda YouTube falló", e)
@@ -55,8 +36,7 @@ def videos_youtube():
         vistas = int(v["statistics"].get("viewCount", 0))
         ch = canales.get(v["snippet"]["channelId"], {}).get("statistics", {})
         media = int(ch.get("viewCount", 0)) / max(int(ch.get("videoCount", 1)), 1)
-        out.append({"tipo": "youtube", "titulo": v["snippet"]["title"], "canal": v["snippet"]["channelTitle"],
-                    "fecha": v["snippet"]["publishedAt"], "visitas": vistas,
+        out.append({"titulo": v["snippet"]["title"], "canal": v["snippet"]["channelTitle"], "visitas": vistas,
                     "multiplicador": round(vistas / media, 1) if media else None})
     return sorted(out, key=lambda x: -(x["multiplicador"] or 0))
 
@@ -66,7 +46,6 @@ class Tema(BaseModel):
     angulo: str
     puntuacion: int
     por_que: str
-    titulares_relacionados: List[str]
 
 
 class Evaluacion(BaseModel):
@@ -74,46 +53,44 @@ class Evaluacion(BaseModel):
 
 
 def ejecutar():
-    recientes = [v["tema"] for v in c.videos()
-                 if v.get("creado", "") >= (c.ahora() - datetime.timedelta(days=T["dias_sin_repetir_tema"])).isoformat()]
-    ns, ys = noticias(), videos_youtube()
-    c.log(A, f"{len(ns)} noticias y {len(ys)} vídeos de YouTube")
-    if not ns and not ys:
-        return []
-    lista = "\n".join(f"- [{n['fecha']}] {n['titulo']} · {n['resumen']}" for n in ns)
-    lista_yt = "\n".join(f"- {y['titulo']} ({y['canal']}) · {y['visitas']} visitas · x{y['multiplicador']} sobre la media del canal" for y in ys[:25])
-    ev = c.preguntar_json(f"""Eres el analista de tendencias del canal. Fecha y hora: {c.fecha_es()}.
+    hechos = c.videos()
+    pendientes = [v for v in hechos if v["etapa"] in ("miniatura", "guion", "voz", "animacion")]
+    cupo = min(T["max_videos_por_semana"] - len(c.videos_ultima_semana()), T["max_pendientes"] - len(pendientes))
+    if cupo <= 0:
+        c.log(A, f"sin cupo: {len(c.videos_ultima_semana())} vídeos esta semana, {len(pendientes)} pendientes"); return []
+    ys = videos_youtube()
+    c.log(A, f"{len(ys)} vídeos de YouTube como señal · cupo de {cupo}")
+    lista_yt = "\n".join(f"- {y['titulo']} ({y['canal']}) · {y['visitas']:,} views · x{y['multiplicador']} the channel's average"
+                         for y in ys[:25]) or "(no data)"
+    hechos_txt = "\n".join("- " + v["tema"] for v in hechos[-60:]) or "(none yet)"
+    ev = c.preguntar_json(f"""You are the topic strategist for a long-form travel and nature documentary YouTube channel
+(English-speaking audience, mostly US). Today is {c.fecha_es(hora=False)}.
 
-Agrupa lo de abajo en temas para un vídeo de YouTube de unos {c.CFG['guion']['duracion_objetivo_segundos'] // 60} minutos y
-puntúa cada tema de 0 a 10 según su potencial de visitas HOY. Sé muy exigente: el 10 es solo para temas
-con todo a favor, y lo normal es que haya cero o uno.
-  - Interés real de la afición ahora mismo (lo repiten muchos medios, es reciente, genera debate).
-  - Señal en YouTube: vídeos del tema que multiplican (x3, x5, x10…) la media de su canal.
-  - Da para un vídeo con datos y un gancho fuerte en los primeros 3 segundos, no solo para un tuit.
-  - Aún no está quemado: no lo hemos hecho ya.
-Nunca subas la nota a un tema que no trate claramente del nicho ({c.CFG['nicho']}).
-Devuelve como mucho {T['max_candidatos']} temas, de mayor a menor nota. En «titulares_relacionados» copia
-literalmente los titulares de la lista que sirven de fuente.
+Propose up to {T['max_candidatos']} documentary topics and score each from 0 to 10 on its potential for views.
+Be demanding: 10 is for topics with everything in their favour.
+  - Curiosity and search demand: would a person click this thumbnail and title? Superlatives, mysteries and
+    «hidden / unknown / forbidden / last» angles over the generic.
+  - YouTube signal: topics close to videos that multiply (x3, x5, x10…) their channel's average views.
+  - FILMABLE WITH GENERIC STOCK FOOTAGE: the video will be narrated over free stock clips (landscapes, cities, animals,
+    nature, people walking, drone shots). Penalise topics that need specific footage of named events, real people or brands.
+  - Depth: enough to narrate {c.CFG['guion']['duracion_objetivo_minutos']} minutes without padding.
+  - Evergreen is a plus, a seasonal hook that is relevant NOW is a plus.
+Never repeat the topics already made. Order from highest to lowest score.
 
-Temas que YA hemos hecho esta semana (no los repitas salvo que haya un giro importante):
-{chr(10).join('- ' + r for r in recientes) or '(ninguno)'}
+Topics already made:
+{hechos_txt}
 
-NOTICIAS (últimas 48 h):
-{lista or '(ninguna)'}
-
-VÍDEOS QUE DESPUNTAN EN YOUTUBE (últimas 72 h):
-{lista_yt or '(sin datos)'}""", Evaluacion)
-    for t in ev.temas[:8]:
+Recent long videos in the niche:
+{lista_yt}""", Evaluacion, "tendencias", A)
+    for t in ev.temas[:6]:
         c.log(A, f"{t.puntuacion}/10 · {t.tema}")
     elegidos = []
     for t in ev.temas:
-        if t.puntuacion >= T["umbral"] and len(elegidos) < T["max_videos_por_ejecucion"]:
-            fuentes = [n for n in ns if n["titulo"] in t.titulares_relacionados]
-            elegidos.append(c.nuevo_video(t.tema, angulo=t.angulo, puntuacion=t.puntuacion, por_que=t.por_que,
-                                          fuentes=fuentes, señal_youtube=ys[:10]))
-            c.log(A, "→ pasa al guionista:", t.tema)
+        if t.puntuacion >= T["umbral"] and len(elegidos) < cupo:
+            elegidos.append(c.nuevo_video(t.tema, etapa="miniatura", angulo=t.angulo, puntuacion=t.puntuacion, por_que=t.por_que))
+            c.log(A, "→ tema elegido, espera miniatura:", t.tema)
     if not elegidos:
-        c.log(A, f"ningún tema llega a {T['umbral']}/10: hoy no se produce nada")
+        c.log(A, f"ningún tema llega a {T['umbral']}/10: hoy no se planifica nada")
     return elegidos
 
 

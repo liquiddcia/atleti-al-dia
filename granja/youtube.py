@@ -70,8 +70,8 @@ def subir_video(ruta, titulo, descripcion, etiquetas, categoria, publicar_en=Non
     resp = _peticion("POST", "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",
                      meta, {"X-Upload-Content-Type": "video/mp4", "X-Upload-Content-Length": str(tam)}, crudo=True)
     destino = resp.headers["Location"]
-    with open(ruta, "rb") as f:
-        r = _peticion("PUT", destino, f.read(), {"Content-Type": "video/mp4"})
+    with open(ruta, "rb") as f:  # se envía en streaming: un vídeo largo pesa varios GB
+        r = _peticion("PUT", destino, f, {"Content-Type": "video/mp4", "Content-Length": str(tam)})
     return r["id"]
 
 

@@ -1,7 +1,7 @@
 """AGENTE 6 · PUBLICADOR
-Sube el vídeo a YouTube programado para la próxima hora de más audiencia (config.json →
-publicacion.horas_pico) sin pisar otro vídeo ya programado, y le pone la miniatura elegida."""
-import datetime
+Sube el vídeo a YouTube programado para la próxima hora de más audiencia (config.json → publicacion.horas_pico,
+en la zona horaria del canal) sin pisar otro vídeo ya programado, y le pone tu miniatura principal."""
+import datetime, os
 import comun as c
 import youtube as yt
 
@@ -27,20 +27,19 @@ def ejecutar():
     hechos = []
     for v in c.en_etapa("publicar"):
         if not yt.configurado():
-            c.log(A, "faltan YT_CLIENT_ID / YT_CLIENT_SECRET / YT_REFRESH_TOKEN: el vídeo queda en los artefactos para subirlo a mano")
+            c.log(A, "faltan YT_CLIENT_ID / YT_CLIENT_SECRET / YT_REFRESH_TOKEN: el vídeo queda hecho pero sin subir")
             c.actualizar(v, "listo_sin_publicar", "sin credenciales de YouTube"); continue
         try:
             g = v["guion"]; cuando = proximo_hueco()
-            vid = yt.subir_video(v["video"], g["titulo_youtube"], g["descripcion"], g["etiquetas"], P["categoria_youtube"],
+            vid = yt.subir_video(v["video"], v["titulo_youtube"], g["descripcion"], g["etiquetas"], P["categoria_youtube"],
                                  publicar_en=cuando.astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z"),
                                  privacidad=P["privacidad_final"])
-            mejor = v["ranking_miniaturas"][0]
             try:
-                yt.poner_miniatura(vid, v["miniaturas"][mejor])
+                yt.poner_miniatura(vid, c.preparar_miniatura(c.miniaturas_de(v)[0], f"{c.carpeta(v)}/miniatura_0.jpg"))
             except Exception as e:  # el canal necesita estar verificado para miniaturas personalizadas
                 c.log(A, "no se pudo poner la miniatura:", e)
-            c.actualizar(v, "publicado", f"programado {cuando:%d/%m %H:%M}", youtube_id=vid, publicar_en=cuando.isoformat(),
-                         miniatura_activa=mejor, pruebas_miniatura=[{"version": mejor, "desde": cuando.isoformat()}])
+            c.actualizar(v, "publicado", f"programado {c.fecha_es(cuando)}", youtube_id=vid, publicar_en=cuando.isoformat(),
+                         miniatura_activa=0, pruebas_miniatura=[{"version": 0, "desde": cuando.isoformat()}])
             c.log(A, f"→ https://youtu.be/{vid} sale el {c.fecha_es(cuando)}"); hechos.append(v)
         except Exception as e:
             c.log(A, "ERROR", e); c.actualizar(v, "error", f"publicador: {e}")

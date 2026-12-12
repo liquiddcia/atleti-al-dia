@@ -2,18 +2,17 @@ name: Granja de vídeos
 
 on:
   schedule:
-    - cron: "13 7 * * *"    # producir: 08:13 en Madrid (invierno)
-    - cron: "13 15 * * *"   # producir: 16:13 en Madrid (invierno)
+    - cron: "13 14 * * *"   # producir: una vez al día (09:13 en Nueva York)
     - cron: "41 */6 * * *"  # revisar: retención y miniaturas cada 6 horas
   workflow_dispatch:
     inputs:
       orden:
-        description: "producir (agentes 1-6), revisar (agente 7) o tema (salta el agente 1)"
+        description: "producir (agentes 1-6), revisar (agente 7), tema (añade un tema tuyo) o prompts (solo lista las miniaturas pendientes)"
         type: choice
-        options: [producir, revisar, tema]
+        options: [producir, revisar, tema, prompts]
         default: producir
       tema:
-        description: "Solo con orden = tema: el tema del vídeo"
+        description: "Solo con orden = tema: el tema del documental"
         required: false
 
 permissions:
@@ -26,9 +25,10 @@ concurrency:
 jobs:
   granja:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 330
     env:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
       YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
       YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
       YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
@@ -69,6 +69,10 @@ jobs:
           if [ "$ORDEN" = "tema" ]; then python granja/granja.py tema "$TEMA"; else python granja/granja.py "$ORDEN"; fi
           python granja/granja.py estado
 
+      - name: Resumen con las miniaturas que faltan
+        if: always()
+        run: python granja/granja.py prompts >> "$GITHUB_STEP_SUMMARY"
+
       - name: Guardar el estado
         if: always()
         run: |
@@ -78,15 +82,3 @@ jobs:
           git add -A
           git diff --cached --quiet || git commit -m "Estado de la granja $(date -u +%FT%TZ)"
           git push origin granja-datos
-
-      - name: Subir vídeos y miniaturas como artefactos
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: granja-${{ github.run_id }}
-          if-no-files-found: ignore
-          retention-days: 14
-          path: |
-            granja/trabajo/*/video.mp4
-            granja/trabajo/*/miniatura*.jpg
-            granja/trabajo/*/escena*.jpg

@@ -9,8 +9,9 @@ DATOS = os.environ.get("GRANJA_DATOS", os.path.join(RAIZ, "datos"))      # estad
 TRABAJO = os.environ.get("GRANJA_TRABAJO", os.path.join(RAIZ, "trabajo"))  # ficheros pesados de cada vídeo
 CFG = json.load(open(os.path.join(RAIZ, "config.json"), encoding="utf-8"))
 TZ = ZoneInfo(CFG["zona_horaria"])
-os.makedirs(DATOS, exist_ok=True)
-os.makedirs(TRABAJO, exist_ok=True)
+MINIATURAS = os.path.join(DATOS, "miniaturas")   # aquí dejas tus miniaturas: <id>.jpg, <id>_2.jpg, <id>_3.jpg
+for _d in (DATOS, TRABAJO, MINIATURAS):
+    os.makedirs(_d, exist_ok=True)
 
 
 def ahora():
@@ -101,6 +102,10 @@ def anotar_leccion(texto, video_id=None):
 
 # ---------------------------------------------------------------- Claude
 _cliente = None
+# USD por millón de tokens (entrada, salida). Solo para estimar el gasto; la búsqueda web se cobra aparte.
+PRECIOS = {"claude-haiku-5-5": (0.10, 0.50), "claude-sonnet-5-5": (2.0, 10.0), "claude-opus-5-5": (4.0, 20.0),
+           "claude-fable-5-2": (8.0, 40.0)}
+_sesion = {"usd": 0.0, "llamadas": 0}
 
 
 def claude():
@@ -111,39 +116,88 @@ def claude():
     return _cliente
 
 
-FALLBACK = dict(betas=["server-side-fallback-2026-07-01"], fallbacks="default")
+def modelo(rol):
+    return CFG["modelos"][rol]
 
 
-def preguntar_json(prompt, esquema, sistema=None, imagenes=(), esfuerzo="high"):
+def _fallback(m):
+    # Haiku 5.5 no admite fallbacks del servidor; Sonnet y Opus sí.
+    return dict(betas=["server-side-fallback-2026-07-01"], fallbacks="default") if any(x in m for x in ("sonnet", "opus", "fable")) else {}
+
+
+def registrar_uso(m, usage, agente):
+    pe, ps = PRECIOS.get(m, (4.0, 20.0))
+    ent, sal = usage.input_tokens or 0, usage.output_tokens or 0
+    usd = (ent * pe + sal * ps) / 1e6
+    _sesion["usd"] += usd; _sesion["llamadas"] += 1
+    g = leer("gasto.json", []); g.append({"cuando": ahora().isoformat(), "agente": agente, "modelo": m, "entrada": ent, "salida": sal, "usd": round(usd, 5)})
+    guardar("gasto.json", g[-1500:])
+
+
+def resumen_gasto():
+    g = leer("gasto.json", []); hace30 = (ahora() - datetime.timedelta(days=30)).isoformat()
+    mes = sum(x["usd"] for x in g if x["cuando"] >= hace30)
+    log("gasto", f"esta ejecución ≈ {_sesion['usd']:.3f} $ en {_sesion['llamadas']} llamadas · últimos 30 días ≈ {mes:.2f} $ "
+                 "(estimado por tokens; la búsqueda web no está incluida)")
+
+
+def preguntar_json(prompt, esquema, rol, agente, sistema=None, esfuerzo="medium"):
     """Una llamada a Claude que devuelve un objeto Pydantic validado (salida estructurada)."""
-    import base64
-    contenido = []
-    for ruta in imagenes:
-        contenido.append({"type": "image", "source": {"type": "base64", "media_type": "image/jpeg",
-                                                      "data": base64.b64encode(open(ruta, "rb").read()).decode()}})
-    contenido.append({"type": "text", "text": prompt})
+    m = modelo(rol)
     r = claude().beta.messages.parse(
-        model=CFG["modelo"], max_tokens=16000, output_format=esquema,
-        output_config={"effort": esfuerzo},
-        system=sistema or f"Trabajas en la redacción del canal de YouTube «{CFG['canal']}». Nicho: {CFG['nicho']}. Escribes en {CFG['idioma']}.",
-        messages=[{"role": "user", "content": contenido}], **FALLBACK)
+        model=m, max_tokens=16000, output_format=esquema, output_config={"effort": esfuerzo},
+        system=sistema or f"You work for the YouTube channel «{CFG['canal']}». Niche: {CFG['nicho']}. Language of everything the audience sees or hears: {CFG['idioma']}.",
+        messages=[{"role": "user", "content": prompt}], **_fallback(m))
+    registrar_uso(m, r.usage, agente)
     if r.stop_reason == "refusal" or r.parsed_output is None:
         raise RuntimeError(f"Claude no devolvió una respuesta válida (stop_reason={r.stop_reason})")
     return r.parsed_output
 
 
-def investigar(prompt, max_busquedas=8):
+def investigar(prompt, rol, agente, max_busquedas=3):
     """Claude con búsqueda web: devuelve un dossier en texto con los datos verificados."""
+    m = modelo(rol)
     mensajes = [{"role": "user", "content": prompt}]
     herramientas = [{"type": "web_search_20260318", "name": "web_search", "max_uses": max_busquedas}]
     for _ in range(5):  # la búsqueda puede pausar el turno (pause_turn); se reanuda tal cual
-        with claude().beta.messages.stream(model=CFG["modelo"], max_tokens=32000, tools=herramientas,
-                                           output_config={"effort": "high"}, messages=mensajes, **FALLBACK) as s:
-            r = s.get_final_message()
+        with claude().beta.messages.stream(model=m, max_tokens=16000, tools=herramientas, output_config={"effort": "medium"},
+                                           messages=mensajes, **_fallback(m)) as st:
+            r = st.get_final_message()
+        registrar_uso(m, r.usage, agente)
         if r.stop_reason != "pause_turn":
             break
         mensajes.append({"role": "assistant", "content": r.content})
     return "\n".join(b.text for b in r.content if b.type == "text")
+
+
+# ---------------------------------------------------------------- miniaturas (las haces tú)
+def miniaturas_de(v):
+    """Archivos de miniatura que has dejado para este vídeo, el principal primero."""
+    hall = []
+    for ext in ("jpg", "jpeg", "png", "webp"):
+        hall += glob.glob(os.path.join(MINIATURAS, f"{v['id']}*.{ext}"))
+    return sorted(set(hall))
+
+
+def preparar_miniatura(ruta, destino):
+    """Recorta a 16:9, 1280x720 y comprime por debajo de los 2 MB que admite YouTube."""
+    from PIL import Image
+    im = Image.open(ruta).convert("RGB"); w, h = im.size
+    if w / h > 16 / 9:
+        nw = int(h * 16 / 9); im = im.crop(((w - nw) // 2, 0, (w - nw) // 2 + nw, h))
+    else:
+        nh = int(w * 9 / 16); im = im.crop((0, (h - nh) // 2, w, (h - nh) // 2 + nh))
+    im = im.resize((1280, 720), Image.LANCZOS)
+    for q in (93, 85, 75, 65, 55):
+        im.save(destino, quality=q)
+        if os.path.getsize(destino) < 1_900_000:
+            break
+    return destino
+
+
+def videos_ultima_semana():
+    desde = (ahora() - datetime.timedelta(days=7)).isoformat()
+    return [v for v in videos() if v.get("creado", "") >= desde and not v.get("origen") and v["etapa"] not in ("error", "descartado")]
 
 
 # ---------------------------------------------------------------- ffmpeg

@@ -1,13 +1,13 @@
 """AGENTE 7 · RETENCIÓN
 Revisa los vídeos ya publicados:
-  · Si la retención cae en los 3 primeros segundos (por debajo de retencion.minimo_a_los_3s), Claude
-    diagnostica el arranque, se guarda la lección para todos los guiones futuros y el tema vuelve al
-    AGENTE 2 con ese diagnóstico para rehacer el vídeo con otro gancho (YouTube no deja cambiar el
-    archivo de un vídeo publicado, así que sale como vídeo nuevo).
-  · Rota las mejores miniaturas del agente 5 en el vídeo publicado, mide el CTR real de cada una y deja
-    fija la que más clics saca.
+  · Si la retención cae en los 3 primeros segundos (por debajo de retencion.minimo_a_los_3s), Claude diagnostica el
+    arranque, se guarda la lección para todos los guiones futuros y el tema vuelve al AGENTE 2 con ese diagnóstico para
+    rehacerlo con otro gancho (YouTube no deja cambiar el archivo de un vídeo publicado: sale como vídeo nuevo, con tus
+    mismas miniaturas).
+  · Si dejaste varias miniaturas (<id>.jpg, <id>_2.jpg, <id>_3.jpg), las va rotando en el vídeo publicado, mide el CTR
+    real de cada una y deja fija la que más clics saca.
 La API de YouTube Analytics da datos por días y con 1-3 días de retraso: por eso los plazos son largos."""
-import datetime
+import datetime, os, shutil
 from pydantic import BaseModel
 import comun as c
 import youtube as yt
@@ -39,37 +39,43 @@ def interpolar(puntos, x):
     return puntos[-1][1]
 
 
+def rehacer(v, dg, gancho):
+    """Crea el vídeo nuevo para el guionista, reutilizando título y miniaturas."""
+    n = c.nuevo_video(v["tema"], angulo=v.get("angulo", ""), puntuacion=v.get("puntuacion"), titulo_youtube=v["titulo_youtube"],
+                      opciones=v.get("opciones", []), origen=v["id"], intento=v.get("intento", 0) + 1, gancho_anterior=gancho,
+                      feedback_retencion=f"{dg.diagnostico} Idea de gancho: {dg.nueva_idea_de_gancho}")
+    for f in c.miniaturas_de(v):
+        shutil.copy(f, os.path.join(c.MINIATURAS, os.path.basename(f).replace(v["id"], n["id"], 1)))
+    return n
+
+
 def revisar_retencion(v):
     filas = curva(v)
     if not filas:
         c.log(A, v["youtube_id"], "aún sin datos de retención"); return False
-    dur = v.get("duracion") or sum(v["duraciones"])
-    punto = R["segundos_gancho"] / dur
-    ret = interpolar(sorted((f["elapsedVideoTimeRatio"], f["audienceWatchRatio"]) for f in filas), punto)
+    dur = v.get("duracion") or 1800
+    ret = interpolar(sorted((f["elapsedVideoTimeRatio"], f["audienceWatchRatio"]) for f in filas), R["segundos_gancho"] / dur)
     resumen = ", ".join(f"{f['elapsedVideoTimeRatio'] * dur:.0f}s→{f['audienceWatchRatio']:.0%}" for f in filas[:12])
     c.log(A, f"{v['youtube_id']} · a los {R['segundos_gancho']} s sigue el {ret:.0%} (mínimo {R['minimo_a_los_3s']:.0%})")
     datos = dict(retencion_3s=ret, curva_inicio=resumen)
     gancho = v["guion"]["escenas"][0]["locucion"]
     if ret >= R["minimo_a_los_3s"]:
         if ret >= R["minimo_a_los_3s"] + 0.10:
-            c.anotar_leccion(f"Gancho que FUNCIONÓ ({ret:.0%} a los 3 s): «{gancho}»", v["id"])
+            c.anotar_leccion(f"Hook that WORKED ({ret:.0%} at 3 s): «{gancho}»", v["id"])
         c.actualizar(v, "revisado", f"retención a 3 s: {ret:.0%} ✔", **datos); return True
-    dg = c.preguntar_json(f"""Este vídeo pierde a la audiencia en los primeros segundos. Diagnostica por qué y qué cambiar.
-Título: {v['guion']['titulo_youtube']}
-Miniatura activa: «{v['textos_miniatura'][v.get('miniatura_activa', 0)]}»
-Retención a los {R['segundos_gancho']} s: {ret:.0%} (objetivo ≥ {R['minimo_a_los_3s']:.0%})
-Curva del principio (segundo → % de espectadores que siguen): {resumen}
-Locución de las 3 primeras escenas:
+    dg = c.preguntar_json(f"""This video loses its audience in the first seconds. Diagnose why and what to change.
+Title: {v['titulo_youtube']}
+Retention at {R['segundos_gancho']} s: {ret:.0%} (target ≥ {R['minimo_a_los_3s']:.0%})
+Start of the curve (second → % of viewers still watching): {resumen}
+Narration of the first 3 scenes:
 {chr(10).join('- ' + e['locucion'] for e in v['guion']['escenas'][:3])}
-Plantillas visuales de las 3 primeras escenas: {[e['plantilla'] for e in v['guion']['escenas'][:3]]}
-En «leccion» escribe UNA regla corta y general para todos los guiones futuros.""", Diagnostico, esfuerzo="medium")
+Visual search terms of the first 3 scenes: {[e['busquedas_visuales'] for e in v['guion']['escenas'][:3]]}
+In «leccion» write ONE short, general rule for all future scripts. In «diagnostico» and «nueva_idea_de_gancho», be specific.""",
+                         Diagnostico, "retencion", A)
     c.anotar_leccion(dg.leccion, v["id"])
     c.actualizar(v, "revisado", f"retención a 3 s: {ret:.0%} ✘ → {dg.diagnostico[:120]}", diagnostico=dg.model_dump(), **datos)
-    intento = v.get("intento", 0)
-    if R["rehacer_video"] and intento < R["max_reintentos"]:
-        c.nuevo_video(v["tema"], angulo=v.get("angulo", ""), puntuacion=v.get("puntuacion"), fuentes=v.get("fuentes", []),
-                      origen=v["id"], intento=intento + 1, gancho_anterior=gancho,
-                      feedback_retencion=f"{dg.diagnostico} Idea de gancho: {dg.nueva_idea_de_gancho}")
+    if R["rehacer_video"] and v.get("intento", 0) < R["max_reintentos"]:
+        rehacer(v, dg, gancho)
         c.log(A, "→ vuelve al guionista con el diagnóstico:", v["tema"])
     return True
 
@@ -87,15 +93,16 @@ def ctr_por_dia(v):
 
 
 def rotar_miniaturas(v):
-    if v.get("miniatura_final") is not None or c.ahora().isoformat() < v["publicar_en"]:
+    archivos = c.miniaturas_de(v)
+    if len(archivos) < 2 or v.get("miniatura_final") is not None or c.ahora().isoformat() < v["publicar_en"]:
         return
-    pruebas = v["pruebas_miniatura"]; candidatas = v["ranking_miniaturas"][:M["rotar_mejores"]]
+    pruebas = v["pruebas_miniatura"]; candidatas = list(range(len(archivos)))
     ultima = datetime.datetime.fromisoformat(pruebas[-1]["desde"])
     if c.ahora() - ultima < datetime.timedelta(hours=M["horas_por_miniatura"]):
         return
     if len(pruebas) < len(candidatas):  # toca probar la siguiente
         sig = candidatas[len(pruebas)]
-        yt.poner_miniatura(v["youtube_id"], v["miniaturas"][sig])
+        yt.poner_miniatura(v["youtube_id"], c.preparar_miniatura(archivos[sig], f"{c.carpeta(v)}/miniatura_{sig}.jpg"))
         pruebas.append({"version": sig, "desde": c.ahora().isoformat()})
         c.actualizar(v, nota=f"miniatura en prueba: v{sig}", pruebas_miniatura=pruebas, miniatura_activa=sig)
         c.log(A, v["youtube_id"], "prueba la miniatura", sig); return
@@ -110,9 +117,10 @@ def rotar_miniaturas(v):
         impr = sum(datos[d][0] for d in dias)
         resultado[p["version"]] = (sum(datos[d][0] * datos[d][1] for d in dias) / impr if impr else 0) if criterio == "ctr" else impr / len(dias)
     ganadora = max(resultado, key=resultado.get)
-    yt.poner_miniatura(v["youtube_id"], v["miniaturas"][ganadora])
-    c.anotar_leccion(f"Miniatura ganadora por {criterio}: «{v['textos_miniatura'][ganadora]}» frente a "
-                     + ", ".join(f"«{v['textos_miniatura'][k]}»" for k in resultado if k != ganadora), v["id"])
+    yt.poner_miniatura(v["youtube_id"], c.preparar_miniatura(archivos[ganadora], f"{c.carpeta(v)}/miniatura_{ganadora}.jpg"))
+    textos = [o["texto"] for o in v.get("opciones", [])]
+    nombre = lambda k: f"«{textos[k]}»" if k < len(textos) else f"opción {k + 1}"
+    c.anotar_leccion(f"Winning thumbnail by {criterio}: {nombre(ganadora)} over " + ", ".join(nombre(k) for k in resultado if k != ganadora), v["id"])
     c.actualizar(v, nota=f"miniatura ganadora: v{ganadora} ({criterio})", miniatura_final=ganadora, miniatura_activa=ganadora,
                  resultado_miniaturas={str(k): x for k, x in resultado.items()})
     c.log(A, v["youtube_id"], "→ miniatura fija:", ganadora, resultado)

@@ -1,55 +1,51 @@
 {
-  "canal": "Diario Colchonero",
-  "web": "diariocolchonero.com",
-  "nicho": "Atlético de Madrid: actualidad, partidos, fichajes y polémicas del club rojiblanco",
-  "idioma": "español de España",
-  "zona_horaria": "Europe/Madrid",
+  "canal": "Travel Documentary Channel",
+  "nicho": "Long-form travel and nature documentaries: destinations, cultures, wildlife and hidden places, narrated over stock footage",
+  "idioma": "English (US)",
+  "zona_horaria": "America/New_York",
 
   "tendencias": {
-    "umbral": 10,
-    "max_videos_por_ejecucion": 2,
-    "max_candidatos": 25,
-    "busquedas_noticias": [
-      "\"Atlético de Madrid\"",
-      "Simeone Atlético",
-      "Atlético de Madrid fichajes",
-      "Metropolitano Atlético"
-    ],
-    "busquedas_youtube": ["Atlético de Madrid", "Atleti noticias"],
-    "dias_sin_repetir_tema": 7
+    "umbral": 9,
+    "max_candidatos": 12,
+    "max_pendientes": 3,
+    "max_videos_por_semana": 2,
+    "busquedas_youtube": ["travel documentary 4K", "hidden places to visit", "wildlife documentary", "most beautiful places in the world"],
+    "dias_ventana_youtube": 30
   },
 
   "guion": {
-    "duracion_objetivo_segundos": 240,
-    "escenas_min": 8,
-    "escenas_max": 14,
-    "buscar_en_internet": true
+    "duracion_objetivo_minutos": 30,
+    "minutos_por_capitulo": 5,
+    "palabras_por_minuto": 150,
+    "buscar_en_internet": true,
+    "max_busquedas": 3
   },
 
   "voz": {
-    "voz": "es-ES-AlvaroNeural",
-    "velocidad": "+16%",
-    "tono": "-6Hz"
+    "voz": "en-GB-RyanNeural",
+    "velocidad": "-3%",
+    "tono": "-2Hz"
   },
 
-  "miniaturas": {
-    "versiones": 10,
-    "rotar_mejores": 3,
-    "horas_por_miniatura": 48
+  "video": {
+    "fps": 25,
+    "crf": 23,
+    "clip_min_segundos": 4,
+    "clip_max_segundos": 8
   },
 
   "publicacion": {
     "privacidad_final": "public",
-    "categoria_youtube": "17",
+    "categoria_youtube": "19",
     "margen_minutos": 45,
     "horas_pico": {
-      "lunes": ["19:00"],
-      "martes": ["19:00"],
-      "miercoles": ["19:00"],
-      "jueves": ["19:00"],
-      "viernes": ["18:00"],
-      "sabado": ["12:00", "18:00"],
-      "domingo": ["12:00", "18:00"]
+      "lunes": ["17:00"],
+      "martes": ["17:00"],
+      "miercoles": ["17:00"],
+      "jueves": ["17:00"],
+      "viernes": ["16:00"],
+      "sabado": ["11:00"],
+      "domingo": ["11:00"]
     }
   },
 
@@ -62,5 +58,15 @@
     "max_reintentos": 1
   },
 
-  "modelo": "claude-opus-5-5"
+  "miniaturas": {
+    "opciones": 3,
+    "horas_por_miniatura": 48
+  },
+
+  "modelos": {
+    "tendencias": "claude-haiku-5-5",
+    "miniaturas": "claude-haiku-5-5",
+    "guion": "claude-sonnet-5-5",
+    "retencion": "claude-haiku-5-5"
+  }
 }
