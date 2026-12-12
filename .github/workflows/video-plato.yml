@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       video:
-        description: "Nombre del json de videos/ (sin .json)"
+        description: "Nombre del json (sin .json); se busca en videos/ y en sus carpetas de categoría"
         required: true
       formato:
         description: "todos, vertical u horizontal"
@@ -32,12 +32,15 @@ jobs:
       - name: Generar el vídeo en el plató
         run: |
           [[ "$VIDEO" =~ ^[A-Za-z0-9_-]+$ ]] || { echo "::error::Nombre no válido"; exit 1; }
+          # El json puede estar en videos/ o en una carpeta de categoría (videos/1-noticias-diarias, ...)
+          J=$(ls videos/"$VIDEO".json videos/[0-9]-*/"$VIDEO".json 2>/dev/null | head -1)
+          [ -n "$J" ] || { echo "::error::No existe el json de $VIDEO"; exit 1; }
           if [ "$FORMATO" != "vertical" ]; then
-            python3 scripts/plato/noticia.py "videos/$VIDEO.json" "salida/$VIDEO-plato.mp4"
+            python3 scripts/plato/noticia.py "$J" "salida/$VIDEO-plato.mp4"
           fi
           # Versión vertical para Shorts si el json define los paneles del plató
-          if [ "$FORMATO" != "horizontal" ] && python3 -c "import json,sys; sys.exit(0 if 'plato' in json.load(open('videos/$VIDEO.json')) else 1)"; then
-            python3 scripts/plato/vertical.py "videos/$VIDEO.json" "salida/$VIDEO-vertical-plato.mp4"
+          if [ "$FORMATO" != "horizontal" ] && python3 -c "import json,sys; sys.exit(0 if 'plato' in json.load(open('$J')) else 1)"; then
+            python3 scripts/plato/vertical.py "$J" "salida/$VIDEO-vertical-plato.mp4"
           fi
       - uses: actions/upload-artifact@v4
         with:

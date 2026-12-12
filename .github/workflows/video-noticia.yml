@@ -11,6 +11,7 @@ on:
   push:
     paths:
       - videos/*.json
+      - videos/[0-9]-*/*.json
 
 jobs:
   preparar:
@@ -39,16 +40,16 @@ jobs:
                || ! git cat-file -e "$ANTES" 2>/dev/null; then
               ANTES="$DESPUES~1"
             fi
-            # Solo los json que están directamente en videos/ (no los de subcarpetas como imagenes/)
-            nombres=$(git diff --name-only --diff-filter=AM "$ANTES" "$DESPUES" -- 'videos/*.json' \
-                      | grep -E '^videos/[^/]+\.json$' | xargs -r -n1 basename | sed 's/\.json$//')
+            # Solo los json de videos/ o de sus carpetas de categoría (no los de imagenes/)
+            nombres=$(git diff --name-only --diff-filter=AM "$ANTES" "$DESPUES" -- 'videos/*.json' 'videos/[0-9]-*/*.json' \
+                      | grep -E '^videos/([0-9]-[^/]+/)?[^/]+\.json$' | xargs -r -n1 basename | sed 's/\.json$//')
           fi
           videos="[]"
           for n in $nombres; do
             if ! [[ "$n" =~ ^[A-Za-z0-9_-]+$ ]]; then
               echo "::error::Nombre no válido: $n"; exit 1
             fi
-            if [ ! -f "videos/$n.json" ]; then
+            if ! ls videos/"$n".json videos/[0-9]-*/"$n".json >/dev/null 2>&1; then
               echo "::error::No existe videos/$n.json"; exit 1
             fi
             videos=$(echo "$videos" | jq -c --arg n "$n" '. + [$n]')
@@ -82,7 +83,9 @@ jobs:
         timeout-minutes: 12
         env:
           VIDEO: ${{ matrix.video }}
-        run: python3 scripts/video_noticia.py "videos/$VIDEO.json" "salida/$VIDEO.mp4"
+        run: |
+          J=$(ls videos/"$VIDEO".json videos/[0-9]-*/"$VIDEO".json 2>/dev/null | head -1)
+          python3 scripts/video_noticia.py "$J" "salida/$VIDEO.mp4"
 
       - name: Comprobar el resultado
         env:

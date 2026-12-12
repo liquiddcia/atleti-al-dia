@@ -1,10 +1,19 @@
 # Vídeos de noticias
 
-Cada vídeo es un archivo `videos/<nombre>.json`. Para generarlo:
+Cada vídeo es un archivo `<nombre>.json`, guardado en la carpeta de su tipo:
+
+- `videos/1-noticias-diarias/`
+- `videos/2-rumores-y-fichajes/`
+- `videos/3-previas/`
+- `videos/4-post/`
+- `videos/5-rueda-de-prensa/` (ruedas de prensa, entrevistas y declaraciones)
+
+Las imágenes siguen en `videos/imagenes/<nombre>/`. Los workflows buscan el json por su nombre
+en cualquiera de estas carpetas, así que para generarlo solo hace falta el nombre. Para generarlo:
 
 - **A mano:** pestaña *Actions* → «Vídeo noticia» → *Run workflow* y escribe el nombre
   (sin `.json`, por ejemplo `cuti`).
-- **Automático:** al subir o cambiar un `videos/*.json`, se generan los vídeos de los
+- **Automático:** al subir o cambiar un json de estas carpetas, se generan los vídeos de los
   json que hayan cambiado.
 
 El mp4 queda como artefacto `video-<nombre>` de la ejecución.

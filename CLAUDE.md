@@ -37,6 +37,7 @@ Canal de YouTube/TikTok "Diario Colchonero" sobre el Atlético de Madrid. Web: d
   - Solo con datos reales (los que pase el usuario, p. ej. Fabrizio Fauno): nunca inventar fichajes ni inflar rumores.
 
 ## Entrega y subida
+- Los json de cada vídeo van en su carpeta: `videos/1-noticias-diarias`, `2-rumores-y-fichajes`, `3-previas`, `4-post`, `5-rueda-de-prensa` (también entrevistas y declaraciones). Las imágenes, en `videos/imagenes/<nombre>/`. Los workflows encuentran el json solo con el nombre.
 - Entregar siempre los archivos con SendUserFile.
 - Con cada vídeo: título, descripción (con serie), etiquetas, comentario fijado y hora de subida; textos de TikTok si se piden.
 - Con cada vídeo, también título y descripción en INGLÉS para añadir en YouTube Studio → Idiomas → Añadir idioma → Inglés → Título y descripción (desde el navegador en versión ordenador). El vídeo sigue siendo en español: no subir versiones en inglés al canal ni mezclar idiomas en el título.
