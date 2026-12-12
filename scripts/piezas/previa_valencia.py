@@ -150,6 +150,37 @@ def paneles():
     borde(d, (960, 1030), "LOS GOLES DE BAENA?", F(110), AMARILLO, 10)
     im.convert("RGB").save(OUT + "08_pregunta.png")
 
+
+
+def portada_usuario():
+    """Portada del usuario (ChatGPT): escudos en los círculos, logo en la esquina y banda solo con «ATLETI - VALENCIA» centrado."""
+    import cv2
+    from PIL import ImageFont
+    src = Image.open(OUT + "originales/portada_usuario.png").convert("RGB").resize((VW, VH), Image.LANCZOS)
+    a = np.asarray(src).copy()
+    hsv = cv2.cvtColor(a, cv2.COLOR_RGB2HSV)
+    mask = np.zeros((VH, VW), np.uint8)
+    # texto viejo de la banda roja (blanco y su contorno negro)
+    zona = np.zeros((VH, VW), bool); zona[1708:1862, 60:1040] = True
+    txt = ((hsv[..., 1] < 90) | (hsv[..., 2] < 90)) & zona
+    mask[txt] = 255; mask = cv2.dilate(mask, np.ones((9, 9), np.uint8))
+    mask[14:142, 16:148] = 255  # el cuadrado negro de la esquina
+    a = cv2.inpaint(cv2.cvtColor(a, cv2.COLOR_RGB2BGR), mask, 9, cv2.INPAINT_TELEA)
+    im = Image.fromarray(cv2.cvtColor(a, cv2.COLOR_BGR2RGB)).convert("RGBA")
+    # escudos dentro de los círculos (misma caja)
+    for ruta, cx in ((ATM, 398), (VAL, 682)):
+        escc(im, ruta, cx, 128, 150, 135)
+    # texto nuevo centrado, en cursiva como el original
+    f = ImageFont.truetype(R + "assets/fuentes/Anton-Regular.ttf", 132)
+    t = "ATLETI - VALENCIA"
+    capa = Image.new("RGBA", (VW, 260), (0, 0, 0, 0)); dc = ImageDraw.Draw(capa)
+    dc.text((VW / 2, 130), t, font=f, fill=BLANCO, anchor="mm", stroke_width=9, stroke_fill=(0, 0, 0))
+    capa = capa.transform(capa.size, Image.AFFINE, (1, 0.2, -26, 0, 1, 0), resample=Image.BICUBIC)
+    im.alpha_composite(capa, (0, 1785 - 130))
+    logo(im, 110, 40, 140)
+    im.convert("RGB").save(OUT + "00_portada.jpg", quality=94)
+
 if __name__ == "__main__":
-    portada()
+    # portada()  # la portada es la del usuario, retocada:
+    portada_usuario()
     paneles()
