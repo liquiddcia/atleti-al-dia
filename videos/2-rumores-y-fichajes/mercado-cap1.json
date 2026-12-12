@@ -1,0 +1,28 @@
+{
+  "titular": ["4 AGUJEROS"],
+  "frases": [
+    {"hablado": "El Atleti tiene cuatro agujeros… y Simeone ya ha pedido taparlos en enero.", "subtitulo": "4 agujeros para tapar en enero"},
+    {"hablado": "Primero, las bandas: el Cholo quiere un lateral izquierdo y un lateral derecho. Son su prioridad.", "subtitulo": "Prioridad: los dos laterales"},
+    {"hablado": "Y para el lado izquierdo ya suena un nombre: Sergi Cardona.", "subtitulo": "Suena Sergi Cardona"},
+    {"hablado": "Tercer agujero: el centro del campo. Si hay salidas, Simeone quiere un mediocentro.", "subtitulo": "Mediocentro, si hay salidas"},
+    {"hablado": "Y el cuarto, arriba: Sorloth solo ha jugado cinco de dieciséis partidos de Liga, y ahora está lesionado. Si se va en enero, hará falta un nueve.", "subtitulo": "Si se va Sørloth, hará falta un 9"},
+    {"hablado": "Dos laterales, un mediocentro y un delantero. Cuatro puestos, y solo un mes de mercado.", "subtitulo": "4 puestos y solo un mes"},
+    {"hablado": "¿Cuál arreglarías tú primero? Te leo en comentarios.", "subtitulo": "¿Cuál arreglarías primero?"},
+    {"hablado": "Y desde mañana, un nombre cada día. Sígueme para no perderte ninguno.", "subtitulo": "Desde mañana, un nombre cada día"}
+  ],
+  "imagen": {"tipo": "foto", "grande": true, "ruta": "videos/imagenes/mercado-cap1/01_agujeros.png"},
+  "suscribete": "medio",
+  "hueco": 0.12,
+  "plato": {
+    "paneles": [
+      {"ruta": "videos/imagenes/mercado-cap1/01_agujeros.png", "completa": true, "frases": 1},
+      {"ruta": "videos/imagenes/mercado-cap1/02_laterales.png", "completa": true, "frases": 1},
+      {"ruta": "videos/imagenes/mercado-cap1/03_cardona.png", "completa": true, "frases": 1},
+      {"ruta": "videos/imagenes/mercado-cap1/04_mediocentro.png", "completa": true, "frases": 1},
+      {"ruta": "videos/imagenes/mercado-cap1/05_delantero.png", "completa": true, "frases": 1},
+      {"ruta": "videos/imagenes/mercado-cap1/06_resumen.png", "completa": true, "frases": 1},
+      {"ruta": "videos/imagenes/mercado-cap1/07_pregunta.png", "completa": true, "frases": 2}
+    ]
+  },
+  "portada": "videos/imagenes/mercado-cap1/00_portada.jpg"
+}
