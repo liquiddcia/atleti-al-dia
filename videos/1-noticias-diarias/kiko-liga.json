@@ -1,0 +1,170 @@
+{
+ "titular": [
+  "¿ADIÓS A",
+  "LA LIGA?"
+ ],
+ "frases": [
+  {
+   "hablado": "Once puntos. Eso separa al Atleti del líder. Y una leyenda del club acaba de decir lo que nadie se atrevía a decir: que la Liga se ha terminado.",
+   "subtitulo": ""
+  },
+  {
+   "hablado": "Quédate hasta el final, porque de este cinco a seis hay un dato que duele todavía más.",
+   "subtitulo": ""
+  },
+  {
+   "hablado": "Kiko Narváez, campeón del doblete del noventa y seis, no se ha mordido la lengua.",
+   "subtitulo": ""
+  },
+  {
+   "hablado": "Para él, perder contra el Betis es un batacazo importante, y desengancha al Atleti casi definitivamente de la pelea por la Liga.",
+   "subtitulo": ""
+  },
+  {
+   "hablado": "¿Exagera Kiko? Vamos a repasar lo que pasó en el Metropolitano y lo decides tú.",
+   "subtitulo": ""
+  },
+  {
+   "hablado": "El Atleti empezó mandando. Pubill, de volea tras un córner de Kang-In Lee, y Giuliano pusieron el dos a cero.",
+   "subtitulo": ""
+  },
+  {
+   "hablado": "Isco recortó antes del descanso, y en dieciséis minutos el Betis le dio la vuelta: Abde, el Cucho y Deossa. Dos a cuatro.",
+   "subtitulo": ""
+  },
+  {
+   "hablado": "Simeone movió el banquillo con un triple cambio y el equipo reaccionó: Baena, y Jonathan David tras pase de Julián, empataron a cuatro.",
+   "subtitulo": ""
+  },
+  {
+   "hablado": "Y llegó el penalti de Grimaldo: Valles se lo paró, se repitió, y esta vez no falló. Cinco a cuatro en el minuto ochenta y uno.",
+   "subtitulo": ""
+  },
+  {
+   "hablado": "Parecía hecho. Pero Parrott empató en el ochenta y seis, y en el noventa y nueve Abde cerró la locura con una contra que nació de un córner rojiblanco.",
+   "subtitulo": ""
+  },
+  {
+   "hablado": "Y lo más raro: el Atleti tuvo el sesenta y uno por ciento del balón y quince remates, pero el Betis tiró más veces a puerta, nueve contra siete.",
+   "subtitulo": ""
+  },
+  {
+   "hablado": "Dos veces por delante en el marcador. Y las dos veces se escapó.",
+   "subtitulo": ""
+  },
+  {
+   "hablado": "Koke lo dijo claro: lo tenían dos veces ganado, y la identidad de este equipo siempre ha sido la fuerza defensiva.",
+   "subtitulo": ""
+  },
+  {
+   "hablado": "Ahora, la tabla. El Atleti es tercero con treinta y cuatro puntos, a tres del Madrid y a once del Barça.",
+   "subtitulo": ""
+  },
+  {
+   "hablado": "Para recortar once puntos, haría falta que el Barça perdiera cuatro partidos y que el Atleti ganara todos esos.",
+   "subtitulo": ""
+  },
+  {
+   "hablado": "Y ojo por detrás: el Betis está a cuatro puntos y con un partido menos.",
+   "subtitulo": ""
+  },
+  {
+   "hablado": "Quedan veintidós jornadas y sesenta y seis puntos en juego. Once puntos no son una sentencia… aunque se parecen mucho.",
+   "subtitulo": ""
+  },
+  {
+   "hablado": "Y el dato que te prometí: es la primera vez que el Betis gana dos visitas seguidas en casa del Atleti en Liga.",
+   "subtitulo": ""
+  },
+  {
+   "hablado": "Mi opinión: Kiko tiene parte de razón. Encajando seis goles en casa, pelear la Liga es casi imposible.",
+   "subtitulo": ""
+  },
+  {
+   "hablado": "¿Y tú qué dices? ¿Tiene razón Kiko o todavía hay Liga? Te leo en comentarios. Suscríbete, que esto es Diario Colchonero.",
+   "subtitulo": ""
+  }
+ ],
+ "imagen": {
+  "tipo": "foto",
+  "grande": true,
+  "ruta": "videos/imagenes/kiko-liga/01_kiko.png"
+ },
+ "suscribete": "medio",
+ "hueco": 0.12,
+ "plato": {
+  "paneles": [
+   {
+    "ruta": "videos/imagenes/kiko-liga/01_kiko.png",
+    "completa": true,
+    "frases": 2
+   },
+   {
+    "ruta": "videos/imagenes/kiko-liga/02_frase.png",
+    "completa": true,
+    "frases": 3
+   },
+   {
+    "ruta": "videos/imagenes/post-betis/03_montana.png",
+    "completa": true,
+    "frases": 2
+   },
+   {
+    "ruta": "videos/imagenes/post-betis/10_cambios.png",
+    "completa": true,
+    "frases": 1
+   },
+   {
+    "ruta": "videos/imagenes/post-betis/04_grimaldo.png",
+    "completa": true,
+    "frases": 1
+   },
+   {
+    "ruta": "videos/imagenes/post-betis/05_abde.png",
+    "completa": true,
+    "frases": 1
+   },
+   {
+    "ruta": "videos/imagenes/post-betis/09_numeros.png",
+    "completa": true,
+    "frases": 1
+   },
+   {
+    "ruta": "videos/imagenes/kiko-liga/04_como.png",
+    "completa": true,
+    "frases": 1
+   },
+   {
+    "ruta": "videos/imagenes/post-betis/07_koke.png",
+    "completa": true,
+    "frases": 1
+   },
+   {
+    "ruta": "videos/imagenes/kiko-liga/03_distancia.png",
+    "completa": true,
+    "frases": 1
+   },
+   {
+    "ruta": "videos/imagenes/kiko-liga/07_cuentas.png",
+    "completa": true,
+    "frases": 2
+   },
+   {
+    "ruta": "videos/imagenes/kiko-liga/05_queda.png",
+    "completa": true,
+    "frases": 1
+   },
+   {
+    "ruta": "videos/imagenes/post-betis/11_negra.png",
+    "completa": true,
+    "frases": 1
+   },
+   {
+    "ruta": "videos/imagenes/kiko-liga/06_pregunta.png",
+    "completa": true,
+    "frases": 2
+   }
+  ]
+ },
+ "portada": "videos/imagenes/kiko-liga/00_portada.jpg"
+}

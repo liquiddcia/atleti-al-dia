@@ -1,0 +1,87 @@
+{
+  "titular": [
+    "SUFRIR",
+    "PARA GANAR"
+  ],
+  "frases": [
+    {
+      "hablado": "Sufrir para ganar. El Atlético gana dos a tres en el Martínez Valero y se lleva tres puntos de oro de Elche.",
+      "subtitulo": ""
+    },
+    {
+      "hablado": "Catorce remates por diez, pero el Elche tuvo más el balón, más córners y uno más a puerta.",
+      "subtitulo": ""
+    },
+    {
+      "hablado": "Arranque perfecto: penalti sobre Grimaldo que él mismo transforma en el cinco, y en el siete Kang In Li roba a Redondo y la mete con la zurda. Neto recorta en el veintiséis, Julián pone el uno a tres antes del descanso, y Sangaré vuelve a meter al Elche en el cuarenta y ocho.",
+      "subtitulo": ""
+    },
+    {
+      "hablado": "El mejor, Julián Álvarez: gol de zurda tras pase de Baena, su segundo en Liga, y un ocho coma cuatro de nota.",
+      "subtitulo": ""
+    },
+    {
+      "hablado": "La noche negra fue para Pubill: su mala cesión regaló el gol de Neto, y vio una amarilla que le deja sin jugar contra el Barça.",
+      "subtitulo": ""
+    },
+    {
+      "hablado": "Y en la segunda parte, a sufrir. Koke salvó un gol bajo palos, a Jonathan David le anularon uno por fuera de juego, y Mendoza y Sangaré perdonaron en las dos áreas.",
+      "subtitulo": ""
+    },
+    {
+      "hablado": "El Atleti suma treinta y cuatro puntos, y el miércoles viaja a Barcelona para enfrentarse al Barça, sin Pubill.",
+      "subtitulo": ""
+    },
+    {
+      "hablado": "¿Victoria de equipo grande o un susto que no se puede repetir? Os leo en comentarios. Esto es Diario Colchonero.",
+      "subtitulo": ""
+    }
+  ],
+  "imagen": {
+    "tipo": "foto",
+    "grande": true,
+    "ruta": "videos/imagenes/post-elche/01_ficha.png"
+  },
+  "portada": "videos/imagenes/post-elche/00_portada.jpg",
+  "suscribete": "medio",
+  "hueco": 0.1,
+  "plato": {
+    "paneles": [
+      {
+        "ruta": "videos/imagenes/post-elche/01_ficha.png",
+        "completa": true,
+        "frases": 2
+      },
+      {
+        "ruta": "videos/imagenes/post-elche/02_goles.png",
+        "completa": true,
+        "frases": 1
+      },
+      {
+        "ruta": "videos/imagenes/post-elche/03_julian.png",
+        "completa": true,
+        "frases": 1
+      },
+      {
+        "ruta": "videos/imagenes/post-elche/04_pubill.png",
+        "completa": true,
+        "frases": 1
+      },
+      {
+        "ruta": "videos/imagenes/post-elche/05_sufrir.png",
+        "completa": true,
+        "frases": 1
+      },
+      {
+        "ruta": "videos/imagenes/post-elche/06_barca.png",
+        "completa": true,
+        "frases": 1
+      },
+      {
+        "ruta": "videos/imagenes/post-elche/07_pregunta.png",
+        "completa": true,
+        "frases": 1
+      }
+    ]
+  }
+}

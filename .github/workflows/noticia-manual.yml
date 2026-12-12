@@ -1,0 +1,19 @@
+name: Noticia manual a la web
+
+# Sube las noticias de noticias/*.json a la web, sin enviarlas a Telegram.
+on:
+  push:
+    paths:
+      - "noticias/*.json"
+  workflow_dispatch:
+
+jobs:
+  subir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Subir noticias
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: python3 scripts/subir_noticia.py
