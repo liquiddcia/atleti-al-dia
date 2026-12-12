@@ -1,0 +1,30 @@
+{
+  "titular": ["SIN SU", "HOMBRE GOL"],
+  "frases": [
+    {"hablado": "El Atleti se queda sin su hombre gol… justo cuando llega el Valencia más en forma.", "subtitulo": "Sin su hombre gol… y llega el Valencia en racha"},
+    {"hablado": "Álex Baena tiene una lesión muscular en el muslo izquierdo y se pierde el partido de mañana. Lleva siete goles y cuatro asistencias en Liga.", "subtitulo": "Baena, baja: 7 goles y 4 asistencias"},
+    {"hablado": "Y podría no volver hasta dos mil veintisiete: tampoco estaría ante el Arosa en Copa, ni ante el Celta.", "subtitulo": "Podría no volver hasta 2027"},
+    {"hablado": "Encima, Lookman y Sorloth tampoco jugarán. Tres atacantes fuera de golpe.", "subtitulo": "Lookman y Sørloth, también fuera"},
+    {"hablado": "Y enfrente, un Valencia que ha ganado cuatro de sus últimos cinco partidos.", "subtitulo": "El Valencia: 4 victorias en 5 partidos"},
+    {"hablado": "Pero la historia es rojiblanca: cinco victorias seguidas contra el Valencia. Doce goles a favor, y solo uno en contra.", "subtitulo": "5 victorias seguidas: 12-1 en goles"},
+    {"hablado": "Sin Baena, la clave está en la banda: Giuliano contra Danjuma, el hombre más en forma del Valencia.", "subtitulo": "La clave: Giuliano contra Danjuma"},
+    {"hablado": "Mañana a las dos, en el Metropolitano. El Atleti es tercero con treinta y cuatro puntos; el Valencia, decimoquinto con dieciséis.", "subtitulo": "3.º con 34 pts contra 15.º con 16"},
+    {"hablado": "¿Quién marca los goles de Baena? Te leo en comentarios.", "subtitulo": "¿Quién marca los goles de Baena?"}
+  ],
+  "imagen": {"tipo": "foto", "grande": true, "ruta": "videos/imagenes/previa-valencia/01_baena.png"},
+  "suscribete": "medio",
+  "hueco": 0.12,
+  "plato": {
+    "paneles": [
+      {"ruta": "videos/imagenes/previa-valencia/01_baena.png", "completa": true, "frases": 2},
+      {"ruta": "videos/imagenes/previa-valencia/02_hasta_2027.png", "completa": true, "frases": 1},
+      {"ruta": "videos/imagenes/previa-valencia/03_bajas.png", "completa": true, "frases": 1},
+      {"ruta": "videos/imagenes/previa-valencia/04_valencia.png", "completa": true, "frases": 1},
+      {"ruta": "videos/imagenes/previa-valencia/05_historial.png", "completa": true, "frases": 1},
+      {"ruta": "videos/imagenes/previa-valencia/06_duelo.png", "completa": true, "frases": 1},
+      {"ruta": "videos/imagenes/previa-valencia/07_tabla.png", "completa": true, "frases": 1},
+      {"ruta": "videos/imagenes/previa-valencia/08_pregunta.png", "completa": true, "frases": 1}
+    ]
+  },
+  "portada": "videos/imagenes/previa-valencia/00_portada.jpg"
+}
