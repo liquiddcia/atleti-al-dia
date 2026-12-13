@@ -32,6 +32,7 @@ PRONUNCIACION = {
     "Hjulmand": "Yúlmand",
     "Le Normand": "Le Normán",
     "Kovar": "Kóvar",
+    "Sadiq": "Sádik",
 }
 
 def pronunciar(texto):
