@@ -38,6 +38,20 @@ def portada():
     logo(im, 110, 40, 140)
     im.convert("RGB").save(OUT + "00_portada.jpg", quality=93)
 
+def portada_usuario():
+    """Portada del usuario (ChatGPT): cara de Julián en el círculo de arriba a la derecha y el logo arriba a la izquierda."""
+    im = Image.open(OUT + "originales/portada_usuario.png").convert("RGBA").resize((VW, VH), Image.LANCZOS)
+    cx, cy, r = 962, 129, 92
+    j = Image.open(REC + "julian.png").convert("RGBA"); j = j.crop(j.getbbox())
+    cara = j.crop((int(j.width * 0.28), 0, int(j.width * 0.72), int(j.width * 0.44)))  # cabeza (parte de arriba, centrada)
+    cara = cara.resize((2 * r, 2 * r), Image.LANCZOS)
+    fondo = Image.new("RGBA", cara.size, (25, 10, 10, 255)); fondo.alpha_composite(cara)
+    m = Image.new("L", cara.size, 0); ImageDraw.Draw(m).ellipse([0, 0, 2 * r - 1, 2 * r - 1], fill=255)
+    im.paste(fondo, (cx - r, cy - r), m)
+    ImageDraw.Draw(im).ellipse([cx - r - 3, cy - r - 3, cx + r + 3, cy + r + 3], outline=ROJO, width=7)
+    logo(im, 110, 40, 140)
+    im.convert("RGB").save(OUT + "00_portada.jpg", quality=94)
+
 def cita(n, titulo, sub, lineas, amarillas=(), foto="simeone.png", pie=None):
     im, d = base(titulo, sub)
     jugador(im, REC + foto, 1530, 980, ROJO); d = ImageDraw.Draw(im)
@@ -74,5 +88,6 @@ def paneles():
     im.convert("RGB").save(OUT + "07_pregunta.png")
 
 if __name__ == "__main__":
-    portada()
+    # portada()  # la portada es la del usuario:
+    portada_usuario()
     paneles()
