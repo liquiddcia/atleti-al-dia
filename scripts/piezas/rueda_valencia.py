@@ -39,16 +39,24 @@ def portada():
     im.convert("RGB").save(OUT + "00_portada.jpg", quality=93)
 
 def portada_usuario():
-    """Portada del usuario (ChatGPT): cara de Julián en el círculo de arriba a la derecha y el logo arriba a la izquierda."""
-    im = Image.open(OUT + "originales/portada_usuario.png").convert("RGBA").resize((VW, VH), Image.LANCZOS)
-    cx, cy, r = 962, 129, 92
-    j = Image.open(REC + "julian.png").convert("RGBA"); j = j.crop(j.getbbox())
-    cara = j.crop((int(j.width * 0.28), 0, int(j.width * 0.72), int(j.width * 0.44)))  # cabeza (parte de arriba, centrada)
-    cara = cara.resize((2 * r, 2 * r), Image.LANCZOS)
-    fondo = Image.new("RGBA", cara.size, (25, 10, 10, 255)); fondo.alpha_composite(cara)
-    m = Image.new("L", cara.size, 0); ImageDraw.Draw(m).ellipse([0, 0, 2 * r - 1, 2 * r - 1], fill=255)
-    im.paste(fondo, (cx - r, cy - r), m)
-    ImageDraw.Draw(im).ellipse([cx - r - 3, cy - r - 3, cx + r + 3, cy + r + 3], outline=ROJO, width=7)
+    """Portada del usuario (ChatGPT): sin el círculo, con los 4 atacantes de baja en las camisetas y el logo."""
+    import cv2
+    from PIL import ImageFont
+    src = Image.open(OUT + "originales/portada_usuario.png").convert("RGB").resize((VW, VH), Image.LANCZOS)
+    a = np.asarray(src).copy(); m = np.zeros((VH, VW), np.uint8); cv2.circle(m, (962, 129), 118, 255, -1)
+    a = cv2.inpaint(cv2.cvtColor(a, cv2.COLOR_RGB2BGR), m, 15, cv2.INPAINT_TELEA)
+    im = Image.fromarray(cv2.cvtColor(a, cv2.COLOR_BGR2RGB)).convert("RGBA")
+    fn = R + "assets/fuentes/Anton-Regular.ttf"
+    AZUL = (20, 30, 80)
+    # (centro x, y del nombre, ancho de la camiseta, nombre, dorsal)
+    for cx, y, ancho, nom, num in ((140, 590, 200, "BAENA", "10"), (358, 600, 150, "LOOKMAN", "11"),
+                                   (593, 615, 240, "JULIÁN", "19"), (803, 600, 135, "SØRLOTH", "9")):
+        capa = Image.new("RGBA", (VW, VH), (0, 0, 0, 0)); dc = ImageDraw.Draw(capa)
+        tn = 60
+        while ImageFont.truetype(fn, tn).getlength(nom) > ancho * 0.82: tn -= 2
+        dc.text((cx, y), nom, font=ImageFont.truetype(fn, tn), fill=AZUL, anchor="mm", stroke_width=4, stroke_fill=BLANCO)
+        dc.text((cx, y + tn * 0.6 + ancho * 0.36), num, font=ImageFont.truetype(fn, int(ancho * 0.62)), fill=AZUL, anchor="mm", stroke_width=5, stroke_fill=BLANCO)
+        im.alpha_composite(capa)
     logo(im, 110, 40, 140)
     im.convert("RGB").save(OUT + "00_portada.jpg", quality=94)
 
