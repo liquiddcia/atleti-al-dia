@@ -1,9 +1,10 @@
 name: Granja de vídeos
 
 on:
-  schedule:
-    - cron: "13 14 * * *"   # producir: una vez al día (09:13 en Nueva York)
-    - cron: "41 */6 * * *"  # revisar: retención y miniaturas cada 6 horas
+  # Los horarios automáticos están DESACTIVADOS hasta que la prueba salga bien. Para activarlos, quita el # de estas líneas:
+  # schedule:
+  #   - cron: "13 14 * * *"   # producir: una vez al día (09:13 en Nueva York)
+  #   - cron: "41 */6 * * *"  # revisar: retención y miniaturas cada 6 horas
   workflow_dispatch:
     inputs:
       orden:
@@ -14,6 +15,10 @@ on:
       tema:
         description: "Solo con orden = tema: el tema del documental"
         required: false
+      prueba:
+        description: "Prueba: vídeo corto (~4 min), sin esperar miniatura y SIN subirlo a YouTube. El vídeo se descarga de «Artifacts»"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -61,6 +66,7 @@ jobs:
           ORDEN: ${{ github.event.inputs.orden }}
           TEMA: ${{ github.event.inputs.tema }}
           CRON: ${{ github.event.schedule }}
+          GRANJA_PRUEBA: ${{ github.event.inputs.prueba == 'true' && '1' || '0' }}
         run: |
           if [ -z "$ORDEN" ]; then
             if [ "$CRON" = "41 */6 * * *" ]; then ORDEN=revisar; else ORDEN=producir; fi
@@ -68,6 +74,15 @@ jobs:
           echo "Orden: $ORDEN"
           if [ "$ORDEN" = "tema" ]; then python granja/granja.py tema "$TEMA"; else python granja/granja.py "$ORDEN"; fi
           python granja/granja.py estado
+
+      - name: Guardar el vídeo de prueba para descargarlo
+        if: always() && github.event.inputs.prueba == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-de-prueba
+          path: granja/trabajo/*/video.mp4
+          retention-days: 3
+          if-no-files-found: warn
 
       - name: Resumen con las miniaturas que faltan
         if: always()

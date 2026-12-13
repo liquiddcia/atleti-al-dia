@@ -8,6 +8,10 @@ REPO = os.path.dirname(RAIZ)
 DATOS = os.environ.get("GRANJA_DATOS", os.path.join(RAIZ, "datos"))      # estado persistente (rama granja-datos)
 TRABAJO = os.environ.get("GRANJA_TRABAJO", os.path.join(RAIZ, "trabajo"))  # ficheros pesados de cada vídeo
 CFG = json.load(open(os.path.join(RAIZ, "config.json"), encoding="utf-8"))
+# Modo prueba (GRANJA_PRUEBA=1): vídeo corto de ~4 min, sin esperar a tu miniatura y SIN subirlo a YouTube.
+PRUEBA = os.environ.get("GRANJA_PRUEBA") == "1"
+if PRUEBA:
+    CFG["guion"].update(duracion_objetivo_minutos=4, minutos_por_capitulo=2, max_busquedas=1)
 TZ = ZoneInfo(CFG["zona_horaria"])
 MINIATURAS = os.path.join(DATOS, "miniaturas")   # aquí dejas tus miniaturas: <id>.jpg, <id>_2.jpg, <id>_3.jpg
 for _d in (DATOS, TRABAJO, MINIATURAS):
@@ -63,6 +67,8 @@ def videos():
 def nuevo_video(tema, **extra):
     v = {"id": ahora().strftime("%Y%m%d-%H%M") + "-" + uuid.uuid4().hex[:4], "tema": tema,
          "etapa": "guion", "creado": ahora().isoformat(), "historial": [], **extra}
+    if PRUEBA:
+        v["prueba"] = True
     lista = videos(); lista.append(v); guardar("videos.json", lista)
     return v
 
@@ -197,7 +203,7 @@ def preparar_miniatura(ruta, destino):
 
 def videos_ultima_semana():
     desde = (ahora() - datetime.timedelta(days=7)).isoformat()
-    return [v for v in videos() if v.get("creado", "") >= desde and not v.get("origen") and v["etapa"] not in ("error", "descartado")]
+    return [v for v in videos() if v.get("creado", "") >= desde and not v.get("origen") and not v.get("prueba") and v["etapa"] not in ("error", "descartado")]
 
 
 # ---------------------------------------------------------------- ffmpeg

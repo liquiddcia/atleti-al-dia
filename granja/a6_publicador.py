@@ -26,6 +26,9 @@ def proximo_hueco():
 def ejecutar():
     hechos = []
     for v in c.en_etapa("publicar"):
+        if c.PRUEBA:
+            c.actualizar(v, "prueba_lista", "vídeo de prueba hecho, no se sube a YouTube")
+            c.log(A, f"MODO PRUEBA: no se sube. Vídeo en {v['video']}"); continue
         if not yt.configurado():
             c.log(A, "faltan YT_CLIENT_ID / YT_CLIENT_SECRET / YT_REFRESH_TOKEN: el vídeo queda hecho pero sin subir")
             c.actualizar(v, "listo_sin_publicar", "sin credenciales de YouTube"); continue

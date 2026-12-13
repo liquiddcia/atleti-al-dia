@@ -61,8 +61,8 @@ For each of the {N} thumbnail options give:
                 c.actualizar(v, nota="título y prompts de miniatura listos", titulo_youtube=pl.titulo_youtube[:100],
                              opciones=[o.model_dump() for o in pl.opciones[:N]])
                 c.log(A, f"«{v['titulo_youtube']}» → faltan tus miniaturas ({v['id']}.jpg)")
-            if c.miniaturas_de(v):
-                c.actualizar(v, "guion", f"{len(c.miniaturas_de(v))} miniatura(s) recibida(s)")
+            if c.miniaturas_de(v) or c.PRUEBA:
+                c.actualizar(v, "guion", f"{len(c.miniaturas_de(v))} miniatura(s) recibida(s)" if c.miniaturas_de(v) else "modo prueba: sin miniatura")
                 c.log(A, "→ miniatura recibida, pasa al guionista:", v["titulo_youtube"]); liberados.append(v)
         except Exception as e:
             c.log(A, "ERROR", e); c.actualizar(v, "error", f"miniaturas: {e}")
