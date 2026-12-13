@@ -80,7 +80,7 @@ def paneles():
     im.convert("RGB").save(OUT + "07_stats.png")
     # 08 roja
     im, d = base("87' · ROJA A HUGO DURO", "Entrada dura sobre Pubill")
-    jugador(im, REC + "pubill.png", 1500, 980, ROJO); d = ImageDraw.Draw(im)
+    jugador(im, REC + "hugo-duro.png", 1500, 980, NARANJA); d = ImageDraw.Draw(im)
     t = Image.new("RGBA", (300, 420), (0, 0, 0, 0)); ImageDraw.Draw(t).rounded_rectangle([20, 20, 280, 400], 26, fill=(220, 30, 40), outline=BLANCO, width=8)
     t = t.rotate(10, expand=True, resample=Image.BICUBIC); im.alpha_composite(t, (60, 380)); d = ImageDraw.Draw(im)
     borde(d, (760, 560), "CON UNO", F(140), BLANCO, 12); borde(d, (760, 740), "MÁS…", F(140), AMARILLO, 12)
