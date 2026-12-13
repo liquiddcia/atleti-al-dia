@@ -46,6 +46,38 @@ def gol(n, minuto, titulo, sub, lineas, escudo, foto=None, gris=False, pie=None,
     if pie: chip(d, 600, 1110, pie, 46, ROJO)
     im.convert("RGB").save(OUT + n + ".png")
 
+def sadiq_pizarra():
+    """Dibujo propio de la jugada del 1-1 (sin imágenes de la retransmisión)."""
+    im, d = base("29' · 1-1 · SADIQ", "Nace de una falta a favor del Atleti")
+    x0, y0, x1, y1 = 140, 330, 1780, 1080
+    d.rounded_rectangle([x0, y0, x1, y1], 18, fill=(28, 110, 52))
+    for k in range(8):
+        if k % 2: d.rectangle([x0 + k * (x1 - x0) / 8, y0, x0 + (k + 1) * (x1 - x0) / 8, y1], fill=(34, 122, 58))
+    L = (235, 245, 235); cy = (y0 + y1) / 2; mx = (x0 + x1) / 2
+    d.rounded_rectangle([x0, y0, x1, y1], 18, outline=L, width=6); d.line([mx, y0, mx, y1], fill=L, width=5)
+    d.ellipse([mx - 110, cy - 110, mx + 110, cy + 110], outline=L, width=5)
+    d.rectangle([x0, cy - 220, x0 + 250, cy + 220], outline=L, width=5); d.rectangle([x1 - 250, cy - 220, x1, cy + 220], outline=L, width=5)
+    def dot(x, y, col, t, tx=0, ty=-62):
+        d.ellipse([x - 26, y - 26, x + 26, y + 26], fill=col, outline=BLANCO, width=5)
+        d.text((x + tx, y + ty), t, font=F(40), fill=BLANCO, anchor="mm", stroke_width=5, stroke_fill=(0, 0, 0))
+    # falta a favor del Atleti en campo del Valencia
+    d.text((1400, 470), "FALTA A FAVOR", font=F(38), fill=AMARILLO, anchor="mm", stroke_width=5, stroke_fill=(0, 0, 0))
+    dot(1400, 530, ROJO, "")
+    dot(1080, 640, ROJO, "LLORENTE"); dot(1150, 820, ROJO, "KOKE", 0, 62)
+    d.text((1115, 735), "?", font=F(90), fill=AMARILLO, anchor="mm", stroke_width=6, stroke_fill=(0, 0, 0))
+    # carrera de Sadiq hasta Oblak
+    pts = [(1010, 760), (760, 730), (520, 700), (300, cy)]
+    for a, b in zip(pts, pts[1:]):
+        n = 10
+        for i in range(n):
+            if i % 2 == 0:
+                p0 = (a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n); p1 = (a[0] + (b[0] - a[0]) * (i + 1) / n, a[1] + (b[1] - a[1]) * (i + 1) / n)
+                d.line([p0, p1], fill=NARANJA, width=12)
+    d.polygon([(255, cy), (310, cy - 30), (305, cy + 34)], fill=NARANJA)
+    dot(1010, 760, NARANJA, "SADIQ", 0, 66); dot(190, cy, ROJO, "OBLAK", 60, -60)
+    chip(d, 960, 1180, "Sadiq, solo desde su propio campo", 52, ROJO)
+    im.convert("RGB").save(OUT + "04_sadiq.png")
+
 def barra(d, y, t, a, b, pa=None):
     d.text((960, y - 62), t, font=F(50), fill=BLANCO, anchor="mm")
     x0, x1 = 300, 1620; tot = (pa if pa is not None else a / (a + b)) if (a + b) else 0.5
@@ -69,7 +101,9 @@ def paneles():
     chip(d, 620, 1000, "El problema está en casa", 54, ROJO)
     im.convert("RGB").save(OUT + "02_pitos.png")
     gol("03_autogol", "18'", "1-0 · EN PROPIA PUERTA", "Un balón de Kang-In Lee al área", ["COPETE", "EN PROPIA"], VAL, pie="Suerte para el Atleti")
-    gol("04_sadiq", "29'", "1-1 · SADIQ", "Nace de una falta a favor del Atleti", ["LLORENTE Y KOKE", "NO SE ENTIENDEN"], VAL, "koke.png", True, "Sadiq, solo desde su campo")
+    gol("03a_anulado", "6'", "AVISO TEMPRANO", "Centro de Gayà y remate de Danjuma", ["GOL", "ANULADO"], VAL, "danjuma.png", True, "Fuera de juego por poco")
+    im = Image.open(OUT + "03a_anulado.png").convert("RGBA"); sello(im, 1500, 1000, "ANULADO", 90, -12); im.convert("RGB").save(OUT + "03a_anulado.png")
+    sadiq_pizarra()
     gol("05_grimaldo", "34'", "2-1 · GRIMALDO", "De falta directa, con desvío en la barrera", ["GRIMALDO,", "DE FALTA"], ATM, "grimaldo-recorte.png", pie="El mejor del partido: 7,9")
     gol("06_danjuma", "44'", "2-2 · DANJUMA", "Nadie despeja un balón suelto", ["A LA", "ESCUADRA"], VAL, "danjuma.png", pie="3 goles en 2 partidos")
     # 07 estadísticas
