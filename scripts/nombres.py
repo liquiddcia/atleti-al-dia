@@ -33,6 +33,9 @@ PRONUNCIACION = {
     "Le Normand": "Le Normán",
     "Kovar": "Kóvar",
     "Sadiq": "Sádik",
+    "Manchester United": "Mánchester Yunáited",
+    "Chelsea": "Chélsi",
+    "Liverpool": "Líverpul",
 }
 
 def pronunciar(texto):

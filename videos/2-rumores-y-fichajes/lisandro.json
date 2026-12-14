@@ -1,0 +1,30 @@
+{
+  "titular": ["¿LISANDRO", "AL ATLETI?"],
+  "frases": [
+    {"hablado": "¿Lisandro Martínez al Atleti? El campeón del mundo quiere venir… y el Chelsea se ha metido en medio.", "subtitulo": "¿Lisandro al Atleti?"},
+    {"hablado": "No renovará con el Manchester United: en el verano de dos mil veintisiete queda libre. Gratis.", "subtitulo": "Libre en 2027: gratis"},
+    {"hablado": "¿Por qué encaja? Carácter, jerarquía y cuarenta partidos con Argentina.", "subtitulo": "Carácter y 40 partidos con Argentina"},
+    {"hablado": "Y juega de central… y de lateral izquierdo, el puesto que pide Simeone.", "subtitulo": "Central y lateral izquierdo"},
+    {"hablado": "Además, ya lo intentó: el verano pasado forzó su salida para venir al Atleti, pero el club frenó la operación por otras prioridades.", "subtitulo": "Ya forzó su salida para venir"},
+    {"hablado": "El problema: su entorno lo ha ofrecido al Chelsea, que podría pagar ya al United para adelantar su salida.", "subtitulo": "El Chelsea podría pagar ya"},
+    {"hablado": "Y también suenan Liverpool y Barça.", "subtitulo": "También suenan Liverpool y Barça"},
+    {"hablado": "Mientras, en el United juega poco: once partidos de Premier y solo el cincuenta y nueve por ciento de los minutos.", "subtitulo": "11 partidos y 59 % de los minutos"},
+    {"hablado": "¿Te imaginas a Lisandro en el Atleti? Te leo en comentarios.", "subtitulo": "¿Te imaginas a Lisandro en el Atleti?"}
+  ],
+  "imagen": {"tipo": "foto", "grande": true, "ruta": "videos/imagenes/lisandro/01_gancho.png"},
+  "suscribete": "medio",
+  "hueco": 0.12,
+  "plato": {
+    "paneles": [
+      {"ruta": "videos/imagenes/lisandro/01_gancho.png", "completa": true, "frases": 1},
+      {"ruta": "videos/imagenes/lisandro/02_libre.png", "completa": true, "frases": 1},
+      {"ruta": "videos/imagenes/lisandro/03_campo.png", "completa": true, "frases": 2},
+      {"ruta": "videos/imagenes/lisandro/04_intento.png", "completa": true, "frases": 1},
+      {"ruta": "videos/imagenes/lisandro/05_chelsea.png", "completa": true, "frases": 1},
+      {"ruta": "videos/imagenes/lisandro/06_rivales.png", "completa": true, "frases": 1},
+      {"ruta": "videos/imagenes/lisandro/07_minutos.png", "completa": true, "frases": 1},
+      {"ruta": "videos/imagenes/lisandro/08_pregunta.png", "completa": true, "frases": 1}
+    ]
+  },
+  "portada": "videos/imagenes/lisandro/00_portada.jpg"
+}
