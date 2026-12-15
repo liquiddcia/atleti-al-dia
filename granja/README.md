@@ -48,6 +48,7 @@ y `python granja/granja.py estado | producir | revisar | prompts | tema "…"`.
 |---|---|---|
 | `ANTHROPIC_API_KEY` | Agentes 1, 2, 5 y 7 | console.anthropic.com → API Keys (puede ser la misma de tu web) |
 | `PEXELS_API_KEY` | Vídeo de archivo | pexels.com/api (gratis) |
+| `PIXABAY_API_KEY` | Vídeo de archivo, si Pexels no da claves | pixabay.com/api/docs (gratis, al registrarte). Se usa solo si no hay `PEXELS_API_KEY` |
 | `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN` | Subir, poner miniaturas y leer la retención | `python granja/obtener_token.py`, entrando con la cuenta del canal nuevo (instrucciones dentro del fichero) |
 | `YT_API_KEY` (opcional) | Buscar tendencias sin gastar cuota del canal | Google Cloud → Credenciales → Clave de API |
 

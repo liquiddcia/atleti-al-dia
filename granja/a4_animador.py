@@ -3,7 +3,7 @@ Monta el documental: para cada escena busca clips de vídeo de archivo en Pexels
 los recorta a 4-8 s, los pone en 1080p y los encadena hasta cubrir lo que dura la locución. Nunca repite un clip dentro
 del mismo vídeo (si se agotan, busca más con otra consulta). Cada escena empieza con un fundido corto. Después mezcla
 la voz con música de fondo que se agacha cuando habla el narrador.
-Necesita la variable PEXELS_API_KEY (gratuita: pexels.com/api). Con GRANJA_FAKE_PEXELS=1 usa clips de prueba locales."""
+Necesita PEXELS_API_KEY (gratuita: pexels.com/api) o, si Pexels no da claves, PIXABAY_API_KEY (gratuita: pixabay.com/api/docs). Con GRANJA_FAKE_PEXELS=1 usa clips de prueba locales."""
 import json, math, os, random, shutil, time, urllib.parse, urllib.request, urllib.error, wave, glob
 import numpy as np
 import comun as c
@@ -17,6 +17,36 @@ _busquedas = {}
 
 
 # ------------------------------------------------------------------ Pexels
+def hay_clave():
+    return bool(os.environ.get("PEXELS_API_KEY") or os.environ.get("PIXABAY_API_KEY"))
+
+
+def _pixabay_get(url):
+    for intento in range(4):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": UA})
+            return urllib.request.urlopen(req, timeout=40).read()
+        except urllib.error.HTTPError as e:
+            if e.code == 429:  # límite de 100 peticiones por minuto
+                c.log(A, "Pixabay pide esperar (429), pauso 60 s"); time.sleep(60); continue
+            raise
+        except urllib.error.URLError:
+            time.sleep(3 * (intento + 1))
+    raise RuntimeError("Pixabay no responde")
+
+
+def _buscar_pixabay(q):
+    datos = json.loads(_pixabay_get("https://pixabay.com/api/videos/?" + urllib.parse.urlencode(
+        {"key": os.environ["PIXABAY_API_KEY"], "q": q[:100], "per_page": 20, "safesearch": "true"})))
+    r = []
+    for v in datos.get("hits", []):
+        fs = [f for f in (v.get("videos") or {}).values() if f.get("url") and f.get("width", 0) > f.get("height", 0)]
+        ok = [f for f in fs if 1280 <= f["width"] <= 1920] or [f for f in fs if f["width"] >= 960]
+        if ok and v.get("duration", 0) >= 3:
+            r.append({"id": f"pb{v['id']}", "duracion": v["duration"], "url": max(ok, key=lambda f: f["width"])["url"]})
+    return r
+
+
 def _pexels_get(url):
     for intento in range(4):
         try:
@@ -38,6 +68,8 @@ def buscar(q):
         return _busquedas[q]
     if FAKE:
         r = [{"id": abs(hash((q, i))) % 10**8, "duracion": 12, "url": None} for i in range(6)]
+    elif not os.environ.get("PEXELS_API_KEY"):
+        r = _buscar_pixabay(q)
     else:
         datos = json.loads(_pexels_get("https://api.pexels.com/videos/search?" +
                                        urllib.parse.urlencode({"query": q, "orientation": "landscape", "per_page": 15})))
@@ -170,9 +202,9 @@ def montar(v):
 
 def ejecutar():
     hechos = []
-    if not FAKE and not os.environ.get("PEXELS_API_KEY"):
+    if not FAKE and not hay_clave():
         if c.en_etapa("animacion"):
-            c.log(A, "falta PEXELS_API_KEY: los vídeos esperan en la etapa de animación")
+            c.log(A, "falta PEXELS_API_KEY o PIXABAY_API_KEY: los vídeos esperan en la etapa de animación")
         return hechos
     for v in c.en_etapa("animacion"):
         try:
