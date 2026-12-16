@@ -26,8 +26,8 @@ def portada():
     banda = Image.new("RGBA", (VW, VH), (0, 0, 0, 0)); ImageDraw.Draw(banda).rectangle([0, 1250, VW, VH], fill=(0, 0, 0, 190))
     im.alpha_composite(banda.filter(ImageFilter.GaussianBlur(40))); d = ImageDraw.Draw(im)
     borde(d, (VW / 2, 1390), "4 SIN GANAR…", F(118), BLANCO, 13)
-    borde(d, (VW / 2, 1560), "¿Y SACA A", F(130), AMARILLO, 13)
-    borde(d, (VW / 2, 1710), "LOS NIÑOS?", F(130), AMARILLO, 13)
+    borde(d, (VW / 2, 1560), "¿Y TIRA DE", F(130), AMARILLO, 13)
+    borde(d, (VW / 2, 1710), "LA CANTERA?", F(130), AMARILLO, 13)
     chip(d, VW / 2, 1830, "COPA · HOY 21:00", 48, ROJO)
     logo(im, 110, 40, 140)
     im.convert("RGB").save(OUT + "00_portada.jpg", quality=93)
@@ -84,7 +84,7 @@ def paneles():
         im.alpha_composite(j, (cx - j.width // 2, H - j.height))
     im.convert("RGB").save(OUT + "04_rotaciones.png")
     # 05 debutantes
-    im, d = base("HASTA 4 POSIBLES DEBUTS", "Chavales de la cantera en la convocatoria")
+    im, d = base("HASTA 4 POSIBLES DEBUTS", "Canteranos en la convocatoria")
     for k, (n, e, p) in enumerate((("Romeo Hueso", "19 años", "Banda derecha"), ("Jorge Castillo", "20 años", "Centrocampista"),
                                    ("Marc Domenech", "19 años", "Ataque"), ("Salvador Esquivel", "3er portero", "Portero"))):
         tarjeta(d, 270 + k * 460, 380, n, e, p, AMARILLO if k == 2 else ROJO)
