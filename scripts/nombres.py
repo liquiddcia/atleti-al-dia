@@ -37,6 +37,8 @@ PRONUNCIACION = {
     "Chelsea": "Chélsi",
     "Liverpool": "Líverpul",
     "Domenech": "Domének",
+    "Kang-In": "Kang In",
+    "Johnny": "Yóni",
 }
 
 def pronunciar(texto):
