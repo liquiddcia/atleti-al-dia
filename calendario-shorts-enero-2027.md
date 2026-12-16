@@ -13,40 +13,38 @@ Formato: 25-35 s, vertical, subtítulos grandes, el primer segundo es el gancho.
 4. **Cierre:** "¿Lo quieres en el Atleti? Dímelo en comentarios" + "Sígueme para el mercado de enero".
 
 ## Días de partido (regla)
-- El short de la serie sale **a mediodía (13:00-14:00)**, antes de la previa y del partido. Así no compite con el tráfico de la noche ni con el resumen.
-- Lo del partido (previa, crónica, resumen) va por su workflow y su propio hueco. No sustituye al capítulo del día.
-- Si tras el partido salta una noticia fuerte de mercado, se usa un hueco de "novedades" y el capítulo programado no se mueve.
-- Los capítulos no dependen de los resultados, así que si un día no se puede, se salta ese jugador y se recupera en un hueco de reserva.
+- Los días de partido o con contenido de partido (post de Copa, previa, crónica) **no sale capítulo**: el hueco es para el workflow del partido.
+- Si un día sin partido se cae un capítulo, se recupera en el hueco de reserva del 31 dic.
+- Los capítulos no dependen de los resultados: se pueden mover de día sin reescribirlos, solo hay que actualizar el teaser del final ("mañana: X").
 
-## Calendario (rehecho el 16 de diciembre)
+## Calendario (rehecho el 16 de diciembre, con el post de Copa y la previa del domingo)
 
-Hecho hasta ahora: capítulo 1 (12 dic) y Lisandro Martínez (13 dic). Zubimendi y Cardona no llegaron a publicarse en su fecha, así que se reprograman.
+Hecho: capítulo 1 (12 dic) y Lisandro Martínez (13 dic).
 
 | Fecha | Capítulo | Tipo | Gancho (primeros 2 s) | Estado |
 |---|---|---|---|---|
 | Vie 12 dic | Cap. 1: ¿qué puestos necesita el Atleti? | Análisis | "El Atleti tiene 4 agujeros. ¿Sabes cuáles?" | Hecho |
 | Sáb 13 dic | Lisandro Martínez | Fichaje | "El Atleti quiere a un campeón del mundo… y lo quiere cedido" | Hecho |
-| **Mié 16 dic (hoy, Copa)** | **Zubimendi** | Fichaje | "El Arsenal pide 90 millones por él. ¿Locura?" | Subir hoy a mediodía |
-| Jue 17 dic | Sergi Cardona | Fichaje | "Simeone necesita laterales YA" | Pendiente |
-| Vie 18 dic | Julian Hall ⚠️ | Fichaje | "¿Quién es el chico que Alemany tiene en la carpeta?" | Pendiente |
-| Sáb 19 dic | Diego Caito ⚠️ | Fichaje | "El nombre que nadie esperaba en la lista del Atleti" | Pendiente |
-| Dom 20 dic | José Antonio Morante ⚠️ | Fichaje | "Otro nombre en la carpeta de Alemany" | Pendiente |
-| Lun 21 dic | Sørloth | Salida | "¿Se va Sørloth en enero?" | Pendiente |
-| Mar 22 dic | Lookman ⚠️ | Salida | "¿Lookman fuera del Atleti? Esto es lo que se cuenta" | Pendiente |
-| Mié 23 dic | Gustavo Varela (Monza) ⚠️ | Fichaje | "El delantero del que nadie habla y que podría sustituir a Sørloth" | Pendiente |
-| Jue 24 dic | Obed Vargas | Salida | "Un joven que podría salir para liberar sueldos" | Pendiente |
+| Mié 16 - Jue 17 dic | Post de Copa del Rey | Partido | Workflow del partido | Sin capítulo |
+| **Vie 18 dic** | **Zubimendi** | Fichaje | "El Arsenal pide 90 millones por él. ¿Locura?" | Siguiente |
+| Sáb 19 dic | Sergi Cardona | Fichaje | "Simeone necesita laterales YA" | Pendiente |
+| Dom 20 dic | Previa y post del partido | Partido | Workflow del partido | Sin capítulo |
+| Lun 21 dic | Julian Hall ⚠️ | Fichaje | "¿Quién es el chico que Alemany tiene en la carpeta?" | Pendiente |
+| Mar 22 dic | Diego Caito ⚠️ | Fichaje | "El nombre que nadie esperaba en la lista del Atleti" | Pendiente |
+| Mié 23 dic | José Antonio Morante ⚠️ | Fichaje | "Otro nombre en la carpeta de Alemany" | Pendiente |
+| Jue 24 dic | Sørloth | Salida | "¿Se va Sørloth en enero?" | Pendiente |
 | Vie 25 dic | Descanso (Navidad) | | | |
-| Sáb 26 dic | Arnau Ortiz | Salida | "¿Cantera fuera? El Atleti mira cuatro salidas" | Pendiente |
-| Dom 27 dic | Tagliafico ⚠️ | Rumor lateral | Solo si hay novedad; si no, recopilatorio "Los 5 fichajes más caros que suenan" | Condicionado |
-| Lun 28 dic | Hueco de reserva | Recuperar / última hora | Cualquier capítulo que se haya caído | Reserva |
-| Mar 29 dic | Tablero final: quién entra, quién sale | Resumen | "Mi once del Atleti en febrero según los rumores" | Pendiente |
-| Mié 30 - Jue 31 dic | Reserva | Última hora | Rumor que más se mueva | Reserva |
+| Sáb 26 dic | Lookman ⚠️ | Salida | "¿Lookman fuera del Atleti? Esto es lo que se cuenta" | Pendiente |
+| Dom 27 dic | Gustavo Varela (Monza) ⚠️ | Fichaje | "El delantero del que nadie habla y que podría sustituir a Sørloth" | Pendiente |
+| Lun 28 dic | Obed Vargas | Salida | "Un joven que podría salir para liberar sueldos" | Pendiente |
+| Mar 29 dic | Arnau Ortiz | Salida | "¿Cantera fuera? El Atleti mira cuatro salidas" | Pendiente |
+| Mié 30 dic | Tablero final: quién entra, quién sale | Resumen | "Mi once del Atleti en febrero según los rumores" | Pendiente |
+| Jue 31 dic | Reserva: Tagliafico ⚠️ (si hay novedad) o capítulo caído | Reserva | | Reserva |
 | Vie 1 ene | Descanso | | | |
 | Sáb 2 ene | Se abre el mercado: estado de cada rumor | Actualización | "Hoy abre el mercado. ¿Qué sigue vivo?" | Pendiente |
 | Dom 3 - Sáb 10 ene | Novedades (hasta 3 huecos) | Última hora | Short rápido con el rumor que más se mueva | Reserva |
 
 ⚠️ significa que el rumor viene de una sola fuente o que no tengo claro el perfil del jugador. Verifícalo antes de publicar.
-Los teasers del final de cada short deben anunciar al siguiente de esta tabla, no al del calendario anterior.
 
 ## Guiones de ejemplo (para que copies el estilo)
 
@@ -67,12 +65,12 @@ Los teasers del final de cada short deben anunciar al siguiente de esta tabla, n
 - Giro: "Pero ojo: es un rumor. Falta ver si el club lo suelta."
 - Cierre: "¿Lo quieres en el Atleti? Comenta SÍ o NO."
 
-**Zubimendi (16 dic)**
+**Zubimendi (18 dic)**
 - Gancho: "Noventa millones. Ese es el precio."
 - Cuerpo: "La SER cuenta que el Arsenal no negocia por menos de 80-90 millones. Y el Atleti tiene que vender para fichar."
 - Giro: "¿Lo pagaría el Atleti? Yo creo que no… ¿y tú?"
 
-**Sørloth (21 dic)**
+**Sørloth (24 dic)**
 - Gancho: "Si se va Sørloth, ¿quién mete los goles?"
 - Cuerpo: "El Desmarque dice que su posible salida obligaría a buscar un nueve de unos 25 millones."
 - Giro: "Y suena un nombre del Monza…"

@@ -25,8 +25,8 @@ Un Short vertical (1080x1920, 25-40 s) por jugador sobre rumores de fichajes y s
 
 ## Estado
 - Hecho: capítulo 1 y Lisandro Martínez (publicados), calendario, prompts de portada.
-- Calendario rehecho el 16 dic: siguiente capítulo Zubimendi (16 dic, a mediodía por ser día de Copa), luego Cardona, Hall, Caito, Morante, Sørloth, Lookman, Varela, Vargas, Ortiz, Tagliafico, resumen del 29 dic y apertura del 2 ene.
-- Regla de días de partido: el short sale a mediodía; lo del partido va por su propio workflow.
+- Calendario rehecho el 16 dic: Zubimendi vie 18, Cardona sáb 19, domingo 20 sin capítulo (previa y post), y desde el lun 21 Hall, Caito, Morante, Sørloth, Lookman, Varela, Vargas, Ortiz, tablero final (30 dic), reserva (31 dic) y apertura del mercado (2 ene).
+- Regla: los días con contenido de partido no sale capítulo.
 - Pendiente de decidir: quitar o no a Varela, frase de opinión propia, música de fondo.
 - Limitación: la sesión en la nube no llega al servicio de voz; el vídeo se genera en GitHub Actions. El workflow debe estar en `main` para poder lanzarlo.
 

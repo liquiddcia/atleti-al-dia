@@ -25,18 +25,18 @@ y el 20 % inferior despejados para añadir texto.
 |---|---|---|
 | 12 dic | **Cap. 1: puestos que necesita el Atleti** | Vista cenital de un campo de fútbol con cuatro círculos rojos brillantes con un signo de interrogación en los cuatro huecos del equipo (banda izquierda, banda derecha, centro del campo y área rival). Camiseta rojiblanca flotando en el centro. |
 | 13 dic | **Lisandro Martínez** | Silueta de un defensa central de espaldas con una camiseta rojiblanca, con las manos en la cintura, mirando a un estadio lleno. Un trofeo dorado de campeón del mundo difuminado al fondo. Ambiente de fichaje: flashes de cámaras. |
-| 16 dic | **Zubimendi** | Silueta de un mediocentro sereno controlando el balón en el centro del campo, vista de tres cuartos y sin rostro definido. Sobre él, una etiqueta flotante con un símbolo de euro y la cifra "90 M" muy grande y brillante. |
-| 17 dic | **Sergi Cardona** | Silueta de un lateral izquierdo corriendo por la banda con el balón, con una línea de luz roja que marca su recorrido. El banderín de córner en primer plano. |
-| 18 dic | **Julian Hall** ⚠️ | Silueta de un joven futbolista de espaldas, con un foco de luz cenital sobre él y un signo de interrogación enorme y translúcido detrás. Ambiente de misterio, como un "talento por descubrir". |
-| 19 dic | **Diego Caito** ⚠️ | Una carpeta de color rojo con el escudo del Atleti sobre una mesa de despacho, entreabierta, con una silueta de jugador asomando. Luz tenue, ambiente de "informe secreto". |
-| 20 dic | **José Antonio Morante** ⚠️ | Un cuaderno de ojeador con notas y un esquema táctico sobre una mesa oscura; la silueta de un futbolista se proyecta como sombra en la pared. |
-| 21 dic | **Sørloth** | Silueta de un delantero alto y corpulento de espaldas, con la camiseta rojiblanca, caminando hacia un túnel de vestuarios iluminado al fondo. Una maleta en primer plano. |
-| 22 dic | **Lookman** ⚠️ | Silueta de un extremo en plena carrera, con dos direcciones de luz que se separan: una hacia el escudo rojiblanco y otra hacia una puerta de salida. Sensación de dilema. |
-| 23 dic | **Gustavo Varela (Monza)** ⚠️ | Silueta de un delantero rematando de volea con el balón en llamas, con una bandera de Italia muy tenue de fondo. Luz de gol. |
-| 24 dic | **Obed Vargas** | Silueta de un joven centrocampista sentado en el banquillo, con una toalla sobre los hombros, mirando el césped. Una maleta pequeña a su lado. Ambiente melancólico. |
-| 26 dic | **Arnau Ortiz** | Silueta de un canterano en un campo de entrenamiento al amanecer, con el balón en los pies. Una puerta del vestuario al fondo. Tono cálido y esperanzador. |
-| 27 dic | **Tagliafico** ⚠️ | Silueta de un lateral de espaldas, con una camiseta blanca y negra de fondo, dividida a la mitad con otra rojiblanca. Solo úsala si hay novedad. |
-| 29 dic | **Once ideal según los rumores** | Una pizarra táctica con once fichas rojas colocadas en un 4-4-2, con tres de ellas brillando y con un signo de interrogación. |
+| 18 dic | **Zubimendi** | Silueta de un mediocentro sereno controlando el balón en el centro del campo, vista de tres cuartos y sin rostro definido. Sobre él, una etiqueta flotante con un símbolo de euro y la cifra "90 M" muy grande y brillante. |
+| 19 dic | **Sergi Cardona** | Silueta de un lateral izquierdo corriendo por la banda con el balón, con una línea de luz roja que marca su recorrido. El banderín de córner en primer plano. |
+| 21 dic | **Julian Hall** ⚠️ | Silueta de un joven futbolista de espaldas, con un foco de luz cenital sobre él y un signo de interrogación enorme y translúcido detrás. Ambiente de misterio, como un "talento por descubrir". |
+| 22 dic | **Diego Caito** ⚠️ | Una carpeta de color rojo con el escudo del Atleti sobre una mesa de despacho, entreabierta, con una silueta de jugador asomando. Luz tenue, ambiente de "informe secreto". |
+| 23 dic | **José Antonio Morante** ⚠️ | Un cuaderno de ojeador con notas y un esquema táctico sobre una mesa oscura; la silueta de un futbolista se proyecta como sombra en la pared. |
+| 24 dic | **Sørloth** | Silueta de un delantero alto y corpulento de espaldas, con la camiseta rojiblanca, caminando hacia un túnel de vestuarios iluminado al fondo. Una maleta en primer plano. |
+| 26 dic | **Lookman** ⚠️ | Silueta de un extremo en plena carrera, con dos direcciones de luz que se separan: una hacia el escudo rojiblanco y otra hacia una puerta de salida. Sensación de dilema. |
+| 27 dic | **Gustavo Varela (Monza)** ⚠️ | Silueta de un delantero rematando de volea con el balón en llamas, con una bandera de Italia muy tenue de fondo. Luz de gol. |
+| 28 dic | **Obed Vargas** | Silueta de un joven centrocampista sentado en el banquillo, con una toalla sobre los hombros, mirando el césped. Una maleta pequeña a su lado. Ambiente melancólico. |
+| 29 dic | **Arnau Ortiz** | Silueta de un canterano en un campo de entrenamiento al amanecer, con el balón en los pies. Una puerta del vestuario al fondo. Tono cálido y esperanzador. |
+| 31 dic | **Tagliafico** ⚠️ | Silueta de un lateral de espaldas, con una camiseta blanca y negra de fondo, dividida a la mitad con otra rojiblanca. Solo úsala si hay novedad. |
+| 30 dic | **Once ideal según los rumores** | Una pizarra táctica con once fichas rojas colocadas en un 4-4-2, con tres de ellas brillando y con un signo de interrogación. |
 | 2 ene | **Se abre el mercado** | Un reloj digital gigante que marca la cuenta atrás con luz roja, y el estadio lleno al fondo. Sensación de "ya empieza". |
 
 ## Textos para superponer (los pone el montaje, no la IA)
