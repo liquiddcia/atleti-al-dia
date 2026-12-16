@@ -32,6 +32,21 @@ def portada():
     logo(im, 110, 40, 140)
     im.convert("RGB").save(OUT + "00_portada.jpg", quality=93)
 
+def portada_usuario():
+    """Portada del usuario: escudos reales (el del Arosa estaba inventado) en la misma caja y logo del canal."""
+    import cv2
+    src = Image.open(OUT + "originales/portada_usuario.png").convert("RGB").resize((VW, VH), Image.LANCZOS)
+    a = cv2.cvtColor(np.asarray(src).copy(), cv2.COLOR_RGB2BGR); m = np.zeros((VH, VW), np.uint8)
+    cv2.rectangle(m, (395, 55), (622, 330), 255, -1); cv2.rectangle(m, (812, 55), (1045, 330), 255, -1)
+    a = cv2.inpaint(a, m, 25, cv2.INPAINT_TELEA)
+    bl = cv2.GaussianBlur(a, (0, 0), 18); mm = cv2.GaussianBlur(m, (0, 0), 10)[..., None] / 255.0
+    a = (a * (1 - mm) + bl * mm).astype(np.uint8)
+    im = Image.fromarray(cv2.cvtColor(a, cv2.COLOR_BGR2RGB)).convert("RGBA")
+    for ruta, cx in ((ATM, 508), (ARO, 928)):
+        escc(im, ruta, cx, 192, 250, 200)
+    logo(im, 110, 40, 140)
+    im.convert("RGB").save(OUT + "00_portada.jpg", quality=94)
+
 def tarjeta(d, cx, y, nombre, edad, pos, col=ROJO):
     d.rounded_rectangle([cx - 200, y, cx + 200, y + 560], 30, fill=CARD, outline=col, width=6)
     d.ellipse([cx - 110, y + 50, cx + 110, y + 270], fill=(45, 50, 80), outline=BLANCO, width=5)
@@ -116,5 +131,6 @@ def paneles():
     im.convert("RGB").save(OUT + "08_pregunta.png")
 
 if __name__ == "__main__":
-    portada()
+    # portada()  # la portada es la del usuario:
+    portada_usuario()
     paneles()
