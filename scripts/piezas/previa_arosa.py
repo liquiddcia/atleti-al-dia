@@ -21,7 +21,7 @@ def portada():
     if j.width > 1000: j = j.crop(((j.width - 1000) // 2, 0, (j.width + 1000) // 2, j.height))
     a = np.asarray(j.getchannel("A"), np.float32); n = 260; a[-n:] *= np.linspace(1, 0, n)[:, None]; j.putalpha(Image.fromarray(a.astype(np.uint8)))
     im.alpha_composite(j, ((VW - j.width) // 2, 330))
-    escc(im, ATM, 330, 330, 190, 160); escc(im, ARO, 750, 330, 190, 160)
+    escc(im, ARO, 330, 330, 190, 160); escc(im, ATM, 750, 330, 190, 160)
     d = ImageDraw.Draw(im); borde(d, (540, 330), "VS", F(90), BLANCO, 8)
     banda = Image.new("RGBA", (VW, VH), (0, 0, 0, 0)); ImageDraw.Draw(banda).rectangle([0, 1250, VW, VH], fill=(0, 0, 0, 190))
     im.alpha_composite(banda.filter(ImageFilter.GaussianBlur(40))); d = ImageDraw.Draw(im)
@@ -42,7 +42,7 @@ def portada_usuario():
     bl = cv2.GaussianBlur(a, (0, 0), 18); mm = cv2.GaussianBlur(m, (0, 0), 10)[..., None] / 255.0
     a = (a * (1 - mm) + bl * mm).astype(np.uint8)
     im = Image.fromarray(cv2.cvtColor(a, cv2.COLOR_BGR2RGB)).convert("RGBA")
-    for ruta, cx in ((ATM, 508), (ARO, 928)):
+    for ruta, cx in ((ARO, 508), (ATM, 928)):  # juega fuera: Arosa primero
         escc(im, ruta, cx, 192, 250, 200)
     logo(im, 110, 40, 140)
     im.convert("RGB").save(OUT + "00_portada.jpg", quality=94)
@@ -124,7 +124,7 @@ def paneles():
     im.convert("RGB").save(OUT + "07_espina.png")
     # 08 pregunta
     im, d = base("¿Y TÚ QUÉ HARÍAS?", "Te leo en comentarios")
-    escc(im, ATM, 480, 500, 280, 250); escc(im, ARO, 1440, 500, 280, 250); d = ImageDraw.Draw(im)
+    escc(im, ARO, 480, 500, 280, 250); escc(im, ATM, 1440, 500, 280, 250); d = ImageDraw.Draw(im)
     d.text((960, 500), "VS", font=F(160), fill=BLANCO, anchor="mm")
     borde(d, (960, 860), "¿ROTARÍAS TÚ", F(120), BLANCO, 10)
     borde(d, (960, 1020), "CON EL EQUIPO ASÍ?", F(120), AMARILLO, 10)
