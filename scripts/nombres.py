@@ -36,6 +36,7 @@ PRONUNCIACION = {
     "Manchester United": "Mánchester Yunáited",
     "Chelsea": "Chélsi",
     "Liverpool": "Líverpul",
+    "Domenech": "Domének",
 }
 
 def pronunciar(texto):
