@@ -82,6 +82,18 @@ jobs:
           d.text((100,1250),"Según Matteo Moretto, citado por el medio",font=R(38),fill=GREY,anchor="la")
           rumor(d,1500)
           save(im,"01_cifra.png")
+          # 2a posicion (campo en verde)
+          im,d=base("CAPÍTULO 3 · ZUBIMENDI")
+          d.text((W//2,300),"SU POSICIÓN",font=B(110),fill=WHITE,anchor="mm")
+          d.rounded_rectangle([60,380,W-60,440],30,fill=AMB); d.text((W//2,410),"PUESTO 3 · MEDIOCENTRO (PIVOTE)",font=B(38),fill=(30,20,10),anchor="mm")
+          pos=_load('../videos/imagenes/zubimendi-posicion.png')
+          if pos is not None:
+              pos=pos.copy(); pos.thumbnail((960,760)); im.paste(pos,((W-pos.width)//2,500),pos)
+          d.rounded_rectangle([60,1330,W-60,1640],30,fill=CARD,outline=(255,255,255,45),width=2)
+          d.text((W//2,1400),"Simeone pide un mediocentro",font=B(56),fill=WHITE,anchor="mm")
+          d.text((W//2,1475),"pero solo si hay salidas",font=B(56),fill=AMB,anchor="mm")
+          d.text((W//2,1565),"Fuente: Fichajes.net · posición según Transfermarkt",font=R(32),fill=GREY,anchor="mm")
+          save(im,"02a_posicion.png")
           # 2 datos
           im,d=base("CAPÍTULO 3 · ZUBIMENDI")
           if JUG is not None:
@@ -91,7 +103,7 @@ jobs:
           card(d,60,460,520,250,"27","años",RED); card(d,60,740,520,250,"32","partidos con España",WHITE); card(d,60,1020,520,250,"60 M€","valor en Transfermarkt",AMB)
           d.text((60,1320),"Hoy en el Arsenal.",font=B(40),fill=WHITE,anchor="la")
           d.text((60,1380),"Antes, 236 partidos\nen la Real Sociedad.",font=R(36),fill=GREY,anchor="la")
-          d.text((60,1520),"Simeone lo pide\nsolo si hay salidas.",font=B(40),fill=WHITE,anchor="la"); d.text((60,1630),"Fuente: Fichajes.net",font=R(32),fill=GREY,anchor="la")
+          d.text((60,1520),"El precio que suena\nsupera su valor\nde mercado.",font=B(40),fill=WHITE,anchor="la")
           save(im,"02_datos.png")
           # 3 obstaculos
           im,d=base("CAPÍTULO 3 · ZUBIMENDI")
@@ -135,7 +147,8 @@ jobs:
           SEG = [
           ("00_portada.png", """Otro nombre para el mediocentro del Atleti, aunque es difícil: Zubimendi."""),
           ("01_cifra.png", """Según Esto es Atleti, que cita a Matteo Moretto, el Arsenal no se sentaría a hablar por menos de setenta millones, y las cifras que suenan llegan hasta los ochenta."""),
-          ("02_datos.png", """Zubimendi es mediocentro y encaja en lo que pide Simeone, según Fichajes punto net: un mediocentro, pero solo si hay salidas. Por eso está en la lista de Alemany. Tiene veintisiete años y vale sesenta millones en Transfermarkt."""),
+          ("02a_posicion.png", """Zubimendi es mediocentro, un pivote, y encaja en lo que pide Simeone, según Fichajes punto net: un mediocentro, pero solo si hay salidas. Por eso está en la lista de Alemany."""),
+          ("02_datos.png", """Tiene veintisiete años y Transfermarkt lo valora en sesenta millones, por debajo de lo que suena."""),
           ("03_obstaculos.png", """Además, el Arsenal quiere retenerlo a toda costa, el Chelsea ha mostrado un fuerte interés, y para el Atleti es un desembolso extraordinario que, hoy por hoy, no entra en los planes."""),
           ("04_opinion.png", """¿Lo pagaría el Atleti? Yo creo que no… ¿y tú? Cuéntamelo en comentarios, sí o no. Recuerda que todo esto son rumores de prensa."""),
           ("05_cierre.png", """Mañana, capítulo cuatro: Sergi Cardona, el lateral izquierdo que suena. Síguenos para no perderte el mercado de enero."""),
