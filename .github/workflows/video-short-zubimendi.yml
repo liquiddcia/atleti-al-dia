@@ -128,7 +128,7 @@ jobs:
           SEG = [
           ("00_portada.png", """Más de setenta millones, solo para sentarse a negociar. Así de caro sería Zubimendi para el Atleti."""),
           ("01_cifra.png", """Según Esto es Atleti, que cita a Matteo Moretto, el Arsenal no se sentaría a hablar por menos de setenta millones, y las cifras que suenan llegan hasta los ochenta."""),
-          ("02_datos.png", """Zubimendi es mediocentro, un pivote, y concuerda con uno de los puestos que pide Simeone: según Fichajes punto net, quiere un mediocentro, pero solo si hay salidas. Por eso está en la lista de Alemany. Tiene veintisiete años y Transfermarkt lo valora en sesenta millones, por debajo de lo que suena."""),,
+          ("02_datos.png", """Zubimendi es mediocentro, un pivote, y concuerda con uno de los puestos que pide Simeone: según Fichajes punto net, quiere un mediocentro, pero solo si hay salidas. Por eso está en la lista de Alemany. Tiene veintisiete años y Transfermarkt lo valora en sesenta millones, por debajo de lo que suena."""),
           ("03_obstaculos.png", """Además, el Arsenal quiere retenerlo a toda costa, el Chelsea ha mostrado un fuerte interés, y para el Atleti es un desembolso extraordinario que, hoy por hoy, no entra en los planes."""),
           ("04_opinion.png", """¿Lo pagaría el Atleti? Yo creo que no… ¿y tú? Cuéntamelo en comentarios, sí o no. Recuerda que todo esto son rumores de prensa."""),
           ("05_cierre.png", """Mañana, capítulo cuatro: Sergi Cardona, el lateral izquierdo que suena. Síguenos para no perderte el mercado de enero."""),
