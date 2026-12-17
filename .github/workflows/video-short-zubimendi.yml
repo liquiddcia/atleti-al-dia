@@ -84,7 +84,7 @@ jobs:
           card(d,60,460,520,250,"27","años",RED); card(d,60,740,520,250,"32","partidos con España",WHITE); card(d,60,1020,520,250,"60 M€","valor en Transfermarkt",AMB)
           d.text((60,1320),"Hoy en el Arsenal.",font=B(40),fill=WHITE,anchor="la")
           d.text((60,1380),"Antes, 236 partidos\nen la Real Sociedad.",font=R(36),fill=GREY,anchor="la")
-          d.text((60,1530),"Solo si hay salidas.\nY el precio que suena\nsupera su valor.",font=B(40),fill=WHITE,anchor="la")
+          d.text((60,1520),"Simeone lo pide\nsolo si hay salidas.",font=B(40),fill=WHITE,anchor="la"); d.text((60,1630),"Fuente: Fichajes.net",font=R(32),fill=GREY,anchor="la")
           save(im,"02_datos.png")
           # 3 obstaculos
           im,d=base("CAPÍTULO 3 · ZUBIMENDI")
@@ -128,7 +128,7 @@ jobs:
           SEG = [
           ("00_portada.png", """Más de setenta millones, solo para sentarse a negociar. Así de caro sería Zubimendi para el Atleti."""),
           ("01_cifra.png", """Según Esto es Atleti, que cita a Matteo Moretto, el Arsenal no se sentaría a hablar por menos de setenta millones, y las cifras que suenan llegan hasta los ochenta."""),
-          ("02_datos.png", """Zubimendi es mediocentro, un pivote, y encajaría en el puesto número tres del que hablamos en el capítulo uno: un fichaje que solo se haría si hay salidas. Tiene veintisiete años, es internacional con España y Transfermarkt lo valora en sesenta millones. El precio que suena está por encima de su valor de mercado."""),
+          ("02_datos.png", """Zubimendi es mediocentro, un pivote, y concuerda con uno de los puestos que pide Simeone: según Fichajes punto net, quiere un mediocentro, pero solo si hay salidas. Por eso está en la lista de Alemany. Tiene veintisiete años y Transfermarkt lo valora en sesenta millones, por debajo de lo que suena."""),,
           ("03_obstaculos.png", """Además, el Arsenal quiere retenerlo a toda costa, el Chelsea ha mostrado un fuerte interés, y para el Atleti es un desembolso extraordinario que, hoy por hoy, no entra en los planes."""),
           ("04_opinion.png", """¿Lo pagaría el Atleti? Yo creo que no… ¿y tú? Cuéntamelo en comentarios, sí o no. Recuerda que todo esto son rumores de prensa."""),
           ("05_cierre.png", """Mañana, capítulo cuatro: Sergi Cardona, el lateral izquierdo que suena. Síguenos para no perderte el mercado de enero."""),
