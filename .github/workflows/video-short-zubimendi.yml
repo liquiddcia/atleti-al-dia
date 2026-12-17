@@ -63,7 +63,14 @@ jobs:
           out=[]
           def save(im,name): im.convert("RGB").save(name); out.append(name)
           # 0 portada (con el gancho en voz)
-          Image.open('../videos/imagenes/portada-short-zubimendi.jpg').convert('RGB').resize((W,H),Image.LANCZOS).save("00_portada.png"); out.append("00_portada.png")
+          cv=Image.open('../videos/imagenes/portada-short-zubimendi.jpg').convert('RGBA').resize((W,H),Image.LANCZOS)
+          fx=Image.new('RGBA',(W,H),(0,0,0,0)); dfx=ImageDraw.Draw(fx)
+          dfx.rounded_rectangle([50,1380,W-50,1640],30,fill=(0,0,0,170),outline=(240,175,45,255),width=4)
+          cv=Image.alpha_composite(cv,fx); dc=ImageDraw.Draw(cv)
+          dc.text((W//2,1455),"OTRO NOMBRE PARA EL MEDIOCENTRO",font=B(42),fill=WHITE,anchor="mm")
+          dc.text((W//2,1535),"Aunque es difícil…",font=B(74),fill=AMB,anchor="mm")
+          dc.text((W//2,1600),"pero suena en el Atleti",font=R(40),fill=GREY,anchor="mm")
+          cv.convert('RGB').save("00_portada.png"); out.append("00_portada.png")
           # 1 titular y cifra
           im,d=base("CAPÍTULO 3 · ZUBIMENDI")
           pegar(im,ARS,W//2,330,260)
@@ -126,9 +133,9 @@ jobs:
           FAKE = os.environ.get("FAKE") == "1"
           OUT = "salida"; os.makedirs(OUT, exist_ok=True)
           SEG = [
-          ("00_portada.png", """Más de setenta millones, solo para sentarse a negociar. Así de caro sería Zubimendi para el Atleti."""),
+          ("00_portada.png", """Otro nombre para el mediocentro del Atleti, aunque es difícil: Zubimendi."""),
           ("01_cifra.png", """Según Esto es Atleti, que cita a Matteo Moretto, el Arsenal no se sentaría a hablar por menos de setenta millones, y las cifras que suenan llegan hasta los ochenta."""),
-          ("02_datos.png", """Zubimendi es mediocentro, un pivote, y concuerda con uno de los puestos que pide Simeone: según Fichajes punto net, quiere un mediocentro, pero solo si hay salidas. Por eso está en la lista de Alemany. Tiene veintisiete años y Transfermarkt lo valora en sesenta millones, por debajo de lo que suena."""),
+          ("02_datos.png", """Zubimendi es mediocentro y encaja en lo que pide Simeone, según Fichajes punto net: un mediocentro, pero solo si hay salidas. Por eso está en la lista de Alemany. Tiene veintisiete años y vale sesenta millones en Transfermarkt."""),
           ("03_obstaculos.png", """Además, el Arsenal quiere retenerlo a toda costa, el Chelsea ha mostrado un fuerte interés, y para el Atleti es un desembolso extraordinario que, hoy por hoy, no entra en los planes."""),
           ("04_opinion.png", """¿Lo pagaría el Atleti? Yo creo que no… ¿y tú? Cuéntamelo en comentarios, sí o no. Recuerda que todo esto son rumores de prensa."""),
           ("05_cierre.png", """Mañana, capítulo cuatro: Sergi Cardona, el lateral izquierdo que suena. Síguenos para no perderte el mercado de enero."""),
@@ -143,7 +150,7 @@ jobs:
                   run([FF,"-y","-f","lavfi","-i",f"anullsrc=r=22050:cl=mono:d={len(t)/14}",p]); return
               import edge_tts
               t = " ".join(t.split())
-              asyncio.run(edge_tts.Communicate(t, "es-ES-AlvaroNeural", rate="+16%", pitch="-6Hz").save(p))
+              asyncio.run(edge_tts.Communicate(t, "es-ES-AlvaroNeural", rate="+24%", pitch="-6Hz").save(p))
           partes = []
           for i, (img, txt) in enumerate(SEG):
               raw, fx, seg = f"{OUT}/r{i}.mp3", f"{OUT}/f{i}.wav", f"{OUT}/s{i:02d}.mp4"
