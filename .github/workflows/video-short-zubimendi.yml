@@ -91,12 +91,13 @@ jobs:
           d.text((W//2,290),"QUIÉN ES",font=B(100),fill=WHITE,anchor="mm")
           d.rounded_rectangle([60,360,W-60,420],30,fill=AMB); d.text((W//2,390),"PUESTO 3 · MEDIOCENTRO (PIVOTE)",font=B(38),fill=(30,20,10),anchor="mm")
           if JUG is not None:
-              j=JUG.copy(); j.thumbnail((800,800)); im.paste(j,(W-j.width+60,455),j)
+              j=JUG.copy(); j.thumbnail((880,880)); im.paste(j,(W-j.width+100,425),j)
           card(d,60,470,430,260,"27","años",RED); card(d,60,760,430,260,"32","partidos con España",WHITE); card(d,60,1050,430,260,"60 M€","valor en Transfermarkt",AMB)
           d.rounded_rectangle([60,1380,W-60,1650],30,fill=CARD,outline=(255,255,255,45),width=2)
           d.text((W//2,1450),"Hoy en el Arsenal. Antes, 236 partidos",font=B(44),fill=WHITE,anchor="mm")
           d.text((W//2,1505),"en la Real Sociedad.",font=B(44),fill=WHITE,anchor="mm")
           d.text((W//2,1590),"El precio que suena supera su valor de mercado.",font=R(38),fill=GREY,anchor="mm")
+          pegar(im,ARS,W//2,1722,130)
           save(im,"02_datos.png")
           # 3 obstaculos
           im,d=base("CAPÍTULO 3 · ZUBIMENDI")
