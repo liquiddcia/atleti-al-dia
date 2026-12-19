@@ -1,0 +1,96 @@
+{
+  "titular": [
+    "4 GOLES…",
+    "¿Y AL BANQUILLO?"
+  ],
+  "frases": [
+    {
+      "hablado": "Cuatro goles en la Copa… y las alineaciones probables dejan a Arnau en el banquillo en Vigo.",
+      "subtitulo": "4 goles… ¿y al banquillo?"
+    },
+    {
+      "hablado": "Este domingo, a las cuatro y cuarto, Celta contra Atleti en Balaídos.",
+      "subtitulo": "Domingo 16:15 · Balaídos"
+    },
+    {
+      "hablado": "El once probable: arriba, Kang-In, Jonathan David y Giuliano. Y Arnau, suplente.",
+      "subtitulo": "Once probable: Arnau, suplente"
+    },
+    {
+      "hablado": "Y el Atleti no puede fallar: lleva tres partidos de Liga sin ganar. Está a trece del Barça y a cinco del Madrid.",
+      "subtitulo": "3 sin ganar · a 13 del Barça"
+    },
+    {
+      "hablado": "Bajas: Baena, Lookman y Hjulmand. Julián y Sorloth, en duda.",
+      "subtitulo": "Bajas y dudas"
+    },
+    {
+      "hablado": "Jonathan David lleva cinco goles en once partidos de Liga. Arnau metió cuatro en una sola noche.",
+      "subtitulo": "David: 5 en Liga · Arnau: 4 en una noche"
+    },
+    {
+      "hablado": "Enfrente, un Celta decimosexto, con siete partidos de Liga sin ganar y sin Iago Aspas.",
+      "subtitulo": "Celta: 7 sin ganar en Liga"
+    },
+    {
+      "hablado": "Pero ojo: en mayo, el Celta ganó en el Metropolitano.",
+      "subtitulo": "Mayo: el Celta ganó en el Metropolitano"
+    },
+    {
+      "hablado": "¿Tiene que ser titular Arnau en Vigo? Te leo.",
+      "subtitulo": "¿Titular en Vigo?"
+    }
+  ],
+  "imagen": {
+    "tipo": "foto",
+    "grande": true,
+    "ruta": "videos/imagenes/previa-celta/01_gancho.png"
+  },
+  "suscribete": "medio",
+  "hueco": 0.12,
+  "plato": {
+    "paneles": [
+      {
+        "ruta": "videos/imagenes/previa-celta/01_gancho.png",
+        "completa": true,
+        "frases": 2
+      },
+      {
+        "ruta": "videos/imagenes/previa-celta/02_once.png",
+        "completa": true,
+        "frases": 1
+      },
+      {
+        "ruta": "videos/imagenes/previa-celta/03_tabla.png",
+        "completa": true,
+        "frases": 1
+      },
+      {
+        "ruta": "videos/imagenes/previa-celta/04_bajas.png",
+        "completa": true,
+        "frases": 1
+      },
+      {
+        "ruta": "videos/imagenes/previa-celta/05_david.png",
+        "completa": true,
+        "frases": 1
+      },
+      {
+        "ruta": "videos/imagenes/previa-celta/06_celta.png",
+        "completa": true,
+        "frases": 1
+      },
+      {
+        "ruta": "videos/imagenes/previa-celta/07_mayo.png",
+        "completa": true,
+        "frases": 1
+      },
+      {
+        "ruta": "videos/imagenes/previa-celta/08_pregunta.png",
+        "completa": true,
+        "frases": 1
+      }
+    ]
+  },
+  "portada": "videos/imagenes/previa-celta/00_portada.jpg"
+}

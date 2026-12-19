@@ -1,0 +1,141 @@
+{
+  "titular": [
+    "¿SE ACABÓ",
+    "LA LIGA?"
+  ],
+  "frases": [
+    {
+      "hablado": "Se escapa el líder. El Atlético cae por dos a uno en Barcelona y la distancia con el primero se va a ocho puntos.",
+      "subtitulo": ""
+    },
+    {
+      "hablado": "Fue un golpe doble: el Real Madrid había ganado antes y le quitó al Atleti el segundo puesto.",
+      "subtitulo": ""
+    },
+    {
+      "hablado": "Y el Camp Nou, con casi cincuenta y ocho mil personas en la grada, volvió a ser un muro para los de Simeone.",
+      "subtitulo": ""
+    },
+    {
+      "hablado": "Los números explican bien lo que pasó. El Barça tuvo el balón, un cincuenta y siete por ciento, y remató trece veces por diez del Atleti.",
+      "subtitulo": ""
+    },
+    {
+      "hablado": "Seis ocasiones claras de los azulgranas por una sola de los rojiblancos. Eso sí, el Atleti recuperó más: quince intercepciones y más duelos ganados.",
+      "subtitulo": ""
+    },
+    {
+      "hablado": "Vamos con los goles. Media hora de partido: Yamal se mete bailando en el área, Koke le derriba, y Raphinha, con una pausa, manda a Oblak al lado contrario.",
+      "subtitulo": ""
+    },
+    {
+      "hablado": "Nada más volver del descanso, Pedri encuentra a Olmo, Olmo a Yamal, y el chaval la cuela pegada al palo. Dos a cero.",
+      "subtitulo": ""
+    },
+    {
+      "hablado": "El Atleti reaccionó tarde. A dos minutos del noventa, Julián da el pase y Jonathan David, de un punterazo, la clava por toda la escuadra con la ayuda de los palos. El VAR revisó y dio el gol.",
+      "subtitulo": ""
+    },
+    {
+      "hablado": "Si el marcador no fue más amplio, fue por Oblak. Le sacó una volea a Olmo, un disparo a Yamal y un tiro lejano a Pedri.",
+      "subtitulo": ""
+    },
+    {
+      "hablado": "Y en el sesenta y tres, la parada de la noche: doble intervención, primero ante Raphinha y luego ante Gordon.",
+      "subtitulo": ""
+    },
+    {
+      "hablado": "Al Atleti tampoco le faltó mala suerte. Le Normand cabeceó al larguero justo antes del descanso, en la mejor ocasión de la primera parte.",
+      "subtitulo": ""
+    },
+    {
+      "hablado": "A David le anularon un tanto por fuera de juego, Arnau Ortiz golpeó el poste desde veinte metros y Cardoso se encontró con los reflejos de Joan García.",
+      "subtitulo": ""
+    },
+    {
+      "hablado": "En las notas, Julián fue el mejor rojiblanco con un siete coma cuatro, seguido de Jonathan David, que cambió el partido desde el banquillo.",
+      "subtitulo": ""
+    },
+    {
+      "hablado": "En el otro extremo, Koke: el penalti, un cinco coma cuatro de nota y el cambio en el minuto setenta y tres.",
+      "subtitulo": ""
+    },
+    {
+      "hablado": "La historia tampoco ayudaba. El Atleti no gana en Liga en el Camp Nou desde dos mil seis, y el Barça ya suma veintiséis victorias en sus últimos veintisiete partidos de Liga en casa.",
+      "subtitulo": ""
+    },
+    {
+      "hablado": "Además, fue la primera vez esta temporada que el equipo del Cholo se marchaba al vestuario perdiendo.",
+      "subtitulo": ""
+    },
+    {
+      "hablado": "Así queda la clasificación: el Barça, líder con cuarenta y dos puntos; el Madrid, segundo con treinta y seis; y el Atleti, tercero con treinta y cuatro.",
+      "subtitulo": ""
+    },
+    {
+      "hablado": "Por detrás, el Betis queda a siete puntos, con un partido menos.",
+      "subtitulo": ""
+    },
+    {
+      "hablado": "Y ahora te pregunto a ti: con ocho puntos de distancia, ¿sigue viva la Liga para el Atleti? Respóndeme sí o no en los comentarios. Esto es Diario Colchonero.",
+      "subtitulo": ""
+    }
+  ],
+  "imagen": {
+    "tipo": "foto",
+    "grande": true,
+    "ruta": "videos/imagenes/post-barca-camp-nou/01_ficha.png"
+  },
+  "suscribete": "medio",
+  "hueco": 0.12,
+  "plato": {
+    "paneles": [
+      {
+        "ruta": "videos/imagenes/post-barca-camp-nou/01_ficha.png",
+        "completa": true,
+        "frases": 3
+      },
+      {
+        "ruta": "videos/imagenes/post-barca-camp-nou/07_numeros.png",
+        "completa": true,
+        "frases": 2
+      },
+      {
+        "ruta": "videos/imagenes/post-barca-camp-nou/02_goles.png",
+        "completa": true,
+        "frases": 3
+      },
+      {
+        "ruta": "videos/imagenes/post-barca-camp-nou/03_oblak.png",
+        "completa": true,
+        "frases": 2
+      },
+      {
+        "ruta": "videos/imagenes/post-barca-camp-nou/04_ocasiones.png",
+        "completa": true,
+        "frases": 2
+      },
+      {
+        "ruta": "videos/imagenes/post-barca-camp-nou/08_notas.png",
+        "completa": true,
+        "frases": 2
+      },
+      {
+        "ruta": "videos/imagenes/post-barca-camp-nou/09_historia.png",
+        "completa": true,
+        "frases": 2
+      },
+      {
+        "ruta": "videos/imagenes/post-barca-camp-nou/05_tabla.png",
+        "completa": true,
+        "frases": 2
+      },
+      {
+        "ruta": "videos/imagenes/post-barca-camp-nou/10_opinion.png",
+        "completa": true,
+        "frases": 1
+      }
+    ]
+  },
+  "portada_horizontal": "videos/imagenes/post-barca-camp-nou/00_portada_horizontal.jpg"
+}

@@ -1,0 +1,119 @@
+{
+ "titular": [
+  "EL CHOLO ESTALLA",
+  "Y AHORA, EL BETIS"
+ ],
+ "frases": [
+  {
+   "hablado": "Después del ruido, vuelve el fútbol. El Atleti recibe al Betis este domingo a las nueve de la noche en el Metropolitano: tercero contra cuarto.",
+   "subtitulo": ""
+  },
+  {
+   "hablado": "Y Simeone ha respondido: dice que aparecieron los que estaban escondidos en la arena, buscando su minuto en Instagram, en la radio y en la tele. Y avisa: hay líneas que no se pueden pasar.",
+   "subtitulo": ""
+  },
+  {
+   "hablado": "En la tabla, el Atleti suma treinta y cuatro puntos, a ocho del Barça. El Betis tiene veintisiete, con un partido menos.",
+   "subtitulo": ""
+  },
+  {
+   "hablado": "Ojo, porque alguna racha se rompe: el Atleti no pierde dos partidos de Liga seguidos en casa desde mayo de dos mil trece, y el Betis nunca ha ganado dos visitas seguidas al Metropolitano en Liga.",
+   "subtitulo": ""
+  },
+  {
+   "hablado": "Y es que la temporada pasada los verdiblancos ya ganaron aquí, cero a uno. Aunque en la Copa el Atleti les metió cinco en Sevilla.",
+   "subtitulo": ""
+  },
+  {
+   "hablado": "Además, Pellegrini sufre contra el Cholo: solo dos victorias en diecisiete duelos, con cuatro empates y once derrotas.",
+   "subtitulo": ""
+  },
+  {
+   "hablado": "El duelo: Baena, que ha participado en cuatro goles en sus últimos cinco partidos ante el Betis, contra Antony, que abrió el marcador en seis de sus últimos siete goles. Y cuidado, que Baena está a una amarilla de la sanción.",
+   "subtitulo": ""
+  },
+  {
+   "hablado": "El posible once rojiblanco: Oblak; Llorente, Pubill, Hancko y Grimaldo; Giuliano, Barrios, Koke, Johnny y Baena; y Julián arriba.",
+   "subtitulo": ""
+  },
+  {
+   "hablado": "En el Betis, sin Lo Celso, Isco, Antony y Ez Abde por detrás del Cucho Hernández.",
+   "subtitulo": ""
+  },
+  {
+   "hablado": "Siguen fuera Lookman y Sorloth. El Cuti ya está con el grupo y Grimaldo volverá. El Cholo lo tiene claro: necesita ganar y quiere a los mejores en el campo.",
+   "subtitulo": ""
+  },
+  {
+   "hablado": "¿Gana el Atleti y vuelve a sonreír? Dame tu resultado en comentarios. Esto es Diario Colchonero.",
+   "subtitulo": ""
+  }
+ ],
+ "imagen": {
+  "tipo": "foto",
+  "grande": true,
+  "ruta": "videos/imagenes/previa-betis/01_partido.png"
+ },
+ "portada": "videos/imagenes/previa-betis/00_portada.jpg",
+ "suscribete": "medio",
+ "hueco": 0.12,
+ "plato": {
+  "paneles": [
+   {
+    "ruta": "videos/imagenes/previa-betis/01_partido.png",
+    "completa": true,
+    "frases": 1
+   },
+   {
+    "ruta": "videos/imagenes/previa-betis/02_simeone.png",
+    "completa": true,
+    "frases": 1
+   },
+   {
+    "ruta": "videos/imagenes/previa-betis/03_tabla.png",
+    "completa": true,
+    "frases": 1
+   },
+   {
+    "ruta": "videos/imagenes/previa-betis/04_rachas.png",
+    "completa": true,
+    "frases": 1
+   },
+   {
+    "ruta": "videos/imagenes/previa-betis/05_cara.png",
+    "completa": true,
+    "frases": 1
+   },
+   {
+    "ruta": "videos/imagenes/previa-betis/06_pellegrini.png",
+    "completa": true,
+    "frases": 1
+   },
+   {
+    "ruta": "videos/imagenes/previa-betis/07_duelo.png",
+    "completa": true,
+    "frases": 1
+   },
+   {
+    "ruta": "videos/imagenes/previa-betis/08_once.png",
+    "completa": true,
+    "frases": 1
+   },
+   {
+    "ruta": "videos/imagenes/previa-betis/09_once_betis.png",
+    "completa": true,
+    "frases": 1
+   },
+   {
+    "ruta": "videos/imagenes/previa-betis/10_bajas.png",
+    "completa": true,
+    "frases": 1
+   },
+   {
+    "ruta": "videos/imagenes/previa-betis/11_pronostico.png",
+    "completa": true,
+    "frases": 1
+   }
+  ]
+ }
+}

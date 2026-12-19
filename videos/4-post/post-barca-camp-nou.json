@@ -1,0 +1,78 @@
+{
+  "titular": [
+    "A 8",
+    "DEL LÍDER"
+  ],
+  "frases": [
+    {
+      "hablado": "Derrota en el Camp Nou. El Barça gana dos a uno al Atlético y se escapa arriba: ya le saca ocho puntos.",
+      "subtitulo": ""
+    },
+    {
+      "hablado": "Cincuenta y siete por ciento de posesión azulgrana, y trece remates por diez del Atleti.",
+      "subtitulo": ""
+    },
+    {
+      "hablado": "En el veintisiete, Koke derriba a Yamal y Raphinha engaña a Oblak desde el penalti. En el cincuenta, Olmo asiste y Yamal firma el dos a cero. Y en el ochenta y ocho, Julián da el pase y Jonathan David, de un punterazo, la clava por toda la escuadra con la ayuda de los palos. El VAR lo da por bueno, pero ya era tarde.",
+      "subtitulo": ""
+    },
+    {
+      "hablado": "El que sostuvo al Atleti fue Oblak: cinco paradas, y una doble intervención a Raphinha y Gordon en el sesenta y tres.",
+      "subtitulo": ""
+    },
+    {
+      "hablado": "Y ocasiones hubo: Le Normand estrelló un cabezazo en el larguero antes del descanso, a David le anularon un gol por fuera de juego, Arnau Ortiz la mandó al poste, y Joan García le sacó una gran parada a Cardoso.",
+      "subtitulo": ""
+    },
+    {
+      "hablado": "El Atleti cae al tercer puesto con treinta y cuatro puntos, a ocho del Barça y a dos del Real Madrid.",
+      "subtitulo": ""
+    },
+    {
+      "hablado": "¿Faltó valentía o el Barça fue simplemente mejor? Os leo en comentarios. Esto es Diario Colchonero.",
+      "subtitulo": ""
+    }
+  ],
+  "imagen": {
+    "tipo": "foto",
+    "grande": true,
+    "ruta": "videos/imagenes/post-barca-camp-nou/01_ficha.png"
+  },
+  "portada": "videos/imagenes/post-barca-camp-nou/00_portada.jpg",
+  "suscribete": "medio",
+  "hueco": 0.1,
+  "plato": {
+    "paneles": [
+      {
+        "ruta": "videos/imagenes/post-barca-camp-nou/01_ficha.png",
+        "completa": true,
+        "frases": 2
+      },
+      {
+        "ruta": "videos/imagenes/post-barca-camp-nou/02_goles.png",
+        "completa": true,
+        "frases": 1
+      },
+      {
+        "ruta": "videos/imagenes/post-barca-camp-nou/03_oblak.png",
+        "completa": true,
+        "frases": 1
+      },
+      {
+        "ruta": "videos/imagenes/post-barca-camp-nou/04_ocasiones.png",
+        "completa": true,
+        "frases": 1
+      },
+      {
+        "ruta": "videos/imagenes/post-barca-camp-nou/05_tabla.png",
+        "completa": true,
+        "frases": 1
+      },
+      {
+        "ruta": "videos/imagenes/post-barca-camp-nou/06_pregunta.png",
+        "completa": true,
+        "frases": 1
+      }
+    ]
+  }
+}
