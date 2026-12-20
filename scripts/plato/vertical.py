@@ -169,7 +169,6 @@ def main(ruta_json, salida):
         if modo == "medio":
             k = len(paneles) // 2
             paneles.insert(k, sus); frases.insert(sum(p["frases"] for p in paneles[:k]), suscribete.FRASE_MEDIO)
-            paneles.append(dict(sus)); frases.append(demo.PAUSA)      # y al final, la imagen del canal sin voz
         else:
             paneles.append(sus); frases.append(suscribete.FRASE)
     guion, i = [], 0
@@ -179,12 +178,16 @@ def main(ruta_json, salida):
     demo.GUION = guion
     demo.HUECO = float(n.get("hueco", demo.HUECO)); demo.VELOCIDAD = n.get("velocidad", demo.VELOCIDAD)
     portada = n.get("portada")
+    cierre = n.get("cierre", "videos/imagenes/cierre/cierre_vertical.png")   # pantalla final del canal (scripts/cierre.py); "cierre": false la quita
     destino = salida
     if portada:   # primero se hace el plató y luego se le pone delante la portada
         salida = salida.replace(".mp4", "_sin_portada.mp4")
-    demo.main(salida, render=lambda tr, voz, sal, fin: render(n, paneles, tr, voz, sal, fin))
+    medio = salida.replace(".mp4", "_sin_cierre.mp4") if cierre else salida
+    demo.main(medio, render=lambda tr, voz, sal, fin: render(n, paneles, tr, voz, sal, fin))
+    import portada as port
+    if cierre:
+        port.cierre(cierre if os.path.isabs(cierre) else os.path.join(RAIZ, cierre), medio, salida, W, H, float(n.get("cierre_segundos", 2.0)), FPS)
     if portada:
-        import portada as port
         port.poner(portada if os.path.isabs(portada) else os.path.join(RAIZ, portada), salida, destino, W, H, float(n.get("portada_segundos", 1.0)), FPS)
 
 if __name__ == "__main__":
