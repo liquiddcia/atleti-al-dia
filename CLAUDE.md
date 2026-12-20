@@ -10,7 +10,7 @@ Canal de YouTube/TikTok "Diario Colchonero" sobre el Atlético de Madrid. Web: d
 - Portadas del Short y del largo, siempre distintas.
 - Logo del canal (el oso) en TODAS las portadas: arriba a la izquierda, pequeño (~140 px en 1080x1920, `logo(im, 110, 40, 140)` de scripts/paneles.py) y sin texto, para que no quite fuerza al titular. También en las portadas que mande el usuario.
 
-- Pantalla final del canal (`scripts/cierre.py` → `videos/imagenes/cierre/cierre_vertical.png`: oso, Metropolitano, SUSCRÍBETE): sale ~2 s sin voz al final de TODOS los Shorts (scripts/plato/vertical.py). `"cierre": false` en el json la quita.
+- Pantalla final del canal (`scripts/cierre.py` → `videos/imagenes/cierre/cierre_vertical.png`: oso, Metropolitano, SUSCRÍBETE): sale ~2,3 s sin voz al final de TODOS los Shorts (scripts/plato/vertical.py), animada: el oso ruge (fotogramas de la animación del usuario en `videos/imagenes/cierre/oso_anim/`), la mano pulsa el botón y suena la campana. Las capas ya dibujadas están en `videos/imagenes/cierre/capas/` (si se cambia el diseño, `python3 scripts/cierre.py` las regenera). `"cierre": "fija"` usa la imagen fija; `"cierre": false` la quita.
 
 ## Textos y guion
 - Escribir "Oblak" (nunca "Jan Oblak") y "River" (no "River Plate").

@@ -178,13 +178,17 @@ def main(ruta_json, salida):
     demo.GUION = guion
     demo.HUECO = float(n.get("hueco", demo.HUECO)); demo.VELOCIDAD = n.get("velocidad", demo.VELOCIDAD)
     portada = n.get("portada")
-    cierre = n.get("cierre", "videos/imagenes/cierre/cierre_vertical.png")   # pantalla final del canal (scripts/cierre.py); "cierre": false la quita
+    cierre = n.get("cierre", "animado")   # pantalla final del canal (scripts/cierre.py): "animado" (oso rugiendo), "fija" o false para quitarla
+    if cierre == "fija": cierre = "videos/imagenes/cierre/cierre_vertical.png"
     destino = salida
     if portada:   # primero se hace el plató y luego se le pone delante la portada
         salida = salida.replace(".mp4", "_sin_portada.mp4")
     medio = salida.replace(".mp4", "_sin_cierre.mp4") if cierre else salida
     demo.main(medio, render=lambda tr, voz, sal, fin: render(n, paneles, tr, voz, sal, fin))
     import portada as port
+    if cierre == "animado":
+        sys.path.insert(0, os.path.join(RAIZ, "scripts")); import cierre as cie
+        cierre = cie.animada(os.path.join(tmp, "cierre_animado.mp4"), FPS, pr.FFMPEG)
     if cierre:
         port.cierre(cierre if os.path.isabs(cierre) else os.path.join(RAIZ, cierre), medio, salida, W, H, float(n.get("cierre_segundos", 2.0)), FPS)
     if portada:
