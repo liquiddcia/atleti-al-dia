@@ -34,7 +34,11 @@ def felicitacion():
 
 def textos(im):
     CX = 500
-    texto_sombra(im, (CX, 370), "CORAZÓN ROJIBLANCO", ajusta("CORAZÓN ROJIBLANCO", INTER, 84, 820), (255, 255, 255), 0)
+    # banda roja: tapa el texto que la animación trae grabado debajo
+    sh = Image.new("RGBA", im.size, (0, 0, 0, 0)); ImageDraw.Draw(sh).rounded_rectangle([CX - 432, 318, CX + 448, 428], 26, fill=(0, 0, 0, 170))
+    im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(10)))
+    ImageDraw.Draw(im).rounded_rectangle([CX - 440, 308, CX + 440, 418], 26, fill=RJ, outline=(255, 255, 255), width=5)
+    texto_sombra(im, (CX, 366), "DIARIO COLCHONERO", ajusta("DIARIO COLCHONERO", INTER, 84, 800), (255, 255, 255), 0)
     d = ImageDraw.Draw(im); d.rectangle([CX - 300, 425, CX + 300, 433], fill=RJ); d.rectangle([CX - 300, 433, CX + 300, 441], fill=(255, 255, 255))
     texto_sombra(im, (CX, 500), "os desea...", ImageFont.truetype(INTER_I, 60), ORO, 0)
     texto_sombra(im, (CX, 680), "Feliz Navidad", ajusta("Feliz Navidad", SCRIPT, 230, 860), (255, 255, 255), 6, brillo=(230, 30, 40))
