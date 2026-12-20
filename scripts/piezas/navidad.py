@@ -29,13 +29,27 @@ def felicitacion():
     # oscurecer el lado izquierdo para que se lea el texto
     x = np.linspace(0, 1, W)[None, :]; a = np.clip((0.62 - x) / 0.62, 0, 1) ** 1.3 * 170
     sombra = Image.new("RGBA", (W, H), (5, 5, 25, 255)); sombra.putalpha(Image.fromarray(np.repeat(a, H, 0).astype(np.uint8))); im.alpha_composite(sombra)
+    textos(im)
+    im.convert("RGB").save(D + "felicitacion_navidad.jpg", quality=95)
+
+def textos(im):
     CX = 500
     texto_sombra(im, (CX, 370), "CORAZÓN ROJIBLANCO", ajusta("CORAZÓN ROJIBLANCO", INTER, 84, 820), (255, 255, 255), 0)
     d = ImageDraw.Draw(im); d.rectangle([CX - 300, 425, CX + 300, 433], fill=RJ); d.rectangle([CX - 300, 433, CX + 300, 441], fill=(255, 255, 255))
     texto_sombra(im, (CX, 500), "os desea...", ImageFont.truetype(INTER_I, 60), ORO, 0)
     texto_sombra(im, (CX, 680), "Feliz Navidad", ajusta("Feliz Navidad", SCRIPT, 230, 860), (255, 255, 255), 6, brillo=(230, 30, 40))
     logo(im, 100, 36, 110)
-    im.convert("RGB").save(D + "felicitacion_navidad.jpg", quality=95)
+    return im
+
+def animada(video, destino, ffmpeg="ffmpeg"):
+    """Pone el texto nítido encima de la animación del usuario (la IA lo deforma y lo borra al final)."""
+    import subprocess
+    capa = textos(Image.new("RGBA", (W, H), (0, 0, 0, 0))); ruta = D + "capa_texto.png"; capa.save(ruta)
+    subprocess.run([ffmpeg, "-y", "-loglevel", "error", "-i", video, "-i", ruta, "-filter_complex",
+                    f"[0:v]scale={W}:{H}:flags=lanczos,unsharp=5:5:0.6,fps=30[v];[v][1:v]overlay=0:0,format=yuv420p[o]",
+                    "-map", "[o]", "-map", "0:a?", "-c:v", "libx264", "-preset", "slow", "-crf", "17",
+                    "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", destino], check=True)
 
 if __name__ == "__main__":
     felicitacion()
+    if len(sys.argv) > 2: animada(sys.argv[1], sys.argv[2])
