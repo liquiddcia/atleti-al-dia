@@ -34,7 +34,6 @@ def felicitacion():
     d = ImageDraw.Draw(im); d.rectangle([CX - 300, 425, CX + 300, 433], fill=RJ); d.rectangle([CX - 300, 433, CX + 300, 441], fill=(255, 255, 255))
     texto_sombra(im, (CX, 500), "os desea...", ImageFont.truetype(INTER_I, 60), ORO, 0)
     texto_sombra(im, (CX, 680), "Feliz Navidad", ajusta("Feliz Navidad", SCRIPT, 230, 860), (255, 255, 255), 6, brillo=(230, 30, 40))
-    texto_sombra(im, (CX, 860), "❤️🤍  GRACIAS POR ESTAR AQUÍ CADA DÍA  🤍❤️".replace("❤️🤍  ", "").replace("  🤍❤️", ""), ImageFont.truetype(INTER, 40), (255, 255, 255), 0)
     logo(im, 100, 36, 110)
     im.convert("RGB").save(D + "felicitacion_navidad.jpg", quality=95)
 
