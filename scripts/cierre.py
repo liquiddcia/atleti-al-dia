@@ -46,7 +46,7 @@ def cierre():
     fe = ImageFont.truetype("/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf", 109)
     e = Image.new("RGBA", (160, 160), (0, 0, 0, 0)); ImageDraw.Draw(e).text((10, 10), "👆", font=fe, embedded_color=True); e = e.crop(e.getbbox())
     e = e.resize((180, round(180 * e.height / e.width)), Image.LANCZOS); im.alpha_composite(e, (600, 1420))
-    d = ImageDraw.Draw(im); borde(d, (W / 2, 1720), "Cada día, lo último del Atleti", F(54, False), (235, 235, 245), 6)
+    d = ImageDraw.Draw(im); borde(d, (W / 2, 1720), "CADA DÍA, LO ÚLTIMO DEL ATLETI", ImageFont.truetype("/usr/share/fonts/opentype/inter/InterDisplay-BlackItalic.otf", 58), (255, 214, 0), 7)
     im.convert("RGB").save(OUT + "cierre_vertical.png")
 
 if __name__ == "__main__":
