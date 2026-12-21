@@ -31,6 +31,7 @@ Canal de YouTube/TikTok "Diario Colchonero" sobre el Atlético de Madrid. Web: d
 - Previas: un solo ángulo fuerte, no un repaso de once/bajas/datos.
 - Títulos: el gancho delante (nunca empezar por "POST PARTIDO |" o "PREVIA COLCHONERA |").
 - Un tema por Short; si hay más, dos Shorts.
+- Caso que funcionó (Celta 0-2, dic 2026: 1.244 vistas en 3,5 h, 3,4× lo habitual, 97 % feed de Shorts, 40 % visto): frase polémica de Simeone tras ganar («cero tranquilidad»), portada del usuario con la cara del Cholo grande y una pregunta, título con el resultado delante y luego el gancho («🚨 CELTA 0-2 ATLÉTICO | ¡¡SIMEONE AVISA: «CERO TRANQUILIDAD»!!»), un solo ángulo.
 - Fórmula "nombre grande" (un Short de otro canal, "¿Phil Foden al Atlético?", 33K vistas con 500 suscriptores): cuando haya un rumor REAL con una estrella (aunque sea un sondeo), Short de ~50 s:
   - Segundo 0: "¿[ESTRELLA] AL ATLETI?" en titular y la primera frase ("El Atlético quiere fichar a X y esto podría cambiarlo todo"), sin presentación.
   - Luego: por qué encaja (2-3 virtudes), el problema (su club, el precio) y el plan o el dato real.
@@ -42,7 +43,7 @@ Canal de YouTube/TikTok "Diario Colchonero" sobre el Atlético de Madrid. Web: d
 - Los json de cada vídeo van en su carpeta: `videos/1-noticias-diarias`, `2-rumores-y-fichajes`, `3-previas`, `4-post`, `5-rueda-de-prensa` (también entrevistas y declaraciones). Las imágenes, en `videos/imagenes/<nombre>/`. Los workflows encuentran el json solo con el nombre.
 - Entregar siempre los archivos con SendUserFile.
 - Con cada vídeo: título, descripción (con serie), etiquetas, comentario fijado y hora de subida; textos de TikTok si se piden.
-- Con cada vídeo, también título y descripción en INGLÉS para añadir en YouTube Studio → Idiomas → Añadir idioma → Inglés → Título y descripción (desde el navegador en versión ordenador). El vídeo sigue siendo en español: no subir versiones en inglés al canal ni mezclar idiomas en el título.
+- NO dar título ni descripción en inglés (el usuario no los quiere; el Short de Celta 0-2, sin inglés, hizo 1.244 vistas en 3,5 h). Solo si los pide.
 - Recordar marcar contenido generado con IA en YouTube/TikTok.
 - Los mp4 no se suben al repo.
 - Nunca publicar en el canal público de Telegram.
