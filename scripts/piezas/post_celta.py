@@ -56,6 +56,13 @@ def portada():
     im.convert("RGB").save(OUT + "00_portada.jpg", quality=94)
 
 
+def portada_usuario():
+    """Portada del usuario + logo del canal arriba a la izquierda."""
+    im = Image.open(OUT + "originales/portada_usuario.png").convert("RGB").resize((VW, VH), Image.LANCZOS).convert("RGBA")
+    logo(im, 110, 40, 140)
+    im.convert("RGB").save(OUT + "00_portada.jpg", quality=94)
+
+
 def paneles():
     # 01 gancho
     im, d = base("CELTA 0-2 ATLÉTICO", "LaLiga · Jornada 17 · Balaídos")
@@ -145,5 +152,6 @@ def paneles():
 
 
 if __name__ == "__main__":
-    portada()
+    # portada()  # sustituida por la portada del usuario
+    portada_usuario()
     paneles()
