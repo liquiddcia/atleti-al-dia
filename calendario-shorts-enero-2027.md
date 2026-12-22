@@ -26,22 +26,21 @@ Hecho: capítulo 1 (12 dic) y Lisandro Martínez (13 dic).
 | Vie 12 dic | Cap. 1: ¿qué puestos necesita el Atleti? | Análisis | "El Atleti tiene 4 agujeros. ¿Sabes cuáles?" | Hecho |
 | Sáb 13 dic | Lisandro Martínez | Fichaje | "El Atleti quiere a un campeón del mundo… y lo quiere cedido" | Hecho |
 | Mié 16 - Jue 17 dic | Post de Copa del Rey | Partido | Workflow del partido | Sin capítulo |
-| **Vie 18 dic** | **Zubimendi** | Fichaje | "El Arsenal pide 90 millones por él. ¿Locura?" | Siguiente |
-| Sáb 19 dic | Sergi Cardona | Fichaje | "Simeone necesita laterales YA" | Pendiente |
+| **Vie 18 dic** | **Zubimendi** | Fichaje | "El Arsenal pide 90 millones por él. ¿Locura?" | Hecho |
+| Sáb 19 dic | Sergi Cardona | Fichaje | "Simeone necesita laterales YA" | Hecho |
 | Dom 20 dic | Previa y post del partido | Partido | Workflow del partido | Sin capítulo |
-| Lun 21 dic | Julian Hall ⚠️ | Fichaje | "¿Quién es el chico que Alemany tiene en la carpeta?" | Pendiente |
-| Mar 22 dic | Diego Caito ⚠️ | Fichaje | "El nombre que nadie esperaba en la lista del Atleti" | Pendiente |
-| Mié 23 dic | José Antonio Morante ⚠️ | Fichaje | "Otro nombre en la carpeta de Alemany" | Pendiente |
+| Lun 21 dic | Germán Valera (Elche) | Fichaje | "Un ex del Atleti suena para la banda izquierda" | Hecho (cap. 5) |
+| Mar 22 dic | Diego Caito ⚠️ | Fichaje | "El nombre que nadie esperaba en la lista del Atleti" | Siguiente (cap. 6) |
+| Mié 23 dic | Julian Hall ⚠️ (solo si sigue vivo: Atleticostats lo marca descartado el 16 dic) | Fichaje | "¿Quién es el chico que Alemany tiene en la carpeta?" | Pendiente |
 | Jue 24 dic | Sørloth | Salida | "¿Se va Sørloth en enero?" | Pendiente |
 | Vie 25 dic | Descanso (Navidad) | | | |
 | Sáb 26 dic | Lookman ⚠️ | Salida | "¿Lookman fuera del Atleti? Esto es lo que se cuenta" | Pendiente |
-| Dom 27 dic | Gustavo Varela (Monza) ⚠️ | Fichaje | "El delantero del que nadie habla y que podría sustituir a Sørloth" | Pendiente |
+| Dom 27 dic | José Antonio Morante ⚠️ (Betis, contrato hasta 2030, el club no lo vende) | Fichaje | "Otro nombre en la carpeta de Alemany" | Pendiente |
 | Lun 28 dic | Obed Vargas | Salida | "Un joven que podría salir para liberar sueldos" | Pendiente |
 | Mar 29 dic | Arnau Ortiz | Salida | "¿Cantera fuera? El Atleti mira cuatro salidas" | Pendiente |
 | Mié 30 dic | Tablero final: quién entra, quién sale | Resumen | "Mi once del Atleti en febrero según los rumores" | Pendiente |
 | Jue 31 dic | Reserva: Tagliafico ⚠️ (si hay novedad) o capítulo caído | Reserva | | Reserva |
-| Vie 1 ene | Descanso | | | |
-| Sáb 2 ene | Se abre el mercado: estado de cada rumor | Actualización | "Hoy abre el mercado. ¿Qué sigue vivo?" | Pendiente |
+| Vie 1 - Sáb 2 ene | Se abre el mercado (confirmar si es el 1 o el 2): estado de cada rumor | Actualización | "Hoy abre el mercado. ¿Qué sigue vivo?" | Pendiente |
 | Dom 3 - Sáb 10 ene | Novedades (hasta 3 huecos) | Última hora | Short rápido con el rumor que más se mueva | Reserva |
 
 ⚠️ significa que el rumor viene de una sola fuente o que no tengo claro el perfil del jugador. Verifícalo antes de publicar.

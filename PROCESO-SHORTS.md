@@ -24,10 +24,12 @@ Un Short vertical (1080x1920, 25-40 s) por jugador sobre rumores de fichajes y s
 - Cada vídeo cierra con una pregunta para comentarios y el teaser del siguiente.
 
 ## Estado
-- Hecho: capítulo 1 y Lisandro Martínez (publicados), calendario, prompts de portada.
-- Calendario rehecho el 16 dic: Zubimendi vie 18, Cardona sáb 19, domingo 20 sin capítulo (previa y post), y desde el lun 21 Hall, Caito, Morante, Sørloth, Lookman, Varela, Vargas, Ortiz, tablero final (30 dic), reserva (31 dic) y apertura del mercado (2 ene).
+- Hecho (publicados o con vídeo): cap. 1 puestos, Lisandro, Zubimendi (cap. 3), Cardona (cap. 4) y Germán Valera (cap. 5, workflow `video-short-valera.yml`).
+- Calendario actualizado el 22 dic: siguiente Diego Caito (cap. 6), luego Hall (solo si sigue vivo), Sørloth, Lookman, Morante, Vargas, Ortiz, tablero final (30 dic), reserva (31 dic) y apertura del mercado (1-2 ene, por confirmar).
+- "Gustavo Varela (Monza)" era un error: se sustituyó por Germán Valera (Elche).
 - Regla: los días con contenido de partido no sale capítulo.
-- Pendiente de decidir: quitar o no a Varela, frase de opinión propia, música de fondo.
+- Valera: no se cita el "principio de acuerdo" (solo lo daba una radio sin confirmar); se cuenta como "suena con fuerza".
+- Pendiente: Caito necesita foto con fondo liso, capturas de Transfermarkt, escudo y frase de opinión.
 - Limitación: la sesión en la nube no llega al servicio de voz; el vídeo se genera en GitHub Actions. El workflow debe estar en `main` para poder lanzarlo.
 
 ## Material que hace falta por vídeo
