@@ -38,6 +38,13 @@ def portada():
     im.convert("RGB").save(OUT + "00_portada.jpg", quality=94)
 
 
+def portada_usuario():
+    """Portada que mandó el usuario (sustituye a la generada) + logo del canal."""
+    im = Image.open(OUT + "originales/portada_usuario.png").convert("RGBA").resize((VW, VH), Image.LANCZOS)
+    logo(im, 110, 40, 140)
+    im.convert("RGB").save(OUT + "00_portada.jpg", quality=94)
+
+
 def paneles():
     # 01 gancho
     im, d = base("SIMEONE, 15 AÑOS", "23 de diciembre de 2011 - 23 de diciembre de 2026")
@@ -111,5 +118,6 @@ def paneles():
 
 
 if __name__ == "__main__":
-    portada()
+    # portada()  # la generada: sustituida por la del usuario
+    portada_usuario()
     paneles()
