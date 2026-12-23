@@ -127,7 +127,8 @@ G = [
   ("El club destituyó a Gregorio Manzano y decidió llamar a alguien que conocía muy bien la casa.", "Fuera Manzano")]),
  ("04_jugador", [
   ("Porque el Cholo ya había sido rojiblanco. Como jugador llegó en mil novecientos noventa y cuatro y fue una pieza clave del doblete de mil novecientos noventa y seis, la Liga y la Copa.", "Jugador del doblete del 96"),
-  ("Después volvió como futbolista en dos mil tres, y la afición nunca le olvidó. Era uno de los suyos.", "Volvió como jugador en 2003")]),
+  ("Después pasó por el Inter y por la Lazio, fue capitán de Argentina, con más de cien partidos con la selección, y volvió al Atleti como futbolista en dos mil tres.", "Inter, Lazio, Argentina… y vuelta en 2003"),
+  ("La afición nunca le olvidó. Era uno de los suyos.", "Uno de los suyos")]),
  ("05_llegada", [
   ("Como entrenador venía de Argentina, donde había sido campeón con Estudiantes y con River, y de una etapa corta en Italia, en el Catania.", "Campeón con Estudiantes y River"),
   ("Y el veintitrés de diciembre de dos mil once se sentó por primera vez en el banquillo del Atlético.", "23-12-2011: llega el Cholo"),
@@ -176,6 +177,7 @@ G = [
  ("18_capitulo4", [
   ("Pero la Champions seguía ahí, como una cuenta pendiente.", "Capítulo 4: Milán, la segunda espina")]),
  ("19_camino_milan", [
+  ("Primero, en octavos, contra el PSV: dos empates a cero y una tanda de penaltis eterna, que terminó ocho a siete. El último lo marcó Juanfran.", "Octavos 2016: el PSV, en los penaltis"),
   ("En la temporada dos mil quince, dos mil dieciséis, el Atleti volvió a hacer un camino brutal. En cuartos eliminó al Barça, con un doblete de Griezmann en el Calderón.", "Cuartos 2016: fuera el Barça"),
   ("Y en semifinales, al Bayern de Guardiola, con aquel golazo de Saúl en la ida. Otra final de Champions.", "Semis 2016: fuera el Bayern")]),
  ("20_milan", [
@@ -253,7 +255,9 @@ G = [
   ("Pero el legado del Cholo no se mide solo en números.", "Capítulo 9: el legado")]),
  ("41_nombres", [
   ("Se mide en nombres. Falcao, Diego Costa, Godín, Griezmann, Oblak, Koke, Gabi, Juanfran, Filipe, Saúl… Jugadores que con él vivieron su mejor versión.", "Los nombres de una era"),
-  ("Oblak, por ejemplo, ganó varios Zamoras detrás de una de las defensas más difíciles de superar de Europa.", "Oblak y sus Zamoras")]),
+  ("Oblak, por ejemplo, ganó varios Zamoras detrás de una de las defensas más difíciles de superar de Europa.", "Oblak y sus Zamoras"),
+  ("Koke, con el Cholo, se convirtió en el jugador con más partidos de la historia del club. Y Griezmann, en el máximo goleador de la historia rojiblanca.", "Koke y Griezmann, récords del club"),
+  ("Dos récords históricos que nacieron, crecieron y se rompieron bajo la misma mano: la del Cholo.", "Récords bajo la mano del Cholo")]),
  ("42_estilo", [
   ("Se mide en una forma de jugar: orden, sacrificio, intensidad, saber sufrir. Durante años, marcarle un gol al Atleti era casi imposible.", "Orden, sacrificio y saber sufrir"),
   ("Y se mide en frases que ya son del club: «partido a partido», o «si se cree y se trabaja, se puede».", "«Si se cree y se trabaja, se puede»"),
@@ -312,7 +316,7 @@ def paneles():
     partido("15_lisboa", "FINAL DE LISBOA", "24 de mayo de 2014 · prórroga", "ATLÉTICO", "REAL MADRID", "1-4", "ESTADIO DA LUZ", "Ramos, en el 93", "FINAL PERDIDA")
     partido("16_supercopa14", "SUPERCOPA DE ESPAÑA", "Agosto de 2014 · vuelta", "ATLÉTICO", "REAL MADRID", "1-0", "VICENTE CALDERÓN", "Gol de Mandzukic", "CAMPEONES")
     txt("17_torres", "VUELVE EL NIÑO", "Enero de 2015", "TORRES", "VUELVE A CASA", None, persona=None)
-    partido("19_camino_milan", "CAMINO A MILÁN", "Champions 2016", "BARCELONA", "BAYERN", "FUERA", "Cuartos y semifinales", "Griezmann y Saúl")
+    partido("19_camino_milan", "CAMINO A MILÁN", "Champions 2016: PSV, Barça y Bayern", "BARCELONA", "BAYERN", "FUERA", "Cuartos y semifinales", "PSV, en los penaltis · Griezmann · Saúl")
     partido("20_milan", "FINAL DE MILÁN", "28 de mayo de 2016 · penaltis 5-3", "REAL MADRID", "ATLÉTICO", "1-1", "SAN SIRO", "El palo de Juanfran", "FINAL PERDIDA")
     txt("22_metropolitano", "CASA NUEVA", "Del Calderón al Metropolitano", "2017", "METROPOLITANO", "Un club de otra dimensión", persona=None)
     partido("23_lyon", "SEGUNDA EUROPA LEAGUE", "Mayo de 2018", "MARSELLA", "ATLÉTICO", "0-3", "LYON", "Griezmann (2) y Gabi", "CAMPEONES")
@@ -329,7 +333,7 @@ def paneles():
     lista("37_titulos", "8 TÍTULOS", "La vitrina del Cholo", ["2  LIGAS", "1  COPA DEL REY", "2  EUROPA LEAGUE", "2  SUPERCOPAS DE EUROPA", "1  SUPERCOPA DE ESPAÑA"], "8")
     txt("38_luis", "EL MÁS GRANDE", "Más partidos y más victorias del club", "Nº 1", "POR DELANTE DE LUIS", "En la historia del Atlético", persona=LUIS)
     derbis("39_derbis")
-    lista("41_nombres", "LOS NOMBRES DE UNA ERA", "Jugadores en su mejor versión", ["Falcao · Diego Costa · Griezmann", "Godín · Juanfran · Filipe", "Gabi · Koke · Saúl", "Oblak: varios Zamoras"])
+    lista("41_nombres", "LOS NOMBRES DE UNA ERA", "Jugadores en su mejor versión", ["Falcao · Diego Costa · Griezmann", "Godín · Juanfran · Filipe", "Gabi · Koke · Saúl", "Oblak: varios Zamoras", "Koke: más partidos de la historia", "Griezmann: máximo goleador"])
     txt("42_estilo", "EL ESTILO", "Una forma de entender el fútbol", "«SI SE CREE", "Y SE TRABAJA, SE PUEDE»", "Orden · sacrificio · saber sufrir")
     txt("44_desgaste", "15 AÑOS DESGASTAN", "Las críticas y los defensores", "¿AGOTADO?", "O IMPRESCINDIBLE", None)
     txt("45_contrato", "EL CONTRATO", "Termina el 30 de junio de 2027", "JUNIO 2027", "«LA PREGUNTA DEL AÑO»", "Mateu Alemany", sello_t="SIN RENOVAR")
@@ -367,7 +371,7 @@ def guardar_json():
         pan.append({"ruta": CARP + clave + ".png", "completa": True, "frases": len(fr)})
     j = {"titular": ["SIMEONE,", "15 AÑOS"], "frases": frases,
          "imagen": {"tipo": "foto", "grande": True, "ruta": CARP + "01_gancho.png"},
-         "suscribete": "medio", "hueco": 0.25, "plato": {"paneles": pan},
+         "suscribete": "medio", "hueco": 0.35, "velocidad": "-2%", "plato": {"paneles": pan},
          "portada_horizontal": CARP + "00_portada_horizontal.jpg"}
     json.dump(j, open(R + "videos/1-noticias-diarias/simeone-15-anos-largo.json", "w"), ensure_ascii=False, indent=2)
     print(len(frases), "frases,", sum(len(f["hablado"].split()) for f in frases), "palabras,", len(pan), "paneles")

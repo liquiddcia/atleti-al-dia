@@ -37,8 +37,12 @@
       "subtitulo": "Jugador del doblete del 96"
     },
     {
-      "hablado": "Después volvió como futbolista en dos mil tres, y la afición nunca le olvidó. Era uno de los suyos.",
-      "subtitulo": "Volvió como jugador en 2003"
+      "hablado": "Después pasó por el Inter y por la Lazio, fue capitán de Argentina, con más de cien partidos con la selección, y volvió al Atleti como futbolista en dos mil tres.",
+      "subtitulo": "Inter, Lazio, Argentina… y vuelta en 2003"
+    },
+    {
+      "hablado": "La afición nunca le olvidó. Era uno de los suyos.",
+      "subtitulo": "Uno de los suyos"
     },
     {
       "hablado": "Como entrenador venía de Argentina, donde había sido campeón con Estudiantes y con River, y de una etapa corta en Italia, en el Catania.",
@@ -167,6 +171,10 @@
     {
       "hablado": "Pero la Champions seguía ahí, como una cuenta pendiente.",
       "subtitulo": "Capítulo 4: Milán, la segunda espina"
+    },
+    {
+      "hablado": "Primero, en octavos, contra el PSV: dos empates a cero y una tanda de penaltis eterna, que terminó ocho a siete. El último lo marcó Juanfran.",
+      "subtitulo": "Octavos 2016: el PSV, en los penaltis"
     },
     {
       "hablado": "En la temporada dos mil quince, dos mil dieciséis, el Atleti volvió a hacer un camino brutal. En cuartos eliminó al Barça, con un doblete de Griezmann en el Calderón.",
@@ -385,6 +393,14 @@
       "subtitulo": "Oblak y sus Zamoras"
     },
     {
+      "hablado": "Koke, con el Cholo, se convirtió en el jugador con más partidos de la historia del club. Y Griezmann, en el máximo goleador de la historia rojiblanca.",
+      "subtitulo": "Koke y Griezmann, récords del club"
+    },
+    {
+      "hablado": "Dos récords históricos que nacieron, crecieron y se rompieron bajo la misma mano: la del Cholo.",
+      "subtitulo": "Récords bajo la mano del Cholo"
+    },
+    {
       "hablado": "Se mide en una forma de jugar: orden, sacrificio, intensidad, saber sufrir. Durante años, marcarle un gol al Atleti era casi imposible.",
       "subtitulo": "Orden, sacrificio y saber sufrir"
     },
@@ -463,7 +479,8 @@
     "ruta": "videos/imagenes/simeone-15-largo/01_gancho.png"
   },
   "suscribete": "medio",
-  "hueco": 0.25,
+  "hueco": 0.35,
+  "velocidad": "+0%",
   "plato": {
     "paneles": [
       {
@@ -484,7 +501,7 @@
       {
         "ruta": "videos/imagenes/simeone-15-largo/04_jugador.png",
         "completa": true,
-        "frases": 2
+        "frases": 3
       },
       {
         "ruta": "videos/imagenes/simeone-15-largo/05_llegada.png",
@@ -564,7 +581,7 @@
       {
         "ruta": "videos/imagenes/simeone-15-largo/19_camino_milan.png",
         "completa": true,
-        "frases": 2
+        "frases": 3
       },
       {
         "ruta": "videos/imagenes/simeone-15-largo/20_milan.png",
@@ -684,7 +701,7 @@
       {
         "ruta": "videos/imagenes/simeone-15-largo/41_nombres.png",
         "completa": true,
-        "frases": 2
+        "frases": 4
       },
       {
         "ruta": "videos/imagenes/simeone-15-largo/42_estilo.png",
