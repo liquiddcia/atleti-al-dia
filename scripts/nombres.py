@@ -39,6 +39,17 @@ PRONUNCIACION = {
     "Domenech": "Domének",
     "Kang-In": "Kang In",
     "Johnny": "Yóni",
+    "Griezmann": "Griesman",
+    "Mandzukic": "Mándzukich",
+    "Courtois": "Curtuá",
+    "Gallagher": "Gálager",
+    "Leipzig": "Láipsig",
+    "Stamford Bridge": "Stámford Brich",
+    "Mourinho": "Murinyo",
+    "João Félix": "Yoao Félix",
+    "Manchester City": "Mánchester Síti",
+    "Bayern": "Báyern",
+    "hat-trick": "jat trick",
 }
 
 def pronunciar(texto):
