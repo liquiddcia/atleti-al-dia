@@ -364,6 +364,13 @@ def portada_horizontal():
     im.convert("RGB").save(OUT + "00_portada_horizontal.jpg", quality=94)
 
 
+def portada_usuario():
+    """Miniatura que mandó el usuario (sustituye a la generada) + logo del canal."""
+    im = Image.open(OUT + "originales/portada_usuario.png").convert("RGBA").resize((1920, 1080), Image.LANCZOS)
+    logo(im, 110, 40, 140)
+    im.convert("RGB").save(OUT + "00_portada_horizontal.jpg", quality=94)
+
+
 def guardar_json():
     frases, pan = [], []
     for clave, fr in G:
@@ -378,4 +385,6 @@ def guardar_json():
 
 
 if __name__ == "__main__":
-    paneles(); portada_horizontal(); guardar_json()
+    paneles(); guardar_json()
+    # portada_horizontal()  # la generada: sustituida por la del usuario
+    portada_usuario()
