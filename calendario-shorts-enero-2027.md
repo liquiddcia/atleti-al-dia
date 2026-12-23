@@ -30,16 +30,15 @@ Hecho: capítulo 1 (12 dic) y Lisandro Martínez (13 dic).
 | Sáb 19 dic | Sergi Cardona | Fichaje | "Simeone necesita laterales YA" | Hecho |
 | Dom 20 dic | Previa y post del partido | Partido | Workflow del partido | Sin capítulo |
 | Lun 21 dic | Germán Valera (Elche) | Fichaje | "Un ex del Atleti suena para la banda izquierda" | Hecho (cap. 5) |
-| Mar 22 dic | Diego Caito ⚠️ | Fichaje | "El nombre que nadie esperaba en la lista del Atleti" | Siguiente (cap. 6) |
-| Mié 23 dic | Julian Hall ⚠️ (solo si sigue vivo: Atleticostats lo marca descartado el 16 dic) | Fichaje | "¿Quién es el chico que Alemany tiene en la carpeta?" | Pendiente |
-| Jue 24 dic | Sørloth | Salida | "¿Se va Sørloth en enero?" | Pendiente |
+| Mié 23 dic | Dodô (Fiorentina) | Fichaje | "El lateral derecho que el Atleti negocia: ¿ahora o gratis en junio?" | Siguiente (cap. 6) |
+| Jue 24 dic | Diego Caito ⚠️ | Fichaje | "El nombre que nadie esperaba en la lista del Atleti" | Pendiente (cap. 7) |
 | Vie 25 dic | Descanso (Navidad) | | | |
-| Sáb 26 dic | Lookman ⚠️ | Salida | "¿Lookman fuera del Atleti? Esto es lo que se cuenta" | Pendiente |
-| Dom 27 dic | José Antonio Morante ⚠️ (Betis, contrato hasta 2030, el club no lo vende) | Fichaje | "Otro nombre en la carpeta de Alemany" | Pendiente |
+| Sáb 26 dic | Sørloth | Salida | "¿Se va Sørloth en enero?" | Pendiente |
+| Dom 27 dic | Lookman ⚠️ | Salida | "¿Lookman fuera del Atleti? Esto es lo que se cuenta" | Pendiente |
 | Lun 28 dic | Obed Vargas | Salida | "Un joven que podría salir para liberar sueldos" | Pendiente |
 | Mar 29 dic | Arnau Ortiz | Salida | "¿Cantera fuera? El Atleti mira cuatro salidas" | Pendiente |
-| Mié 30 dic | Tablero final: quién entra, quién sale | Resumen | "Mi once del Atleti en febrero según los rumores" | Pendiente |
-| Jue 31 dic | Reserva: Tagliafico ⚠️ (si hay novedad) o capítulo caído | Reserva | | Reserva |
+| Mié 30 dic | Julian Hall ⚠️ (solo si sigue vivo; Atleticostats lo marca descartado el 16 dic) o Morante ⚠️ (Betis, contrato hasta 2030, no lo vende) | Fichaje | "Otro nombre en la carpeta de Alemany" | Pendiente |
+| Jue 31 dic | Tablero final: quién entra, quién sale | Resumen | "Mi once del Atleti en febrero según los rumores" | Pendiente |
 | Vie 1 - Sáb 2 ene | Se abre el mercado (confirmar si es el 1 o el 2): estado de cada rumor | Actualización | "Hoy abre el mercado. ¿Qué sigue vivo?" | Pendiente |
 | Dom 3 - Sáb 10 ene | Novedades (hasta 3 huecos) | Última hora | Short rápido con el rumor que más se mueva | Reserva |
 
