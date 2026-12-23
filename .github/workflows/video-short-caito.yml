@@ -86,7 +86,7 @@ jobs:
           d.rounded_rectangle([60,1290,W-60,1600],30,fill=CARD,outline=(255,255,255,45),width=2)
           d.text((W//2,1380),"Lateral derecho de origen",font=B(54),fill=WHITE,anchor="mm")
           d.text((W//2,1470),"y es el puesto 2 del capítulo 1",font=B(54),fill=AMB,anchor="mm")
-          d.text((W//2,1550),"Aquí compite con Dodô",font=R(42),fill=GREY,anchor="mm")
+          d.text((W//2,1550),"Solo ha jugado de lateral derecho",font=R(42),fill=GREY,anchor="mm")
           save(im,"02a_posicion.png")
           # 2 datos
           im,d=base(K)
@@ -107,8 +107,8 @@ jobs:
           fila(d,700,"Precio","2 M€ en Transfermarkt","BAJO",BLUE)
           fila(d,950,"Competencia","Sassuolo y Hellas Verona","HAY PUJA",AMB)
           d.rounded_rectangle([60,1250,W-60,1550],30,fill=CARD,outline=(255,255,255,45),width=2)
-          d.text((W//2,1340),"Un plan B barato ante Dodô",font=B(52),fill=WHITE,anchor="mm")
-          d.text((W//2,1420),"pero es un nombre menor",font=R(42),fill=GREY,anchor="mm")
+          d.text((W//2,1340),"Un nombre barato",font=B(52),fill=WHITE,anchor="mm")
+          d.text((W//2,1420),"pero todavía poco conocido",font=R(42),fill=GREY,anchor="mm")
           d.text((W//2,1475),"y no hay nada cerrado",font=R(42),fill=GREY,anchor="mm")
           rumor(d,1640)
           save(im,"03_suena.png")
@@ -144,7 +144,7 @@ jobs:
           ("01_contrato.png", """Caito es brasileño y juega cedido en el Grêmio. Transfermarkt lo valora en dos millones, y su cesión termina a finales de diciembre."""),
           ("02a_posicion.png", """Es lateral derecho de origen, y eso cuadra con el puesto dos del capítulo uno: un lateral derecho."""),
           ("02_datos.png", """Tiene veintidós años, mide uno ochenta, y en la Copa de Brasil jugó ocho partidos, con una asistencia."""),
-          ("03_suena.png", """¿Por qué suena? Por su precio y porque su cesión acaba. Transfermarkt también apunta al Sassuolo y al Hellas Verona. Pero es un plan B barato ante Dodô, y no hay nada cerrado."""),
+          ("03_suena.png", """¿Por qué suena? Por su precio y porque su cesión acaba. Transfermarkt también apunta al Sassuolo y al Hellas Verona. Pero es un nombre menor y no hay nada cerrado."""),
           ("04_opinion.png", """¿Es Caito el lateral derecho que necesita el Atleti? Yo creo que no... ¿y tú? Cuéntamelo en comentarios. Recuerda que todo son rumores de prensa."""),
           ("05_cierre.png", """Mañana, capítulo siete: Dodô, el lateral derecho que el Atleti negocia, según Moretto. Síguenos para no perderte el mercado de enero."""),
           ]
