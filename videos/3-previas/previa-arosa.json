@@ -1,0 +1,30 @@
+{
+  "titular": ["4 SIN GANAR…", "¿Y ROTA?"],
+  "frases": [
+    {"hablado": "Cuatro partidos sin ganar… y el Cholo va a tirar de la cantera en la Copa.", "subtitulo": "4 sin ganar… y tira de la cantera"},
+    {"hablado": "Esta noche, a las nueve, el Atleti visita al Arosa, de Segunda Federación.", "subtitulo": "Hoy 21:00 · Arosa - Atleti"},
+    {"hablado": "Ojo: va decimoquinto de dieciocho, en descenso, con solo dos victorias en quince partidos.", "subtitulo": "15º y en descenso: 2 victorias en 15"},
+    {"hablado": "Simeone lo tiene claro: «No haré nada diferente a lo que suelo hacer en los primeros partidos de Copa».", "subtitulo": "«No haré nada diferente»"},
+    {"hablado": "Musso en la portería, y opciones para Le Normand, Hjulmand, Mendoza o Arnau.", "subtitulo": "Musso, Le Normand, Hjulmand, Mendoza, Arnau"},
+    {"hablado": "Y hasta cuatro canteranos podrían debutar: Romeo Hueso, Jorge Castillo, Marc Domenech y Esquivel.", "subtitulo": "Hasta 4 posibles debuts"},
+    {"hablado": "Domenech llega con siete goles en el filial, y Cubo, que ya marcó en Mestalla, también viaja.", "subtitulo": "Domenech, 7 goles en el filial"},
+    {"hablado": "Y la Copa escuece: «Revancha no hay, no se puede repetir el partido», dice el Cholo sobre la final perdida en los penaltis.", "subtitulo": "La espina de la final"},
+    {"hablado": "¿Rotarías tú con el equipo así? Te leo en comentarios.", "subtitulo": "¿Rotarías tú?"}
+  ],
+  "imagen": {"tipo": "foto", "grande": true, "ruta": "videos/imagenes/previa-arosa/01_gancho.png"},
+  "suscribete": "medio",
+  "hueco": 0.12,
+  "plato": {
+    "paneles": [
+      {"ruta": "videos/imagenes/previa-arosa/01_gancho.png", "completa": true, "frases": 1},
+      {"ruta": "videos/imagenes/previa-arosa/02_rival.png", "completa": true, "frases": 2},
+      {"ruta": "videos/imagenes/previa-arosa/03_cita.png", "completa": true, "frases": 1},
+      {"ruta": "videos/imagenes/previa-arosa/04_rotaciones.png", "completa": true, "frases": 1},
+      {"ruta": "videos/imagenes/previa-arosa/05_debuts.png", "completa": true, "frases": 1},
+      {"ruta": "videos/imagenes/previa-arosa/06_filial.png", "completa": true, "frases": 1},
+      {"ruta": "videos/imagenes/previa-arosa/07_espina.png", "completa": true, "frases": 1},
+      {"ruta": "videos/imagenes/previa-arosa/08_pregunta.png", "completa": true, "frases": 1}
+    ]
+  },
+  "portada": "videos/imagenes/previa-arosa/00_portada.jpg"
+}

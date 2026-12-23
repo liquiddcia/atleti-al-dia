@@ -5,6 +5,7 @@
 // Variables de entorno: TELEGRAM_BOT_TOKEN y TELEGRAM_RESUMEN_CHAT_ID (tu id numérico).
 
 const supabase = require("../lib/supabase");
+const { noticiasDeResultado } = require("../lib/noticiaPartido");
 
 const SITIO = "https://diariocolchonero.com";
 const MAX_NOTICIAS = 6;
@@ -36,14 +37,7 @@ module.exports = async function handler(req, res) {
   try {
     const desde = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
     // Los días de partido, la noticia del resultado va siempre la primera del resumen
-    const { data: resultados } = await supabase
-      .from("noticias")
-      .select("id, categoria, titular, likes, publicado_en")
-      .eq("oculta", false)
-      .gte("publicado_en", desde)
-      .like("titulo_original", "final partido %")
-      .order("publicado_en", { ascending: false })
-      .limit(2);
+    const resultados = await noticiasDeResultado(desde, "id, categoria, titular, likes");
 
     const { data: populares, error } = await supabase
       .from("noticias")

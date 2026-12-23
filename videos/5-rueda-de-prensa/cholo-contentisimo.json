@@ -1,0 +1,31 @@
+{
+  "titular": ["¿CONTENTÍSIMO?"],
+  "frases": [
+    {"hablado": "«Contento no: estoy contentísimo». Simeone, después de empatar en el ochenta y cinco y quedarse a un punto de la eliminación.", "subtitulo": "«Contento no: contentísimo»"},
+    {"hablado": "El Cholo lo tiene claro: «No tengo duda de que el camino es este».", "subtitulo": "«El camino es este»"},
+    {"hablado": "Para él, el equipo jugó hacia delante y el PSV apenas generó ocasiones. Solo faltó contundencia.", "subtitulo": "Solo faltó contundencia"},
+    {"hablado": "Y a los que llaman defensivo al Atleti: «Hicimos un gran partido».", "subtitulo": "«Hicimos un gran partido»"},
+    {"hablado": "Elogios para Cardoso, que presionó increíblemente bien, y para Koke, Barrios y Le Normand.", "subtitulo": "Elogios a Cardoso, Koke, Barrios y Le Normand"},
+    {"hablado": "Y un mensaje directo al vestuario: «El que quiera jugar, a correr como corrieron hoy».", "subtitulo": "«El que quiera jugar, a correr»"},
+    {"hablado": "Pero la frase que más va a dar que hablar fue para la prensa: «Ustedes son especialistas en opinar, porque se pasan el día viendo partidos».", "subtitulo": "«Ustedes son especialistas en opinar»"},
+    {"hablado": "Mientras, los números no acompañan: decimonoveno con ocho puntos, y el vigésimo quinto tiene siete.", "subtitulo": "19.º con 8 puntos; el 25.º tiene 7"},
+    {"hablado": "¿Tiene razón el Cholo, o está viendo otro partido? Te leo en comentarios.", "subtitulo": "¿Tiene razón el Cholo?"}
+  ],
+  "imagen": {"tipo": "foto", "grande": true, "ruta": "videos/imagenes/cholo-contentisimo/01_contentisimo.png"},
+  "suscribete": "medio",
+  "hueco": 0.12,
+  "plato": {
+    "paneles": [
+      {"ruta": "videos/imagenes/cholo-contentisimo/01_contentisimo.png", "completa": true, "frases": 1},
+      {"ruta": "videos/imagenes/cholo-contentisimo/02_camino.png", "completa": true, "frases": 1},
+      {"ruta": "videos/imagenes/cholo-contentisimo/03_analisis.png", "completa": true, "frases": 1},
+      {"ruta": "videos/imagenes/cholo-contentisimo/04_defensivo.png", "completa": true, "frases": 1},
+      {"ruta": "videos/imagenes/cholo-contentisimo/05_elogios.png", "completa": true, "frases": 1},
+      {"ruta": "videos/imagenes/cholo-contentisimo/06_correr.png", "completa": true, "frases": 1},
+      {"ruta": "videos/imagenes/cholo-contentisimo/07_prensa.png", "completa": true, "frases": 1},
+      {"ruta": "videos/imagenes/post-psv/08_tabla.png", "completa": true, "frases": 1},
+      {"ruta": "videos/imagenes/cholo-contentisimo/09_pregunta.png", "completa": true, "frases": 1}
+    ]
+  },
+  "portada": "videos/imagenes/cholo-contentisimo/00_portada.jpg"
+}

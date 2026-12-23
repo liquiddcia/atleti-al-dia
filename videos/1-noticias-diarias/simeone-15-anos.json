@@ -1,0 +1,101 @@
+{
+  "titular": [
+    "SIMEONE,",
+    "15 AÑOS"
+  ],
+  "frases": [
+    {
+      "hablado": "Quince años. Hoy hace quince años que Simeone llegó al Atleti… y su contrato acaba en seis meses.",
+      "subtitulo": "15 años… y 6 meses de contrato"
+    },
+    {
+      "hablado": "Un veintitrés de diciembre de dos mil once, el Cholo se sentó en el banquillo rojiblanco.",
+      "subtitulo": "23-12-2011: llega el Cholo"
+    },
+    {
+      "hablado": "Desde entonces: ochocientos veinticinco partidos oficiales. Cuatrocientas ochenta y cinco victorias, ciento setenta y dos empates y ciento sesenta y ocho derrotas.",
+      "subtitulo": "825 partidos · 485 victorias"
+    },
+    {
+      "hablado": "Casi seis de cada diez partidos, ganados.",
+      "subtitulo": "58,8 % de victorias"
+    },
+    {
+      "hablado": "Y ocho títulos: dos Ligas, una Copa, dos Europa League, dos Supercopas de Europa y una de España.",
+      "subtitulo": "8 títulos"
+    },
+    {
+      "hablado": "Es el entrenador con más partidos y más victorias de la historia del club.",
+      "subtitulo": "Nº 1 de la historia del club"
+    },
+    {
+      "hablado": "Pero queda la espina: dos finales de Champions, Lisboa y Milán, las dos perdidas contra el Madrid.",
+      "subtitulo": "La espina: Lisboa y Milán"
+    },
+    {
+      "hablado": "Y ahora llega lo difícil: su contrato termina en junio de dos mil veintisiete y todavía no ha renovado.",
+      "subtitulo": "Contrato hasta junio de 2027"
+    },
+    {
+      "hablado": "Quince años después… ¿le renovarías? Te leo en comentarios.",
+      "subtitulo": "¿Renovarías al Cholo?"
+    }
+  ],
+  "imagen": {
+    "tipo": "foto",
+    "grande": true,
+    "ruta": "videos/imagenes/simeone-15/01_gancho.png"
+  },
+  "suscribete": "medio",
+  "hueco": 0.12,
+  "plato": {
+    "paneles": [
+      {
+        "ruta": "videos/imagenes/simeone-15/01_gancho.png",
+        "completa": true,
+        "frases": 1
+      },
+      {
+        "ruta": "videos/imagenes/simeone-15/02_llegada.png",
+        "completa": true,
+        "frases": 1
+      },
+      {
+        "ruta": "videos/imagenes/simeone-15/03_numeros.png",
+        "completa": true,
+        "frases": 1
+      },
+      {
+        "ruta": "videos/imagenes/simeone-15/04_porcentaje.png",
+        "completa": true,
+        "frases": 1
+      },
+      {
+        "ruta": "videos/imagenes/simeone-15/05_titulos.png",
+        "completa": true,
+        "frases": 1
+      },
+      {
+        "ruta": "videos/imagenes/simeone-15/06_record.png",
+        "completa": true,
+        "frases": 1
+      },
+      {
+        "ruta": "videos/imagenes/simeone-15/07_champions.png",
+        "completa": true,
+        "frases": 1
+      },
+      {
+        "ruta": "videos/imagenes/simeone-15/08_contrato.png",
+        "completa": true,
+        "frases": 1
+      },
+      {
+        "ruta": "videos/imagenes/simeone-15/09_pregunta.png",
+        "completa": true,
+        "frases": 1
+      }
+    ]
+  },
+  "portada": "videos/imagenes/simeone-15/00_portada.jpg"
+}

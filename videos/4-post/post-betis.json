@@ -1,0 +1,96 @@
+{
+ "titular": [
+  "11 GOLES",
+  "Y PERDIMOS"
+ ],
+ "frases": [
+  {
+   "hablado": "Once goles, dos remontadas y un final de pesadilla. El Atleti pierde cinco a seis contra el Betis en el Metropolitano.",
+   "subtitulo": ""
+  },
+  {
+   "hablado": "Sesenta y uno por ciento de posesión y quince remates rojiblancos, pero el Betis tiró más veces a puerta: nueve por siete.",
+   "subtitulo": ""
+  },
+  {
+   "hablado": "Pubill, de volea tras un córner de Kang-In Lee, y Giuliano pusieron el dos a cero. Isco recortó antes del descanso.",
+   "subtitulo": ""
+  },
+  {
+   "hablado": "Y en dieciséis minutos el Betis le dio la vuelta: Abde a los diecisiete segundos de la reanudación, el Cucho y un zurdazo de Deossa. Dos a cuatro.",
+   "subtitulo": ""
+  },
+  {
+   "hablado": "El Atleti reaccionó: Baena, Jonathan David tras pase de Julián, y Grimaldo de penalti, repetido después de que Valles le parara el primero. Cinco a cuatro.",
+   "subtitulo": ""
+  },
+  {
+   "hablado": "Pero Parrott empató en el ochenta y seis, y en el minuto noventa y nueve Abde cerró la locura en una contra que nació de un córner rojiblanco.",
+   "subtitulo": ""
+  },
+  {
+   "hablado": "El Atleti se queda tercero con treinta y cuatro puntos, a once del Barça. El Betis, a cuatro y con un partido menos. Y por primera vez gana dos visitas seguidas en casa del Atleti en Liga.",
+   "subtitulo": ""
+  },
+  {
+   "hablado": "Koke lo resumió: lo tenían dos veces ganado, y la identidad del equipo siempre ha sido la fuerza defensiva.",
+   "subtitulo": ""
+  },
+  {
+   "hablado": "¿Culpa de la defensa o de los cambios? Os leo en comentarios. Esto es Diario Colchonero.",
+   "subtitulo": ""
+  }
+ ],
+ "imagen": {
+  "tipo": "foto",
+  "grande": true,
+  "ruta": "videos/imagenes/post-betis/01_ficha.png"
+ },
+ "suscribete": "medio",
+ "hueco": 0.12,
+ "plato": {
+  "paneles": [
+   {
+    "ruta": "videos/imagenes/post-betis/01_ficha.png",
+    "completa": true,
+    "frases": 2
+   },
+   {
+    "ruta": "videos/imagenes/post-betis/02_goles.png",
+    "completa": true,
+    "frases": 1
+   },
+   {
+    "ruta": "videos/imagenes/post-betis/03_montana.png",
+    "completa": true,
+    "frases": 1
+   },
+   {
+    "ruta": "videos/imagenes/post-betis/04_grimaldo.png",
+    "completa": true,
+    "frases": 1
+   },
+   {
+    "ruta": "videos/imagenes/post-betis/05_abde.png",
+    "completa": true,
+    "frases": 1
+   },
+   {
+    "ruta": "videos/imagenes/post-betis/06_tabla.png",
+    "completa": true,
+    "frases": 1
+   },
+   {
+    "ruta": "videos/imagenes/post-betis/07_koke.png",
+    "completa": true,
+    "frases": 1
+   },
+   {
+    "ruta": "videos/imagenes/post-betis/08_pregunta.png",
+    "completa": true,
+    "frases": 1
+   }
+  ]
+ },
+ "portada": "videos/imagenes/post-betis/00_portada.jpg"
+}

@@ -1,5 +1,6 @@
 // api/limpiar.js
 // Busca noticias repetidas sobre el mismo tema y las oculta (no las borra).
+// También junta las noticias de un mismo partido (descanso, resultado y crónica): deja solo una.
 // Por defecto SOLO MUESTRA lo que ocultaría (prueba en seco). Para ocultarlas de verdad:
 //   /api/limpiar?aplicar=1
 // Opcional: /api/limpiar?max=400  (cuántas noticias recientes revisar, por defecto 300)
@@ -9,6 +10,7 @@
 // así sus enlaces compartidos siguen funcionando). Las demás se marcan como ocultas.
 
 const supabase = require("../lib/supabase");
+const { idPartidoDe } = require("../lib/noticiaPartido");
 
 const PALABRAS_VACIAS = new Set([
   "para", "pero", "como", "tras", "ante", "sobre", "entre", "desde", "hasta", "este", "esta", "esto",
@@ -63,7 +65,7 @@ module.exports = async function handler(req, res) {
 
     const { data, error } = await supabase
       .from("noticias")
-      .select("id, titular, likes, categoria")
+      .select("id, titular, likes, categoria, titulo_original")
       .eq("oculta", false)
       .order("id", { ascending: false })
       .limit(max);
@@ -73,7 +75,26 @@ module.exports = async function handler(req, res) {
     const noticias = (data || []).slice().sort((a, b) => a.id - b.id);
     const grupos = []; // { conservar: noticia, repetidas: [noticia] }
 
+    // Noticias del mismo partido (descanso, resultado, crónica): solo se queda una.
+    // Prioridad: la crónica; si no hay, la del resultado; si no, la del descanso.
+    const prioridad = (t) => (t.startsWith("cronica:") ? 0 : t.startsWith("final partido") ? 1 : 2);
+    const porPartido = new Map();
     for (const n of noticias) {
+      const idp = idPartidoDe(n.titulo_original);
+      if (!idp || excluir.has(n.id)) continue;
+      if (!porPartido.has(idp)) porPartido.set(idp, []);
+      porPartido.get(idp).push(n);
+    }
+    const yaAgrupadas = new Set();
+    for (const filas of porPartido.values()) {
+      if (filas.length < 2) continue;
+      filas.sort((a, b) => prioridad(a.titulo_original) - prioridad(b.titulo_original) || a.id - b.id);
+      grupos.push({ conservar: filas[0], repetidas: filas.slice(1) });
+      filas.forEach((f) => yaAgrupadas.add(f.id));
+    }
+
+    for (const n of noticias) {
+      if (yaAgrupadas.has(n.id)) continue;
       const grupo = excluir.has(n.id)
         ? null
         : grupos.find((g) => g.conservar.categoria === n.categoria && sonParecidos(g.conservar.titular, n.titular));

@@ -2,7 +2,7 @@
 // Avisos automáticos de partido en el canal de Telegram:
 //   1) Un aviso cuando falta como máximo 1 hora para el partido del Atleti.
 //   2) Un aviso en el descanso con el marcador (y una noticia en la web con el marcador y los goles, si la fuente los da).
-//   3) Un aviso con el resultado cuando el partido termina (y una noticia con el resultado en la web).
+//   3) Un aviso con el resultado cuando el partido termina (la noticia del descanso se actualiza con el resultado: una sola noticia por partido).
 // Lo llama cron-job.org cada 5 minutos (con la cabecera Authorization: Bearer CRON_SECRET).
 // Variables de entorno: FOOTBALL_DATA_API_KEY, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, CRON_SECRET.
 // Para no repetir avisos guarda los partidos ya avisados en la tabla "clasificaciones"
@@ -12,6 +12,7 @@ const supabase = require("../lib/supabase");
 const { actualizarClasificaciones } = require("../lib/clasificacion");
 const { publicarBorradores } = require("../lib/borradores");
 
+const { claves } = require("../lib/noticiaPartido");
 const SITIO = "https://diariocolchonero.com";
 const IMAGEN_AVISO = `${SITIO}/banner.jpg`; // imagen que acompaña a los avisos
 const API = "https://api.football-data.org/v4";
@@ -159,7 +160,7 @@ async function guardarNoticiaDescanso(m, goles) {
   } else if (gl + gv === 0) {
     parrafos.push("De momento no se han marcado goles.");
   }
-  parrafos.push("El resultado final se publicará en una noticia aparte cuando termine el partido.");
+  parrafos.push("Esta noticia se actualizará con el resultado final cuando termine el partido.");
 
   const { error } = await supabase.from("noticias").insert({
     categoria: m.competition && m.competition.code === "CL" ? "champions" : "liga",
@@ -182,8 +183,9 @@ async function guardarNoticiaDescanso(m, goles) {
 // para que los días de partido siempre haya una noticia del resultado en la portada y en el resumen.
 async function guardarNoticiaResultado(m) {
   const clave = `final partido ${m.id}`;
-  const { data: ya } = await supabase.from("noticias").select("id").eq("titulo_original", clave).maybeSingle();
-  if (ya) return false;
+  const k = claves(m.id);
+  const { data: ya } = await supabase.from("noticias").select("id").in("titulo_original", [clave, k.cronica]).limit(1);
+  if (ya && ya.length) return false; // ya hay resultado o crónica de este partido
 
   const compNombre = COMPETICIONES[m.competition && m.competition.code] || (m.competition && m.competition.name) || "";
   const gl = m.score.fullTime.home;
@@ -204,7 +206,7 @@ async function guardarNoticiaResultado(m) {
     `El Atlético de Madrid ${verbo} ante ${rival} en el partido${compNombre ? ` de ${compNombre}` : ""} disputado el ${fecha}. El resultado final fue ${local} ${gl}-${gv} ${visitante}.\n` +
     `La clasificación y el calendario de la web se actualizan automáticamente tras el partido. Aquí iremos publicando las reacciones y la información posterior.`;
 
-  const { error } = await supabase.from("noticias").insert({
+  const fila = {
     categoria: m.competition && m.competition.code === "CL" ? "champions" : "liga",
     titular,
     resumen,
@@ -213,7 +215,12 @@ async function guardarNoticiaResultado(m) {
     enlace_original: SITIO,
     titulo_original: clave,
     publicado_en: new Date().toISOString(),
-  });
+  };
+  // Una sola noticia por partido: si existe la del descanso, se convierte en la del resultado
+  const { data: desc } = await supabase.from("noticias").select("id").eq("titulo_original", k.descanso).order("id").limit(1);
+  const { error } = desc && desc.length
+    ? await supabase.from("noticias").update(fila).eq("id", desc[0].id)
+    : await supabase.from("noticias").insert(fila);
   if (error) {
     console.error("Error guardando noticia del resultado:", error.message);
     return false;
