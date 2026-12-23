@@ -50,6 +50,7 @@ PRONUNCIACION = {
     "Manchester City": "Mánchester Síti",
     "Bayern": "Báyern",
     "hat-trick": "jat trick",
+    "Europa League": "Europa Lig",
 }
 
 def pronunciar(texto):
