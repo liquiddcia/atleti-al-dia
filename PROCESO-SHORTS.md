@@ -25,7 +25,7 @@ Un Short vertical (1080x1920, 25-40 s) por jugador sobre rumores de fichajes y s
 
 ## Estado
 - Hecho (publicados o con vídeo): cap. 1 puestos, Lisandro, Zubimendi (cap. 3), Cardona (cap. 4) y Germán Valera (cap. 5, workflow `video-short-valera.yml`).
-- Calendario actualizado el 22 dic: siguiente Dodô (Fiorentina, cap. 6), luego Caito (cap. 7), Sørloth, Lookman, Vargas, Ortiz, Hall o Morante, tablero final y mercado (antes: Hall (solo si sigue vivo), Sørloth, Lookman, Morante, Vargas, Ortiz, tablero final (30 dic), reserva (31 dic) y apertura del mercado (1-2 ene, por confirmar).
+- Calendario actualizado el 22 dic: siguiente Caito (cap. 6, 23 dic), luego Dodô (Fiorentina, cap. 7, 24 dic), Sørloth, Lookman, Vargas, Ortiz, Hall o Morante, tablero final y mercado (antes: Hall (solo si sigue vivo), Sørloth, Lookman, Morante, Vargas, Ortiz, tablero final (30 dic), reserva (31 dic) y apertura del mercado (1-2 ene, por confirmar).
 - "Gustavo Varela (Monza)" era un error: se sustituyó por Germán Valera (Elche).
 - Regla: los días con contenido de partido no sale capítulo.
 - Valera: no se cita el "principio de acuerdo" (solo lo daba una radio sin confirmar); se cuenta como "suena con fuerza".

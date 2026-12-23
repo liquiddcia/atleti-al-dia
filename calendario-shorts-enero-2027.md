@@ -30,8 +30,8 @@ Hecho: capítulo 1 (12 dic) y Lisandro Martínez (13 dic).
 | Sáb 19 dic | Sergi Cardona | Fichaje | "Simeone necesita laterales YA" | Hecho |
 | Dom 20 dic | Previa y post del partido | Partido | Workflow del partido | Sin capítulo |
 | Lun 21 dic | Germán Valera (Elche) | Fichaje | "Un ex del Atleti suena para la banda izquierda" | Hecho (cap. 5) |
-| Mié 23 dic | Dodô (Fiorentina) | Fichaje | "El lateral derecho que el Atleti negocia: ¿ahora o gratis en junio?" | Siguiente (cap. 6) |
-| Jue 24 dic | Diego Caito ⚠️ | Fichaje | "El nombre que nadie esperaba en la lista del Atleti" | Pendiente (cap. 7) |
+| Mié 23 dic | Diego Caito ⚠️ | Fichaje | "El nombre que nadie esperaba en la lista del Atleti" | Siguiente (cap. 6, el teaser de Valera lo anuncia) |
+| Jue 24 dic | Dodô (Fiorentina) | Fichaje | "El lateral derecho que el Atleti negocia: ¿ahora o gratis en junio?" | Pendiente (cap. 7) |
 | Vie 25 dic | Descanso (Navidad) | | | |
 | Sáb 26 dic | Sørloth | Salida | "¿Se va Sørloth en enero?" | Pendiente |
 | Dom 27 dic | Lookman ⚠️ | Salida | "¿Lookman fuera del Atleti? Esto es lo que se cuenta" | Pendiente |
