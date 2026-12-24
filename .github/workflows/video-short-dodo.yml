@@ -146,7 +146,7 @@ jobs:
           ("02_datos.png", """Tiene veintiocho años, mide uno sesenta y seis, y esta temporada solo ha jugado ocho partidos: seis en Serie A y dos en Copa Italia."""),
           ("03_suena.png", """¿Por qué suena? Por su contrato y por su precio. Según Matteo Moretto, en Radio Marca, el Atleti negocia su fichaje, y también suena el Barcelona. La duda es si pagar ya, o esperar a junio."""),
           ("04_opinion.png", """¿Es Dodô el lateral derecho que necesita el Atleti? Yo creo que sí... ¿y tú? Cuéntamelo en comentarios. Recuerda que todo son rumores de prensa."""),
-          ("05_cierre.png", """El sábado, capítulo ocho: Sørloth, ¿se va del Atleti en enero? Síguenos para no perderte el mercado de enero."""),
+          ("05_cierre.png", """El sábado, capítulo ocho: Sorlot, ¿se va del Atleti en enero? Síguenos para no perderte el mercado de enero."""),
           ]
           def run(cmd): subprocess.run(cmd, check=True, capture_output=True)
           def dur(p):

@@ -115,7 +115,7 @@ jobs:
           ("01_lateral_izq.png", """Uno. Lateral izquierdo. Según Fichajes punto net, es la prioridad absoluta de Simeone, y por aquí ya ha sonado Sergi Cardona."""),
           ("02_lateral_der.png", """Dos. Lateral derecho. El míster quiere dos laterales, y este es el segundo hueco que hay que cubrir."""),
           ("03_mediocentro.png", """Tres. Mediocentro, pero solo si hay salidas. Aquí encaja el nombre de Zubimendi, aunque el Arsenal pediría entre ochenta y noventa millones."""),
-          ("04_delantero.png", """Cuatro. Delantero centro. Si Sørloth se marcha, haría falta un nueve de unos veinticinco millones. Y suena Gustavo Varela, del Monza."""),
+          ("04_delantero.png", """Cuatro. Delantero centro. Si Sorlot se marcha, haría falta un nueve de unos veinticinco millones. Y suena Gustavo Varela, del Monza."""),
           ("05_cierre.png", """Todo esto son rumores de prensa. ¿Y tú, qué puesto cambiarías primero? Cuéntamelo en comentarios. Mañana, capítulo dos: Lisandro Martínez. Síguenos para no perderte el mercado de enero."""),
           ]
           def run(cmd): subprocess.run(cmd, check=True, capture_output=True)
