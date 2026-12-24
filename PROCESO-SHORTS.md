@@ -29,7 +29,7 @@ Un Short vertical (1080x1920, 25-40 s) por jugador sobre rumores de fichajes y s
 - "Gustavo Varela (Monza)" era un error: se sustituyó por Germán Valera (Elche).
 - Regla: los días con contenido de partido no sale capítulo.
 - Valera: no se cita el "principio de acuerdo" (solo lo daba una radio sin confirmar); se cuenta como "suena con fuerza".
-- Caito (cap. 6) publicado el 24 dic. Pendiente: Dodô necesita foto con fondo liso, capturas de Transfermarkt, escudo y frase de opinión.
+- Caito (cap. 6) publicado el 23 dic. Pendiente: Dodô necesita foto con fondo liso, capturas de Transfermarkt, escudo y frase de opinión.
 - Limitación: la sesión en la nube no llega al servicio de voz; el vídeo se genera en GitHub Actions. El workflow debe estar en `main` para poder lanzarlo.
 
 ## Material que hace falta por vídeo
