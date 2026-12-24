@@ -31,9 +31,9 @@ Hecho: capítulo 1 (12 dic) y Lisandro Martínez (13 dic).
 | Dom 20 dic | Previa y post del partido | Partido | Workflow del partido | Sin capítulo |
 | Lun 21 dic | Germán Valera (Elche) | Fichaje | "Un ex del Atleti suena para la banda izquierda" | Hecho (cap. 5) |
 | Mié 23 dic | Diego Caito ⚠️ | Fichaje | "El nombre que nadie esperaba en la lista del Atleti" | Hecho (cap. 6, publicado) |
-| Jue 24 dic | Dodô (Fiorentina) | Fichaje | "El lateral derecho que el Atleti negocia: ¿ahora o gratis en junio?" | Siguiente (cap. 7) |
+| Jue 24 dic | Dodô (Fiorentina) | Fichaje | "El lateral derecho que el Atleti negocia: ¿ahora o gratis en junio?" | Hecho (cap. 7) |
 | Vie 25 dic | Descanso (Navidad) | | | |
-| Sáb 26 dic | Sørloth | Salida | "¿Se va Sørloth en enero?" | Pendiente |
+| Sáb 26 dic | Sørloth | Salida | "¿Se va Sørloth en enero?" | Siguiente (cap. 8) |
 | Dom 27 dic | Lookman ⚠️ | Salida | "¿Lookman fuera del Atleti? Esto es lo que se cuenta" | Pendiente |
 | Lun 28 dic | Obed Vargas | Salida | "Un joven que podría salir para liberar sueldos" | Pendiente |
 | Mar 29 dic | Arnau Ortiz | Salida | "¿Cantera fuera? El Atleti mira cuatro salidas" | Pendiente |
