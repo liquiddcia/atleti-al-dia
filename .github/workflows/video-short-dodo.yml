@@ -94,11 +94,11 @@ jobs:
           d.rounded_rectangle([60,360,W-60,420],30,fill=AMB); d.text((W//2,390),"LATERAL DERECHO · BRASIL",font=B(38),fill=(30,20,10),anchor="mm")
           if JUG is not None:
               k=600/JUG.width; j=JUG.resize((600,int(JUG.height*k)),Image.LANCZOS); im.paste(j,(480,470),j)
-          card(d,60,470,430,260,"28","años",RED); card(d,60,760,430,260,"1,66","metros de altura",WHITE); card(d,60,1050,430,260,"BRA","exjugador de su selección",AMB,0.30)
+          card(d,60,470,430,260,"28","años",RED); card(d,60,760,430,260,"1,66","metros de altura",WHITE); card(d,60,1050,430,260,"8","partidos esta temporada",AMB)
           d.rounded_rectangle([60,1380,W-60,1650],30,fill=CARD,outline=(255,255,255,45),width=2)
-          d.text((W//2,1440),"Poco protagonismo esta temporada:",font=B(42),fill=WHITE,anchor="mm")
-          d.text((W//2,1498),"5 partidos y 181 minutos.",font=B(42),fill=WHITE,anchor="mm")
-          d.text((W//2,1580),"Según la prensa",font=R(38),fill=GREY,anchor="mm")
+          d.text((W//2,1440),"Esta temporada: 6 partidos en Serie A",font=B(42),fill=WHITE,anchor="mm")
+          d.text((W//2,1498),"y 2 en Copa Italia.",font=B(42),fill=WHITE,anchor="mm")
+          d.text((W//2,1580),"Fuente: Transfermarkt",font=R(38),fill=GREY,anchor="mm")
           save(im,"02_datos.png")
           # 3 por que suena
           im,d=base(K)
@@ -143,7 +143,7 @@ jobs:
           ("00_portada.png", """El Atleti negocia al lateral derecho que más suena: Dodô, de la Fiorentina."""),
           ("01_contrato.png", """Dodô es brasileño, Transfermarkt lo valora en doce millones, y su contrato termina en junio de dos mil veintisiete."""),
           ("02a_posicion.png", """Es lateral derecho puro, y eso cuadra con el puesto dos del capítulo uno: un lateral derecho. También puede jugar de interior."""),
-          ("02_datos.png", """Tiene veintiocho años, mide uno sesenta y seis, y esta temporada apenas ha jugado: cinco partidos y ciento ochenta y un minutos, según la prensa."""),
+          ("02_datos.png", """Tiene veintiocho años, mide uno sesenta y seis, y esta temporada solo ha jugado ocho partidos: seis en Serie A y dos en Copa Italia."""),
           ("03_suena.png", """¿Por qué suena? Por su contrato y por su precio. Según Matteo Moretto, en Radio Marca, el Atleti negocia su fichaje, y también suena el Barcelona. La duda es si pagar ya, o esperar a junio."""),
           ("04_opinion.png", """¿Es Dodô el lateral derecho que necesita el Atleti? Yo creo que sí... ¿y tú? Cuéntamelo en comentarios. Recuerda que todo son rumores de prensa."""),
           ("05_cierre.png", """El sábado, capítulo ocho: Sørloth, ¿se va del Atleti en enero? Síguenos para no perderte el mercado de enero."""),
