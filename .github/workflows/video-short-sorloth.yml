@@ -146,7 +146,7 @@ jobs:
           ("02_datos.png", """Tiene treinta y un años, mide uno noventa y seis, y en Liga ha jugado cinco partidos, ninguno de titular."""),
           ("03_suena.png", """¿Por qué suena? Porque no cuenta como titular. Según la prensa, la Juventus es el destino que más suena, y Transfermarkt también apunta al Galatasaray y al Valencia. Pero no hay nada cerrado."""),
           ("04_opinion.png", """¿Es buena idea vender a Sorlot? Yo creo que sí... ¿y tú? Cuéntamelo en comentarios. Recuerda que todo son rumores de prensa."""),
-          ("05_cierre.png", """Mañana, capítulo nueve: Lookman, ¿fuera del Atleti en enero? Síguenos para no perderte el mercado de enero."""),
+          ("05_cierre.png", """Mañana, capítulo nueve: Lukman, ¿fuera del Atleti en enero? Síguenos para no perderte el mercado de enero."""),
           ]
           def run(cmd): subprocess.run(cmd, check=True, capture_output=True)
           def dur(p):
