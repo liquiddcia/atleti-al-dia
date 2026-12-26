@@ -33,8 +33,8 @@ Hecho: capítulo 1 (12 dic) y Lisandro Martínez (13 dic).
 | Mié 23 dic | Diego Caito ⚠️ | Fichaje | "El nombre que nadie esperaba en la lista del Atleti" | Hecho (cap. 6, publicado) |
 | Jue 24 dic | Dodô (Fiorentina) | Fichaje | "El lateral derecho que el Atleti negocia: ¿ahora o gratis en junio?" | Hecho (cap. 7) |
 | Vie 25 dic | Descanso (Navidad) | | | |
-| Sáb 26 dic | Sørloth | Salida | "¿Se va Sørloth en enero?" | Siguiente (cap. 8) |
-| Dom 27 dic | Lookman ⚠️ | Salida | "¿Lookman fuera del Atleti? Esto es lo que se cuenta" | Pendiente |
+| Sáb 26 dic | Sørloth | Salida | "¿Se va Sørloth en enero?" | Hecho (cap. 8) |
+| Dom 27 dic | Lookman ⚠️ | Salida | "¿Lookman fuera del Atleti? Esto es lo que se cuenta" | Siguiente (cap. 9) |
 | Lun 28 dic | Obed Vargas | Salida | "Un joven que podría salir para liberar sueldos" | Pendiente |
 | Mar 29 dic | Arnau Ortiz | Salida | "¿Cantera fuera? El Atleti mira cuatro salidas" | Pendiente |
 | Mié 30 dic | Julian Hall ⚠️ (solo si sigue vivo; Atleticostats lo marca descartado el 16 dic) o Morante ⚠️ (Betis, contrato hasta 2030, no lo vende) | Fichaje | "Otro nombre en la carpeta de Alemany" | Pendiente |

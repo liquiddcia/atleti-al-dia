@@ -1,0 +1,185 @@
+name: Short cap 8 - Sørloth
+on: workflow_dispatch
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar
+        run: pip install edge-tts imageio-ffmpeg pillow numpy
+      - name: Crear imagenes y short vertical
+        run: |
+          mkdir w && cd w
+          cat > short.py <<'PYEOF'
+          from PIL import Image, ImageDraw, ImageFont, ImageFilter as _F
+          import glob, os
+          def find(n): return [f for f in glob.glob('/usr/share/fonts/**/*.ttf',recursive=True) if f.endswith('/'+n)][0]
+          FB, FR = find('LiberationSans-Bold.ttf'), find('LiberationSans-Regular.ttf')
+          B=lambda s:ImageFont.truetype(FB,s); R=lambda s:ImageFont.truetype(FR,s)
+          W,H=1080,1920
+          RED=(203,53,43); WHITE=(255,255,255); GREY=(200,204,220); CARD=(255,255,255,24); AMB=(240,175,45); BLUE=(60,110,230)
+          def _load(p): return Image.open(p).convert('RGBA') if os.path.isfile(p) else None
+          ATM=_load('../public/escudos/escudoB.png'); ARS=_load('../public/escudos/arsenal.png'); JUG=_load('../videos/imagenes/sorloth-recorte.png')
+          def pegar(im,e,cx,cy,size):
+              if e is None: return
+              e=e.copy(); e.thumbnail((size,size)); im.paste(e,(int(cx-e.width/2),int(cy-e.height/2)),e)
+          def _fondo():
+              g=Image.new('RGB',(W,H)); px=g.load()
+              for y in range(0,H,2):
+                  for x in range(0,W,2):
+                      k=(x/W*0.4+y/H*0.6); px[x,y]=(int(8+40*k),int(12+4*k),int(30+8*(1-k)))
+              g=g.resize((W//2,H//2)).resize((W,H),Image.BILINEAR).convert('RGBA')
+              luz=Image.new('RGBA',(W,H),(0,0,0,0)); dl=ImageDraw.Draw(luz)
+              dl.ellipse([-400,-300,800,500],fill=(203,53,43,95)); dl.ellipse([500,1300,1500,2300],fill=(40,80,200,80))
+              g=Image.alpha_composite(g,luz.filter(_F.GaussianBlur(150)))
+              vin=Image.new('L',(W,H),0); ImageDraw.Draw(vin).ellipse([-W*0.3,-H*0.2,W*1.3,H*1.2],fill=255)
+              return Image.composite(g,Image.new('RGBA',(W,H),(0,0,0,255)),vin.filter(_F.GaussianBlur(200))).convert('RGB')
+          FONDO=_fondo()
+          def base(kicker="MERCADO DE ENERO 2027"):
+              im=FONDO.copy(); d=ImageDraw.Draw(im,'RGBA')
+              d.rounded_rectangle([60,110,72,190],6,fill=RED); d.text((96,150),kicker,font=B(40),fill=GREY,anchor="lm")
+              pegar(im,ATM,W-130,150,110)
+              d.rectangle([0,H-130,W,H],fill=(0,0,0,150)); d.rectangle([0,H-130,W,H-126],fill=RED)
+              d.text((W//2,H-65),"DIARIO COLCHONERO · diariocolchonero.com",font=B(30),fill=WHITE,anchor="mm")
+              return im,d
+          def rumor(d,y):
+              d.rounded_rectangle([W//2-110,y,W//2+110,y+62],31,fill=AMB); d.text((W//2,y+31),"RUMOR",font=B(36),fill=(30,20,10),anchor="mm")
+          def card(d,x,y,w,h,big,small,color=WHITE,bs=0.34):
+              d.rounded_rectangle([x,y,x+w,y+h],26,fill=CARD,outline=(255,255,255,45),width=2)
+              d.text((x+w//2,y+h*0.42),big,font=B(int(h*bs)),fill=color,anchor="mm")
+              d.text((x+w//2,y+h*0.80),small,font=R(32),fill=GREY,anchor="mm")
+          def fila(d,y,t1,t2,etq,col,h=200):
+              d.rounded_rectangle([60,y,W-60,y+h],26,fill=CARD,outline=(255,255,255,45),width=2)
+              d.text((100,y+h*0.34),t1,font=B(52),fill=WHITE,anchor="lm"); d.text((100,y+h*0.72),t2,font=R(36),fill=GREY,anchor="lm")
+              d.rounded_rectangle([W-340,y+h/2-34,W-90,y+h/2+34],34,fill=col); d.text((W-215,y+h/2),etq,font=B(32),fill=WHITE if col!=AMB else (30,20,10),anchor="mm")
+          def envolver(d,txt,font,x,y,ancho,fill,gap=12):
+              linea=""; 
+              for p in txt.split():
+                  if d.textlength(linea+" "+p,font=font)>ancho and linea:
+                      d.text((x,y),linea,font=font,fill=fill,anchor="mm" if False else "la"); y+=font.size+gap; linea=p
+                  else: linea=(linea+" "+p).strip()
+              d.text((x,y),linea,font=font,fill=fill,anchor="la"); return y+font.size+gap
+          out=[]
+          def save(im,name): im.convert("RGB").save(name); out.append(name)
+          # 0 portada
+          Image.open('../videos/imagenes/portada-short-sorloth.jpg').convert('RGB').resize((W,H),Image.LANCZOS).save("00_portada.png"); out.append("00_portada.png")
+          K="CAPÍTULO 8 · SØRLOTH"
+          # 1 contrato y valor
+          im,d=base(K)
+          d.rounded_rectangle([W//2-300,430,W//2+300,500],35,fill=RED); d.text((W//2,465),"ATLÉTICO · POSIBLE SALIDA",font=B(40),fill=WHITE,anchor="mm")
+          d.text((W//2,720),"12 M€",font=B(230),fill=AMB,anchor="mm")
+          d.text((W//2,880),"valor de mercado en Transfermarkt",font=R(48),fill=WHITE,anchor="mm")
+          d.rounded_rectangle([60,980,W-60,1420],30,fill=CARD,outline=(255,255,255,45),width=2)
+          d.text((W//2,1070),"SU CONTRATO ACABA",font=B(66),fill=WHITE,anchor="mm")
+          d.text((W//2,1190),"JUNIO 2028",font=B(120),fill=RED,anchor="mm")
+          d.text((W//2,1320),"Llegó del Villarreal en 2024",font=R(44),fill=GREY,anchor="mm")
+          rumor(d,1570)
+          save(im,"01_contrato.png")
+          # 2a posicion (campo en verde)
+          im,d=base(K)
+          d.text((W//2,300),"SU POSICIÓN",font=B(110),fill=WHITE,anchor="mm")
+          d.rounded_rectangle([60,380,W-60,440],30,fill=AMB); d.text((W//2,410),"PUESTO 4 · DELANTERO CENTRO",font=B(38),fill=(30,20,10),anchor="mm")
+          pos=_load('../videos/imagenes/sorloth-posicion.png')
+          if pos is not None:
+              pos=pos.resize((780,int(pos.height*780/pos.width)),Image.LANCZOS); im.paste(pos,((W-pos.width)//2,490),pos)
+          d.rounded_rectangle([60,1290,W-60,1600],30,fill=CARD,outline=(255,255,255,45),width=2)
+          d.text((W//2,1380),"Delantero centro puro",font=B(54),fill=WHITE,anchor="mm")
+          d.text((W//2,1470),"y es el puesto 4 del capítulo 1",font=B(54),fill=AMB,anchor="mm")
+          d.text((W//2,1550),"Si se va, hará falta un nueve",font=R(42),fill=GREY,anchor="mm")
+          save(im,"02a_posicion.png")
+          # 2 datos
+          im,d=base(K)
+          d.text((W//2,290),"QUIÉN ES",font=B(100),fill=WHITE,anchor="mm")
+          d.rounded_rectangle([60,360,W-60,420],30,fill=AMB); d.text((W//2,390),"DELANTERO CENTRO · NORUEGA",font=B(38),fill=(30,20,10),anchor="mm")
+          if JUG is not None:
+              k=600/JUG.width; j=JUG.resize((600,int(JUG.height*k)),Image.LANCZOS); im.paste(j,(480,470),j)
+          card(d,60,470,430,260,"31","años",RED); card(d,60,760,430,260,"1,96","metros de altura",WHITE); card(d,60,1050,430,260,"0","titularidades en Liga",AMB)
+          d.rounded_rectangle([60,1380,W-60,1650],30,fill=CARD,outline=(255,255,255,45),width=2)
+          d.text((W//2,1440),"LaLiga 26/27: 5 partidos, 0 goles",font=B(42),fill=WHITE,anchor="mm")
+          d.text((W//2,1498),"y 1 asistencia, siempre de suplente.",font=B(42),fill=WHITE,anchor="mm")
+          d.text((W//2,1580),"Fuente: Transfermarkt",font=R(38),fill=GREY,anchor="mm")
+          save(im,"02_datos.png")
+          # 3 por que suena
+          im,d=base(K)
+          d.text((W//2,330),"¿POR QUÉ SUENA?",font=B(100),fill=WHITE,anchor="mm")
+          fila(d,450,"Rol","Sin titularidades en Liga","CLAVE",RED)
+          fila(d,700,"Precio","12 M€ en Transfermarkt","DINERO",BLUE)
+          fila(d,950,"Pretendientes","Juventus, Galatasaray, Valencia","3 CLUBES",AMB)
+          d.rounded_rectangle([60,1250,W-60,1550],30,fill=CARD,outline=(255,255,255,45),width=2)
+          d.text((W//2,1340),"La Juventus es la que más suena",font=B(50),fill=WHITE,anchor="mm")
+          d.text((W//2,1420),"según la prensa. Galatasaray y Valencia,",font=R(40),fill=GREY,anchor="mm")
+          d.text((W//2,1475),"en Transfermarkt. Nada está cerrado.",font=R(40),fill=GREY,anchor="mm")
+          rumor(d,1640)
+          save(im,"03_suena.png")
+          # 4 opinion
+          im,d=base(K)
+          if JUG is not None:
+              k=900/JUG.width; j=JUG.resize((900,int(JUG.height*k)),Image.LANCZOS); im.paste(j,(540-int(283*k),H-130-j.height),j)
+          d.text((W//2,320),"¿ES BUENA IDEA",font=B(110),fill=WHITE,anchor="mm")
+          d.text((W//2,445),"VENDER A",font=B(110),fill=WHITE,anchor="mm")
+          d.text((W//2,590),"SØRLOTH?",font=B(150),fill=RED,anchor="mm")
+          d.rounded_rectangle([140,700,500,820],60,fill=(46,160,100)); d.text((320,760),"SÍ",font=B(70),fill=WHITE,anchor="mm")
+          d.rounded_rectangle([580,700,940,820],60,fill=RED); d.text((760,760),"NO",font=B(70),fill=WHITE,anchor="mm")
+          save(im,"04_opinion.png")
+          # 5 cierre
+          im,d=base(K)
+          d.text((W//2,520),"TODO SON",font=B(110),fill=WHITE,anchor="mm"); d.text((W//2,650),"RUMORES",font=B(150),fill=AMB,anchor="mm")
+          d.text((W//2,790),"de prensa. Nada está cerrado.",font=R(56),fill=GREY,anchor="mm")
+          d.rounded_rectangle([90,980,W-90,1400],30,fill=CARD,outline=(255,255,255,45),width=2)
+          d.text((W//2,1070),"MAÑANA · CAPÍTULO 9",font=B(46),fill=RED,anchor="mm")
+          d.text((W//2,1190),"Lookman",font=B(100),fill=WHITE,anchor="mm")
+          d.text((W//2,1290),"¿Fuera del Atleti en enero?",font=R(38),fill=GREY,anchor="mm")
+          d.text((W//2,1520),"Síguenos para el mercado de enero",font=B(48),fill=WHITE,anchor="mm")
+          save(im,"05_cierre.png")
+          print(len(out))
+          PYEOF
+          cat > montar.py <<'PYEOF'
+          import os, re, subprocess, asyncio
+          FF = os.environ.get("FF", "ffmpeg")
+          FAKE = os.environ.get("FAKE") == "1"
+          OUT = "salida"; os.makedirs(OUT, exist_ok=True)
+          SEG = [
+          ("00_portada.png", """¿Se va Sorlot del Atleti en enero? Esto es lo que se cuenta."""),
+          ("01_contrato.png", """Sorlot es noruego, Transfermarkt lo valora en doce millones, y tiene contrato con el Atleti hasta junio de dos mil veintiocho."""),
+          ("02a_posicion.png", """Es delantero centro puro, y eso cuadra con el puesto cuatro del capítulo uno: si se va Sorlot, haría falta un nueve."""),
+          ("02_datos.png", """Tiene treinta y un años, mide uno noventa y seis, y en Liga ha jugado cinco partidos, ninguno de titular."""),
+          ("03_suena.png", """¿Por qué suena? Porque no cuenta como titular. Según la prensa, la Juventus es el destino que más suena, y Transfermarkt también apunta al Galatasaray y al Valencia. Pero no hay nada cerrado."""),
+          ("04_opinion.png", """¿Es buena idea vender a Sorlot? Yo creo que sí... ¿y tú? Cuéntamelo en comentarios. Recuerda que todo son rumores de prensa."""),
+          ("05_cierre.png", """Mañana, capítulo nueve: Lookman, ¿fuera del Atleti en enero? Síguenos para no perderte el mercado de enero."""),
+          ]
+          def run(cmd): subprocess.run(cmd, check=True, capture_output=True)
+          def dur(p):
+              r = subprocess.run([FF, "-i", p], capture_output=True, text=True).stderr
+              m = re.search(r"Duration: (\d+):(\d+):([\d.]+)", r)
+              return int(m[1])*3600 + int(m[2])*60 + float(m[3])
+          def tts(t, p):
+              if FAKE:
+                  run([FF,"-y","-f","lavfi","-i",f"anullsrc=r=22050:cl=mono:d={len(t)/14}",p]); return
+              import edge_tts
+              t = " ".join(t.split())
+              asyncio.run(edge_tts.Communicate(t, "es-ES-AlvaroNeural", rate="+24%", pitch="-6Hz").save(p))
+          partes = []
+          for i, (img, txt) in enumerate(SEG):
+              raw, fx, seg = f"{OUT}/r{i}.mp3", f"{OUT}/f{i}.wav", f"{OUT}/s{i:02d}.mp4"
+              tts(txt, raw)
+              run([FF,"-y","-i",raw,"-af","aresample=44100,silenceremove=start_periods=1:start_threshold=-45dB:stop_periods=-1:stop_duration=0.18:stop_threshold=-45dB:stop_silence=0.15,bass=g=3:f=120,acompressor=threshold=0.1:ratio=2.5:attack=20:release=250,apad=pad_dur=0.12",fx])
+              d = dur(fx); n = int(d*25)+1
+              z = f"1+0.10*on/{n}" if i % 2 == 0 else f"1.10-0.10*on/{n}"
+              fc = f"[0:v]scale=1620:2880,zoompan=z='{z}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=25,format=yuv420p[v]"
+              run([FF,"-y","-loop","1","-framerate","25","-i",img,"-i",fx,"-filter_complex",fc,"-map","[v]","-map","1:a","-t",f"{d:.2f}","-c:v","libx264","-crf","27","-preset","veryfast","-c:a","aac","-b:a","160k",seg])
+              partes.append(seg); print("segmento", i, round(d,1), "s", flush=True)
+          with open(f"{OUT}/lista.txt","w") as f:
+              for p in partes: f.write("file '"+os.path.basename(p)+"'\n")
+          run([FF,"-y","-f","concat","-safe","0","-i",f"{OUT}/lista.txt","-c","copy",f"{OUT}/short_sorloth.mp4"])
+          print("OK", dur(f"{OUT}/short_sorloth.mp4"))
+          PYEOF
+          python short.py
+          export FF=$(python -c "import imageio_ffmpeg;print(imageio_ffmpeg.get_ffmpeg_exe())")
+          python montar.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: short-sorloth
+          path: |
+            w/salida/short_sorloth.mp4
+            w/*.png
