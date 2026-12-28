@@ -14,7 +14,7 @@ Formato: 25-35 s, vertical, subtítulos grandes, el primer segundo es el gancho.
 
 ## Días de partido (regla)
 - Los días de partido o con contenido de partido (post de Copa, previa, crónica) **no sale capítulo**: el hueco es para el workflow del partido.
-- Si un día sin partido se cae un capítulo, se recupera en el hueco de reserva del 31 dic.
+- Si un día sin partido se cae un capítulo, se recupera en las novedades del 3 al 10 de enero (el 31 de dic y el 1 de ene no se sube nada).
 - Los capítulos no dependen de los resultados: se pueden mover de día sin reescribirlos, solo hay que actualizar el teaser del final ("mañana: X").
 
 ## Calendario (rehecho el 16 de diciembre, con el post de Copa y la previa del domingo)
@@ -35,12 +35,14 @@ Hecho: capítulo 1 (12 dic) y Lisandro Martínez (13 dic).
 | Vie 25 dic | Descanso (Navidad) | | | |
 | Sáb 26 dic | Sørloth | Salida | "¿Se va Sørloth en enero?" | Hecho (cap. 8) |
 | Dom 27 dic | Lookman ⚠️ | Salida | "¿Lookman fuera del Atleti? Esto es lo que se cuenta" | Hecho (cap. 9) |
-| Lun 28 dic | Obed Vargas | Salida | "Un joven que podría salir para liberar sueldos" | Siguiente (cap. 10) |
-| Mar 29 dic | Arnau Ortiz | Salida | "¿Cantera fuera? El Atleti mira cuatro salidas" | Pendiente |
-| Mié 30 dic | Julian Hall ⚠️ (solo si sigue vivo; Atleticostats lo marca descartado el 16 dic) o Morante ⚠️ (Betis, contrato hasta 2030, no lo vende) | Fichaje | "Otro nombre en la carpeta de Alemany" | Pendiente |
-| Jue 31 dic | Tablero final: quién entra, quién sale | Resumen | "Mi once del Atleti en febrero según los rumores" | Pendiente |
-| Vie 1 - Sáb 2 ene | Se abre el mercado (confirmar si es el 1 o el 2): estado de cada rumor | Actualización | "Hoy abre el mercado. ¿Qué sigue vivo?" | Pendiente |
+| Lun 28 dic | Obed Vargas | Salida | "Un joven que podría salir para liberar sueldos" | Hoy (cap. 10) |
+| Mar 29 dic | Arnau Ortiz | Salida | "¿Cantera fuera? El Atleti mira cuatro salidas" | Pendiente (cap. 11) |
+| Mié 30 dic | Tablero final: quién entra, quién sale | Resumen | "Mi once del Atleti en febrero según los rumores" | Pendiente (cap. 12) |
+| Jue 31 dic - Vie 1 ene | **No se sube nada** | Descanso | | |
+| Sáb 2 ene | Se abre el mercado (confirmar si es el 1 o el 2): estado de cada rumor | Actualización | "Hoy abre el mercado. ¿Qué sigue vivo?" | Pendiente |
 | Dom 3 - Sáb 10 ene | Novedades (hasta 3 huecos) | Última hora | Short rápido con el rumor que más se mueva | Reserva |
+
+Reserva (si siguen vivos y hay hueco): Julian Hall ⚠️ (Atleticostats lo marca descartado el 16 dic), José Antonio Morante ⚠️ (Betis, contrato hasta 2030, el club no lo vende) y Tagliafico ⚠️.
 
 ⚠️ significa que el rumor viene de una sola fuente o que no tengo claro el perfil del jugador. Verifícalo antes de publicar.
 
