@@ -36,7 +36,7 @@ Hecho: capítulo 1 (12 dic) y Lisandro Martínez (13 dic).
 | Sáb 26 dic | Sørloth | Salida | "¿Se va Sørloth en enero?" | Hecho (cap. 8) |
 | Dom 27 dic | Lookman ⚠️ | Salida | "¿Lookman fuera del Atleti? Esto es lo que se cuenta" | Hecho (cap. 9) |
 | Lun 28 dic | Obed Vargas | Salida | "Un joven que podría salir para liberar sueldos" | Hecho (cap. 10) |
-| Mar 29 dic | Arnau Ortiz | Salida | "¿Cantera fuera? El Atleti mira cuatro salidas" | Siguiente (cap. 11) |
+| Mar 29 dic | Arnau Ortiz | Salida | "¿Cantera fuera? El Atleti mira cuatro salidas" | Hecho (cap. 11) |
 | Mié 30 dic | Tablero final: quién entra, quién sale | Resumen | "Mi once del Atleti en febrero según los rumores" | Pendiente (cap. 12) |
 | Jue 31 dic - Vie 1 ene | **No se sube nada** | Descanso | | |
 | Sáb 2 ene | Se abre el mercado (confirmar si es el 1 o el 2): estado de cada rumor | Actualización | "Hoy abre el mercado. ¿Qué sigue vivo?" | Pendiente |
