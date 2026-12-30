@@ -20,8 +20,8 @@ GUION = [
 PAUSA = "__PAUSA__"
 AUDIO = "__AUDIO__:"   # prefijo de una frase grabada por el autor (ruta a su audio)
 INICIO = 0.15      # silencio antes de la primera frase (s)
-HUECO = 0.3        # silencio entre frases (s); el json puede cambiarlo con "hueco"
-VELOCIDAD = "+12%"  # velocidad de la voz; el json puede cambiarla con "velocidad"   # tramo sin voz (por ejemplo, la imagen del canal al final)
+HUECO = 0.25       # silencio entre frases (s); el json puede cambiarlo con "hueco"
+VELOCIDAD = "+18%"  # velocidad de la voz; el json puede cambiarla con "velocidad"   # tramo sin voz (por ejemplo, la imagen del canal al final)
 
 TONO = "__TONO:"
 # Tono de cada frase (en el json: "tono" en la frase): (velocidad extra %, tono Hz, volumen %)
