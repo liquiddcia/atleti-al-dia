@@ -1,0 +1,101 @@
+{
+  "titular": [
+    "¿VENGANZA",
+    "EN VALLECAS?"
+  ],
+  "frases": [
+    {
+      "hablado": "La última vez que el Atleti fue a Vallecas, perdió tres a cero. Y el sábado vuelve.",
+      "subtitulo": "Última vez en Vallecas: 3-0"
+    },
+    {
+      "hablado": "Pero esta vez llega con su mejor arma: vuelve Julián Álvarez, tras tres partidos fuera, y apunta a titular.",
+      "subtitulo": "Vuelve Julián, titular"
+    },
+    {
+      "hablado": "El Atleti empieza el año tercero, a trece del Barça y a cinco del Madrid. Fallar no es una opción.",
+      "subtitulo": "A 13 del Barça · a 5 del Madrid"
+    },
+    {
+      "hablado": "Enfrente, el Rayo de Beñat San José: undécimo, con veintiún puntos, y Camello como goleador, con siete.",
+      "subtitulo": "Rayo 11º · Camello, 7 goles"
+    },
+    {
+      "hablado": "La duda del Cholo, atrás: Hancko está tocado desde Vigo. Si no llega, Pubill jugaría junto a Cuti.",
+      "subtitulo": "Duda: Hancko · alternativa Pubill"
+    },
+    {
+      "hablado": "Y arriba, ¿quién acompaña a Julián? Kang-In o Jonathan David.",
+      "subtitulo": "¿Kang-In o David?"
+    },
+    {
+      "hablado": "Hjulmand es baja segura. Sørloth, Lookman y Baena están en la recta final de su recuperación.",
+      "subtitulo": "Bajas: Hjulmand · Sørloth, Lookman y Baena"
+    },
+    {
+      "hablado": "El dato que ilusiona: el Atleti lleva catorce partidos seguidos marcando.",
+      "subtitulo": "14 partidos seguidos marcando"
+    },
+    {
+      "hablado": "Sábado, a las dos de la tarde. ¿Se venga el Atleti en Vallecas? Te leo.",
+      "subtitulo": "¿Venganza en Vallecas?"
+    }
+  ],
+  "imagen": {
+    "tipo": "foto",
+    "grande": true,
+    "ruta": "videos/imagenes/previa-rayo/01_gancho.png"
+  },
+  "suscribete": "medio",
+  "hueco": 0.12,
+  "plato": {
+    "paneles": [
+      {
+        "ruta": "videos/imagenes/previa-rayo/01_gancho.png",
+        "completa": true,
+        "frases": 1
+      },
+      {
+        "ruta": "videos/imagenes/previa-rayo/02_julian.png",
+        "completa": true,
+        "frases": 1
+      },
+      {
+        "ruta": "videos/imagenes/previa-rayo/03_tabla.png",
+        "completa": true,
+        "frases": 1
+      },
+      {
+        "ruta": "videos/imagenes/previa-rayo/04_rayo.png",
+        "completa": true,
+        "frases": 1
+      },
+      {
+        "ruta": "videos/imagenes/previa-rayo/05_hancko.png",
+        "completa": true,
+        "frases": 1
+      },
+      {
+        "ruta": "videos/imagenes/previa-rayo/06_pareja.png",
+        "completa": true,
+        "frases": 1
+      },
+      {
+        "ruta": "videos/imagenes/previa-rayo/07_bajas.png",
+        "completa": true,
+        "frases": 1
+      },
+      {
+        "ruta": "videos/imagenes/previa-rayo/08_racha.png",
+        "completa": true,
+        "frases": 1
+      },
+      {
+        "ruta": "videos/imagenes/previa-rayo/09_pregunta.png",
+        "completa": true,
+        "frases": 1
+      }
+    ]
+  },
+  "portada": "videos/imagenes/previa-rayo/00_portada.jpg"
+}
