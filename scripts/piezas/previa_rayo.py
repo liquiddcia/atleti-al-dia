@@ -56,6 +56,17 @@ def portada():
     im.convert("RGB").save(OUT + "00_portada.jpg", quality=94)
 
 
+def portada_usuario():
+    """Portada que mandó el usuario (sustituye a la generada) + escudos del mismo tamaño + logo."""
+    im = Image.open(OUT + "originales/portada_usuario.png").convert("RGBA").resize((VW, VH), Image.LANCZOS)
+    for x, ruta in ((115, ATM), (965, RAY)):
+        g = Image.new("RGBA", (VW, VH), (0, 0, 0, 0)); ImageDraw.Draw(g).ellipse([x - 110, 1400, x + 110, 1620], fill=(0, 0, 0, 170))
+        im.alpha_composite(g.filter(ImageFilter.GaussianBlur(25)))
+        escc(im, ruta, x, 1510, 170, 160)
+    logo(im, 110, 40, 140)
+    im.convert("RGB").save(OUT + "00_portada.jpg", quality=94)
+
+
 def txt(clave, titulo, sub, l1, l2=None, nota=None, persona=JUL, col2=AMARILLO, sello_t=None):
     im, d = base(titulo, sub)
     if persona: jugador(im, persona, 1450, 900, ROJO)
@@ -130,5 +141,6 @@ def paneles():
 
 
 if __name__ == "__main__":
-    portada()
+    # portada()  # la generada: sustituida por la del usuario
+    portada_usuario()
     paneles()
