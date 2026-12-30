@@ -28,6 +28,8 @@ PRONUNCIACION = {
     "Philips Stadion": "Fílips Stadion",
     "Eindhoven": "Áindjofen",
     "Sorloth": "Sórlot",
+    "Sørloth": "Sórlot",
+    "SØRLOTH": "Sórlot",
     "Mauro Junior": "Mauro Yúnior",
     "Hjulmand": "Yúlmand",
     "Le Normand": "Le Normán",
