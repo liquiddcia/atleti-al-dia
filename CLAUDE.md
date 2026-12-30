@@ -20,7 +20,7 @@ Canal de YouTube/TikTok "Diario Colchonero" sobre el Atlético de Madrid. Web: d
 - Short y largo no dicen lo mismo con las mismas palabras.
 - Pronunciación: aplicar siempre `scripts/nombres.py` (Giuliano→Yuliano, etc.); añadir ahí los nombres nuevos.
 - El usuario no graba su voz.
-- Velocidad de la voz (ene 2027, el usuario: «me duermo escuchándolo»): más rápida. Por defecto `VELOCIDAD = "+18%"`, `HUECO = 0.12` y los silencios internos recortados a 0,07 s (el usuario: «las pausas siguen siendo largas») en scripts/plato/demo.py, para Shorts y largos. En los largos NO bajar la velocidad para estirar ("-2%" ya no): para llegar a 15 min, más guion (~3.000 palabras).
+- Velocidad de la voz (ene 2027, el usuario: «me duermo escuchándolo»): más rápida. Por defecto `VELOCIDAD = "+18%"`, `HUECO = 0.2` y silencios internos a 0,11 s (punto medio: con 0,25/0,15 «largas», con 0,12/0,07 «muy cortos») en scripts/plato/demo.py, para Shorts y largos. En los largos NO bajar la velocidad para estirar ("-2%" ya no): para llegar a 15 min, más guion (~3.000 palabras).
 - Voz: la de siempre, sin "tono" por frase (se probó con tonos y el usuario prefiere la de siempre). La opción "tono" existe en scripts/plato/demo.py solo si la pide.
 
 ## Shorts (según los datos de retención del canal, dic 2026)

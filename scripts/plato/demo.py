@@ -20,7 +20,7 @@ GUION = [
 PAUSA = "__PAUSA__"
 AUDIO = "__AUDIO__:"   # prefijo de una frase grabada por el autor (ruta a su audio)
 INICIO = 0.15      # silencio antes de la primera frase (s)
-HUECO = 0.12       # silencio entre frases (s); el json puede cambiarlo con "hueco"
+HUECO = 0.2        # silencio entre frases (s); el json puede cambiarlo con "hueco"
 VELOCIDAD = "+18%"  # velocidad de la voz; el json puede cambiarla con "velocidad"   # tramo sin voz (por ejemplo, la imagen del canal al final)
 
 TONO = "__TONO:"
@@ -49,7 +49,7 @@ def voz(texto, wav):
     base = int(VELOCIDAD.rstrip("%"))
     asyncio.run(edge_tts.Communicate(texto, "es-ES-AlvaroNeural", rate=f"{base + rate:+d}%", pitch=f"{pitch:+d}Hz", volume=f"{vol:+d}%").save(mp3))
     subprocess.run([FF, "-y", "-loglevel", "error", "-i", mp3, "-af",
-                    "aresample=44100,silenceremove=start_periods=1:start_threshold=-45dB:stop_periods=-1:stop_duration=0.12:stop_threshold=-45dB:stop_silence=0.07,bass=g=3:f=120,acompressor=threshold=0.1:ratio=2.5:attack=20:release=250",
+                    "aresample=44100,silenceremove=start_periods=1:start_threshold=-45dB:stop_periods=-1:stop_duration=0.12:stop_threshold=-45dB:stop_silence=0.11,bass=g=3:f=120,acompressor=threshold=0.1:ratio=2.5:attack=20:release=250",
                     "-ac", "1", "-ar", str(SR), "-sample_fmt", "s16", wav], check=True)
     with wave.open(wav) as w:
         return np.frombuffer(w.readframes(w.getnframes()), "<i2").astype(np.float32) / 32768
