@@ -104,6 +104,28 @@ def cinta(im, puntos, ancho):
     sombra = c.filter(ImageFilter.GaussianBlur(6)); im.alpha_composite(sombra); im.alpha_composite(c)
 
 
+def fuegos_reales(im, lista, semilla=7):
+    import math
+    rnd = random.Random(semilla); c = Image.new("RGBA", im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(c)
+    for cx, cy, r, col in lista:
+        blanco = tuple(min(255, v + 90) for v in col)
+        for k in range(110):
+            ang = rnd.uniform(0, 2 * math.pi); l = r * rnd.uniform(0.45, 1.0); pasos = 26
+            for j in range(pasos):
+                t = j / (pasos - 1); x = cx + l * t * math.cos(ang); y = cy + l * t * math.sin(ang) + 0.22 * r * t * t
+                a = int(255 * t ** 1.6); s2 = 0.6 + 1.8 * t
+                d.ellipse([x - s2, y - s2, x + s2, y + s2], fill=(blanco if t > 0.85 else col) + (a,))
+            if rnd.random() < 0.5:   # chispas que caen
+                x = cx + l * math.cos(ang); y = cy + l * math.sin(ang) + 0.22 * r
+                for j in range(6): d.ellipse([x - 1.5, y + j * 9 - 1.5, x + 1.5, y + j * 9 + 1.5], fill=col + (int(200 * (1 - j / 6)),))
+        d.ellipse([cx - 10, cy - 10, cx + 10, cy + 10], fill=(255, 250, 230, 255))
+    glow = c.filter(ImageFilter.GaussianBlur(12)); im.alpha_composite(glow); im.alpha_composite(glow); im.alpha_composite(c)
+    d = ImageDraw.Draw(im)
+    for _ in range(220):   # purpurina
+        x, y = rnd.randint(0, im.width), rnd.randint(0, im.height); s2 = rnd.choice((1, 1, 2, 2, 3))
+        d.ellipse([x - s2, y - s2, x + s2, y + s2], fill=(255, 225, 150, rnd.randint(120, 255)))
+
+
 def estilo_estado():
     """Versión 1080x1350 al estilo del estado que mandó el usuario: escudo grande, estadio, fuegos y texto dorado."""
     import math
@@ -117,33 +139,22 @@ def estilo_estado():
         if y < 380: a = int(210 * (1 - y / 380)); d.line([(0, y), (W2, y)], fill=(10, 14, 40, a))
         if y > 700: a = int(235 * min(1, (y - 700) / 300)); d.line([(0, y), (W2, y)], fill=(95, 10, 22, a))
     im.alpha_composite(v)
-    # fuegos
-    random.seed(1); c = Image.new("RGBA", im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(c)
-    for cx, cy, r, col in ((330, 180, 120, (255, 90, 90)), (760, 150, 150, (255, 120, 120)), (560, 90, 90, (255, 215, 120)), (930, 330, 110, (255, 200, 110)), (160, 420, 90, (255, 215, 140)), (860, 560, 80, (255, 100, 100))):
-        for k in range(60):
-            ang = 2 * math.pi * k / 60; l = r * random.uniform(0.55, 1)
-            d.line([(cx + .2 * l * math.cos(ang), cy + .2 * l * math.sin(ang)), (cx + l * math.cos(ang), cy + l * math.sin(ang))], fill=col + (170,), width=2)
-            d.ellipse([cx + l * math.cos(ang) - 3, cy + l * math.sin(ang) - 3, cx + l * math.cos(ang) + 3, cy + l * math.sin(ang) + 3], fill=col + (255,))
-    for _ in range(260):
-        x, y = random.randint(0, W2), random.randint(0, H2); s2 = random.randint(1, 4)
-        d.ellipse([x - s2, y - s2, x + s2, y + s2], fill=(255, 225, 150, random.randint(110, 255)))
-    for _ in range(40):   # confeti dorado
-        x, y = random.randint(0, W2), random.randint(0, H2); a = random.uniform(0, math.pi)
-        d.polygon([(x + 14 * math.cos(a) - 5 * math.sin(a), y + 14 * math.sin(a) + 5 * math.cos(a)), (x - 14 * math.cos(a) - 5 * math.sin(a), y - 14 * math.sin(a) + 5 * math.cos(a)),
-                   (x - 14 * math.cos(a) + 5 * math.sin(a), y - 14 * math.sin(a) - 5 * math.cos(a)), (x + 14 * math.cos(a) + 5 * math.sin(a), y + 14 * math.sin(a) - 5 * math.cos(a))], fill=(230, 190, 90, 230))
-    im.alpha_composite(c.filter(ImageFilter.GaussianBlur(5))); im.alpha_composite(c)
+    # fuegos artificiales con estela, caída y brillo
+    fuegos_reales(im, [(300, 170, 150, (255, 80, 70)), (790, 130, 170, (255, 70, 60)), (560, 70, 110, (255, 205, 110)),
+                       (960, 360, 120, (255, 200, 110)), (130, 430, 110, (255, 215, 150)), (900, 640, 90, (255, 90, 80)), (170, 700, 80, (255, 200, 120))])
     # cintas rojiblancas en las esquinas
     cinta(im, [(560, -20), (700, 30), (820, 20), (930, 90), (1000, 200), (1100, 240)], 44)
     cinta(im, [(-20, 60), (60, 20), (160, -20)], 44)
     cinta(im, [(-30, 1080), (40, 1150), (30, 1250), (90, 1370)], 44)
     cinta(im, [(1110, 1050), (1040, 1130), (1060, 1230), (990, 1370)], 44)
-    # escudo grande con halo dorado
-    e = Image.open(ATM).convert("RGBA"); hh = 520; e = e.resize((round(e.width * hh / e.height), hh), Image.LANCZOS)
-    halo = Image.new("RGBA", im.size, (0, 0, 0, 0)); a = e.split()[3]
-    halo.paste((255, 190, 70, 255), (540 - e.width // 2, 400 - hh // 2), a.filter(ImageFilter.MaxFilter(25)))
-    im.alpha_composite(halo.filter(ImageFilter.GaussianBlur(28)))
-    borde_oro = Image.new("RGBA", im.size, (0, 0, 0, 0)); borde_oro.paste((225, 180, 85, 255), (540 - e.width // 2, 400 - hh // 2), a.filter(ImageFilter.MaxFilter(13)))
-    im.alpha_composite(borde_oro); im.alpha_composite(e, (540 - e.width // 2, 400 - hh // 2))
+    # escudo en relieve con borde dorado (recortado de la referencia del usuario)
+    e = Image.open(OUT + "originales/escudo_relieve.png").convert("RGBA")
+    e.putalpha(e.split()[3].filter(ImageFilter.MinFilter(7)))
+    hh = 560; e = e.resize((round(e.width * hh / e.height), hh), Image.LANCZOS); x0, y0 = 540 - e.width // 2, 410 - hh // 2
+    halo = Image.new("RGBA", im.size, (0, 0, 0, 0)); halo.paste((255, 185, 70, 255), (x0, y0), e.split()[3].filter(ImageFilter.MaxFilter(31)))
+    im.alpha_composite(halo.filter(ImageFilter.GaussianBlur(34)))
+    sombra = Image.new("RGBA", im.size, (0, 0, 0, 0)); sombra.paste((0, 0, 0, 170), (x0 + 10, y0 + 18), e.split()[3])
+    im.alpha_composite(sombra.filter(ImageFilter.GaussianBlur(14))); im.alpha_composite(e, (x0, y0))
     # logo del canal (el oso) arriba a la izquierda, en medallón dorado
     lado = 230; l = Image.open(R + "entregas/logo-diario-colchonero-1080.jpg").convert("RGBA").resize((lado, lado), Image.LANCZOS)
     m = Image.new("L", (lado, lado), 0); ImageDraw.Draw(m).ellipse([0, 0, lado - 1, lado - 1], fill=255)
