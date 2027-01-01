@@ -1,0 +1,119 @@
+{
+  "titular": [
+    "4 GOLES",
+    "EN 24 MINUTOS"
+  ],
+  "frases": [
+    {
+      "hablado": "Cuatro goles en veinticuatro minutos. Arnau Ortiz destroza al Arosa y el Atleti gana cero a cinco.",
+      "subtitulo": "4 goles en 24 minutos: Arosa 0-5 Atleti"
+    },
+    {
+      "hablado": "Y eran sus primeros goles con el primer equipo.",
+      "subtitulo": "Sus primeros goles con el primer equipo"
+    },
+    {
+      "hablado": "Al descanso, solo uno a cero, con un cabezazo del Cuti tras un córner de Kang-In.",
+      "subtitulo": "Descanso 0-1: cabezazo del Cuti"
+    },
+    {
+      "hablado": "En la segunda parte apareció Arnau. Minuto cincuenta y seis: regate al portero y a puerta vacía.",
+      "subtitulo": "56' Arnau, a puerta vacía"
+    },
+    {
+      "hablado": "En el sesenta, el doblete. En el setenta y cuatro, un zurdazo a la escuadra.",
+      "subtitulo": "60' doblete · 74' a la escuadra"
+    },
+    {
+      "hablado": "Y en el ochenta, el cuarto, casi calcado, por el palo corto.",
+      "subtitulo": "80' El cuarto, por el palo corto"
+    },
+    {
+      "hablado": "Cuatro goles, con cuatro asistentes distintos.",
+      "subtitulo": "4 goles, 4 asistentes distintos"
+    },
+    {
+      "hablado": "Nota de nueve con siete. Y el curso pasado, en el filial, hizo veintitrés goles.",
+      "subtitulo": "Nota 9,7 · 23 goles en el filial"
+    },
+    {
+      "hablado": "La mala noticia: Hjulmand se retiró con molestias en el muslo en el cincuenta y tres.",
+      "subtitulo": "53' Hjulmand, lesionado"
+    },
+    {
+      "hablado": "Se acaba la racha de cuatro sin ganar, y el Atleti pasa a octavos.",
+      "subtitulo": "Fin de la racha: a octavos"
+    },
+    {
+      "hablado": "¿Tiene que jugar más Arnau en Liga? Te leo.",
+      "subtitulo": "¿Más minutos para Arnau en Liga?"
+    }
+  ],
+  "imagen": {
+    "tipo": "foto",
+    "grande": true,
+    "ruta": "videos/imagenes/post-arosa/01_gancho.png"
+  },
+  "suscribete": "medio",
+  "hueco": 0.12,
+  "plato": {
+    "paneles": [
+      {
+        "ruta": "videos/imagenes/post-arosa/01_gancho.png",
+        "completa": true,
+        "frases": 1
+      },
+      {
+        "ruta": "videos/imagenes/post-arosa/02_estreno.png",
+        "completa": true,
+        "frases": 1
+      },
+      {
+        "ruta": "videos/imagenes/post-arosa/03_descanso.png",
+        "completa": true,
+        "frases": 1
+      },
+      {
+        "ruta": "videos/imagenes/post-arosa/04_gol56.png",
+        "completa": true,
+        "frases": 1
+      },
+      {
+        "ruta": "videos/imagenes/post-arosa/05_triplete.png",
+        "completa": true,
+        "frases": 1
+      },
+      {
+        "ruta": "videos/imagenes/post-arosa/06_poker.png",
+        "completa": true,
+        "frases": 1
+      },
+      {
+        "ruta": "videos/imagenes/post-arosa/07_asistentes.png",
+        "completa": true,
+        "frases": 1
+      },
+      {
+        "ruta": "videos/imagenes/post-arosa/08_nota.png",
+        "completa": true,
+        "frases": 1
+      },
+      {
+        "ruta": "videos/imagenes/post-arosa/09_hjulmand.png",
+        "completa": true,
+        "frases": 1
+      },
+      {
+        "ruta": "videos/imagenes/post-arosa/10_racha.png",
+        "completa": true,
+        "frases": 1
+      },
+      {
+        "ruta": "videos/imagenes/post-arosa/11_pregunta.png",
+        "completa": true,
+        "frases": 1
+      }
+    ]
+  },
+  "portada": "videos/imagenes/post-arosa/00_portada.jpg"
+}

@@ -1,0 +1,30 @@
+{
+  "titular": ["TAMPOCO", "JULIÁN"],
+  "frases": [
+    {"hablado": "Sin Baena, sin Lookman, sin Sorloth… y ahora, tampoco Julián.", "subtitulo": "Sin Baena, Lookman, Sørloth… ni Julián"},
+    {"hablado": "Lo confirmó Simeone: Julián arrastra un golpe del partido contra el Elche, se resintió el otro día, y no estará hoy contra el Valencia.", "subtitulo": "Julián, baja: golpe ante el Elche"},
+    {"hablado": "Son cuatro atacantes fuera de golpe.", "subtitulo": "4 atacantes fuera"},
+    {"hablado": "¿Y quién juega? El Cholo da una pista: «Tendremos a Arnau, que podrá aprovechar la oportunidad».", "subtitulo": "«Arnau podrá aprovechar la oportunidad»"},
+    {"hablado": "Y Domènech estará en el banquillo.", "subtitulo": "Domènech, al banquillo"},
+    {"hablado": "El plan, tres centrocampistas: «Cuando tienes tres medios estás más cubierto, pero tienes menos delanteros».", "subtitulo": "«Con tres medios estás más cubierto»"},
+    {"hablado": "Sobre Baena: «Todos los equipos sufren cuando se lesionan sus futbolistas importantes. A todos les pasa».", "subtitulo": "«A todos los equipos les pasa»"},
+    {"hablado": "Y sobre su ánimo, tras dos derrotas y un empate: «¿Tendría que estar mal? Tengo salud, tengo una familia que me acompaña».", "subtitulo": "«¿Tendría que estar mal? Tengo salud»"},
+    {"hablado": "Hoy a las dos, contra el Valencia. ¿Puede Arnau ser el héroe? Te leo en comentarios.", "subtitulo": "¿Puede Arnau ser el héroe?"}
+  ],
+  "imagen": {"tipo": "foto", "grande": true, "ruta": "videos/imagenes/rueda-valencia/01_cuatro.png"},
+  "suscribete": "medio",
+  "hueco": 0.12,
+  "plato": {
+    "paneles": [
+      {"ruta": "videos/imagenes/rueda-valencia/01_cuatro.png", "completa": true, "frases": 1},
+      {"ruta": "videos/imagenes/rueda-valencia/02_julian.png", "completa": true, "frases": 1},
+      {"ruta": "videos/imagenes/rueda-valencia/01_cuatro.png", "completa": true, "frases": 1},
+      {"ruta": "videos/imagenes/rueda-valencia/03_arnau.png", "completa": true, "frases": 2},
+      {"ruta": "videos/imagenes/rueda-valencia/04_medios.png", "completa": true, "frases": 1},
+      {"ruta": "videos/imagenes/rueda-valencia/05_baena.png", "completa": true, "frases": 1},
+      {"ruta": "videos/imagenes/rueda-valencia/06_animo.png", "completa": true, "frases": 1},
+      {"ruta": "videos/imagenes/rueda-valencia/07_pregunta.png", "completa": true, "frases": 1}
+    ]
+  },
+  "portada": "videos/imagenes/rueda-valencia/00_portada.jpg"
+}

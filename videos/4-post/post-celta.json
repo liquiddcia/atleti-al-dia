@@ -1,0 +1,110 @@
+{
+  "titular": [
+    "«CERO",
+    "TRANQUILIDAD»"
+  ],
+  "frases": [
+    {
+      "hablado": "Gana el Atleti, y Simeone dice esto: «Cero. Esta victoria no me da ninguna tranquilidad».",
+      "subtitulo": "«Cero tranquilidad»: Simeone tras ganar"
+    },
+    {
+      "hablado": "Cero a dos en Balaídos, y se acaba la racha de tres partidos de Liga sin ganar.",
+      "subtitulo": "Celta 0-2 Atleti · Fin de la racha"
+    },
+    {
+      "hablado": "Sin Julián, que lo intentó toda la semana con infiltraciones. Arnau Ortiz, titular arriba.",
+      "subtitulo": "Sin Julián · Arnau, titular"
+    },
+    {
+      "hablado": "En el descuento, Llorente caza un balón suelto y la mete de volea desde fuera del área.",
+      "subtitulo": "45+' Llorente, de volea"
+    },
+    {
+      "hablado": "Con el cero a uno, Oblak saca una falta con una mano de las suyas.",
+      "subtitulo": "Oblak salva el empate"
+    },
+    {
+      "hablado": "Y a seis minutos del final, Hancko, solo en el segundo palo: cero a dos.",
+      "subtitulo": "84' Hancko: 0-2"
+    },
+    {
+      "hablado": "¿Por qué David y Kang-In empezaron en el banquillo? El Cholo dice que para tener delanteros de recambio.",
+      "subtitulo": "¿Por qué David y Kang-In, suplentes?"
+    },
+    {
+      "hablado": "Elogios para Barrios, «a un nivel superior», y para Arnau: «sigue en crecimiento».",
+      "subtitulo": "Barrios y Arnau, elogiados"
+    },
+    {
+      "hablado": "El Atleti se va a Navidad en la tercera plaza.",
+      "subtitulo": "A Navidad, terceros"
+    },
+    {
+      "hablado": "¿Tiene razón el Cholo, o hay motivos para estar tranquilos? Te leo.",
+      "subtitulo": "¿Tiene razón el Cholo?"
+    }
+  ],
+  "imagen": {
+    "tipo": "foto",
+    "grande": true,
+    "ruta": "videos/imagenes/post-celta/01_gancho.png"
+  },
+  "suscribete": "medio",
+  "hueco": 0.12,
+  "plato": {
+    "paneles": [
+      {
+        "ruta": "videos/imagenes/post-celta/01_gancho.png",
+        "completa": true,
+        "frases": 1
+      },
+      {
+        "ruta": "videos/imagenes/post-celta/02_racha.png",
+        "completa": true,
+        "frases": 1
+      },
+      {
+        "ruta": "videos/imagenes/post-celta/03_julian.png",
+        "completa": true,
+        "frases": 1
+      },
+      {
+        "ruta": "videos/imagenes/post-celta/04_llorente.png",
+        "completa": true,
+        "frases": 1
+      },
+      {
+        "ruta": "videos/imagenes/post-celta/05_oblak.png",
+        "completa": true,
+        "frases": 1
+      },
+      {
+        "ruta": "videos/imagenes/post-celta/06_hancko.png",
+        "completa": true,
+        "frases": 1
+      },
+      {
+        "ruta": "videos/imagenes/post-celta/07_david.png",
+        "completa": true,
+        "frases": 1
+      },
+      {
+        "ruta": "videos/imagenes/post-celta/08_elogios.png",
+        "completa": true,
+        "frases": 1
+      },
+      {
+        "ruta": "videos/imagenes/post-celta/09_tercero.png",
+        "completa": true,
+        "frases": 1
+      },
+      {
+        "ruta": "videos/imagenes/post-celta/10_pregunta.png",
+        "completa": true,
+        "frases": 1
+      }
+    ]
+  },
+  "portada": "videos/imagenes/post-celta/00_portada.jpg"
+}

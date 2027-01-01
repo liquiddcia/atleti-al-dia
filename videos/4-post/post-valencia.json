@@ -1,0 +1,110 @@
+{
+  "titular": [
+    "A 13",
+    "DEL BARÇA"
+  ],
+  "frases": [
+    {
+      "hablado": "A trece puntos del Barça. El Atleti vuelve a fallar en casa: dos a dos contra el Valencia.",
+      "subtitulo": "A 13 del Barça: 2-2 en casa"
+    },
+    {
+      "hablado": "Tercer partido seguido sin ganar, y el Metropolitano terminó pitando.",
+      "subtitulo": "3 sin ganar y pitos en el Metropolitano"
+    },
+    {
+      "hablado": "El susto llegó pronto: gol anulado a Danjuma en el minuto seis, por fuera de juego.",
+      "subtitulo": "6' Gol anulado a Danjuma"
+    },
+    {
+      "hablado": "Y en el dieciocho, Copete la mete en su propia portería.",
+      "subtitulo": "18' Autogol de Copete"
+    },
+    {
+      "hablado": "En el veintinueve, en una falta a favor, Llorente y Koke no se entienden y Sadiq se va solo desde su campo.",
+      "subtitulo": "29' Sadiq, solo desde su campo"
+    },
+    {
+      "hablado": "Grimaldo responde de falta directa, con desvío en la barrera. El mejor del partido.",
+      "subtitulo": "34' Grimaldo, de falta"
+    },
+    {
+      "hablado": "Y antes del descanso, nadie despeja y Danjuma la clava en la escuadra. Tres goles en dos partidos.",
+      "subtitulo": "44' Danjuma, a la escuadra"
+    },
+    {
+      "hablado": "Segunda parte: sesenta y tres por ciento de posesión, doce tiros… y solo dos a puerta.",
+      "subtitulo": "63% de posesión, solo 2 tiros a puerta"
+    },
+    {
+      "hablado": "Al final, roja a Hugo Duro… y ni con uno más llegó el tercero.",
+      "subtitulo": "87' Roja a Hugo Duro"
+    },
+    {
+      "hablado": "El problema está en casa. ¿Qué tiene que cambiar el Cholo?",
+      "subtitulo": "¿Qué tiene que cambiar el Cholo?"
+    }
+  ],
+  "imagen": {
+    "tipo": "foto",
+    "grande": true,
+    "ruta": "videos/imagenes/post-valencia/01_marcador.png"
+  },
+  "suscribete": "medio",
+  "hueco": 0.12,
+  "plato": {
+    "paneles": [
+      {
+        "ruta": "videos/imagenes/post-valencia/01_marcador.png",
+        "completa": true,
+        "frases": 1
+      },
+      {
+        "ruta": "videos/imagenes/post-valencia/02_pitos.png",
+        "completa": true,
+        "frases": 1
+      },
+      {
+        "ruta": "videos/imagenes/post-valencia/03a_anulado.png",
+        "completa": true,
+        "frases": 1
+      },
+      {
+        "ruta": "videos/imagenes/post-valencia/03_autogol.png",
+        "completa": true,
+        "frases": 1
+      },
+      {
+        "ruta": "videos/imagenes/post-valencia/04_sadiq.png",
+        "completa": true,
+        "frases": 1
+      },
+      {
+        "ruta": "videos/imagenes/post-valencia/05_grimaldo.png",
+        "completa": true,
+        "frases": 1
+      },
+      {
+        "ruta": "videos/imagenes/post-valencia/06_danjuma.png",
+        "completa": true,
+        "frases": 1
+      },
+      {
+        "ruta": "videos/imagenes/post-valencia/07_stats.png",
+        "completa": true,
+        "frases": 1
+      },
+      {
+        "ruta": "videos/imagenes/post-valencia/08_roja.png",
+        "completa": true,
+        "frases": 1
+      },
+      {
+        "ruta": "videos/imagenes/post-valencia/09_pregunta.png",
+        "completa": true,
+        "frases": 1
+      }
+    ]
+  },
+  "portada": "videos/imagenes/post-valencia/00_portada.jpg"
+}

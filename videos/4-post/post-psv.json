@@ -1,0 +1,105 @@
+{
+  "titular": [
+    "A UN PUNTO",
+    "DEL ABISMO"
+  ],
+  "frases": [
+    {
+      "hablado": "Empate en el ochenta y cinco, y el Atleti se queda a un punto de la eliminación.",
+      "subtitulo": "Empate en el 85' y el Atleti, a un punto de la eliminación"
+    },
+    {
+      "hablado": "Kovar se lleva por delante a Baena, y el VAR pita penalti.",
+      "subtitulo": "Kovar se lleva a Baena y el VAR pita penalti"
+    },
+    {
+      "hablado": "Grimaldo la pone por el centro, con Kovar tirado a su derecha. Cero a uno.",
+      "subtitulo": "Grimaldo, por el centro: 0-1"
+    },
+    {
+      "hablado": "Mala noticia: Baena se retira lesionado en el treinta y dos.",
+      "subtitulo": "Baena se retira lesionado en el 32'"
+    },
+    {
+      "hablado": "Barrios regatea al portero, pero Yarek saca el segundo sobre la línea.",
+      "subtitulo": "Yarek saca el segundo sobre la línea"
+    },
+    {
+      "hablado": "Quince tiros, cinco a puerta y dos ocasiones claras falladas. El Atleti no lo mata.",
+      "subtitulo": "15 tiros, 5 a puerta… y no lo mata"
+    },
+    {
+      "hablado": "Y lo paga: centro de Dest, cabezazo de Lammers, paradón de Oblak… y Pepi la pica en el rechace.",
+      "subtitulo": "Dest, Lammers, paradón de Oblak… y Pepi"
+    },
+    {
+      "hablado": "Y encima, el árbitro manda a Hjulmand a la banda con Cardoso ya fuera. El Atleti, con diez.",
+      "subtitulo": "El árbitro deja al Atleti con diez en el 88'"
+    },
+    {
+      "hablado": "El Atleti es decimonoveno con ocho puntos. El vigésimo quinto, que hoy estaría eliminado, tiene siete.",
+      "subtitulo": "19.º con 8 puntos; el 25.º tiene 7"
+    },
+    {
+      "hablado": "¿Faltó matar el partido, o nos lo quitó el árbitro? Te leo en comentarios.",
+      "subtitulo": "¿Faltó matar el partido o fue el árbitro?"
+    }
+  ],
+  "imagen": {
+    "tipo": "foto",
+    "grande": true,
+    "ruta": "videos/imagenes/post-psv/01_resultado.png"
+  },
+  "suscribete": "medio",
+  "hueco": 0.12,
+  "plato": {
+    "paneles": [
+      {
+        "ruta": "videos/imagenes/post-psv/01_resultado.png",
+        "completa": true,
+        "frases": 1
+      },
+      {
+        "anim": "penalti_gol",
+        "completa": true,
+        "frases": 2
+      },
+      {
+        "ruta": "videos/imagenes/post-psv/03_baena.png",
+        "completa": true,
+        "frases": 1
+      },
+      {
+        "anim": "linea_yarek",
+        "completa": true,
+        "frases": 1
+      },
+      {
+        "ruta": "videos/imagenes/post-psv/05_stats.png",
+        "completa": true,
+        "frases": 1
+      },
+      {
+        "anim": "gol_pepi",
+        "completa": true,
+        "frases": 1
+      },
+      {
+        "ruta": "videos/imagenes/post-psv/07_diez.png",
+        "completa": true,
+        "frases": 1
+      },
+      {
+        "ruta": "videos/imagenes/post-psv/08_tabla.png",
+        "completa": true,
+        "frases": 1
+      },
+      {
+        "ruta": "videos/imagenes/post-psv/09_pregunta.png",
+        "completa": true,
+        "frases": 1
+      }
+    ]
+  },
+  "portada": "videos/imagenes/post-psv/00_portada.jpg"
+}

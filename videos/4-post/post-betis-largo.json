@@ -1,0 +1,160 @@
+{
+ "titular": [
+  "5-6",
+  "NOCHE DE LOCOS"
+ ],
+ "frases": [
+  {
+   "hablado": "Hay derrotas que duelen, y luego está lo de esta noche en el Metropolitano. Atlético cinco, Betis seis, en un partido que nadie va a olvidar.",
+   "subtitulo": ""
+  },
+  {
+   "hablado": "Jornada quince de LaLiga. Simeone salió con Kang-In Lee y Jonathan David arriba, y con Dani Martínez en el lateral izquierdo.",
+   "subtitulo": ""
+  },
+  {
+   "hablado": "Vamos con los números. El Atleti tuvo el balón: sesenta y uno por ciento de posesión y veintiocho toques en el área rival, el doble que el Betis.",
+   "subtitulo": ""
+  },
+  {
+   "hablado": "Pero los verdiblancos fueron más certeros: nueve remates entre los tres palos, por siete del Atleti. Y robaron casi el doble de balones: veintitrés intercepciones por doce.",
+   "subtitulo": ""
+  },
+  {
+   "hablado": "El partido arrancó de cara. En el minuto seis, Pubill conectó una volea preciosa a la salida de un córner. Y en el treinta y uno, Giuliano remató a media volea un balón que le bajó Jonathan David.",
+   "subtitulo": ""
+  },
+  {
+   "hablado": "Antes del descanso, Isco ajustó un disparo desde el borde del área, y a Kang-In Lee le anularon una chilena por fuera de juego.",
+   "subtitulo": ""
+  },
+  {
+   "hablado": "Tras el descanso llegó el apagón. A los diecisiete segundos, Abde se quedó solo ante Oblak. En el cincuenta y uno, el Cucho. Y en el cincuenta y cinco, Deossa desde veinticinco metros.",
+   "subtitulo": ""
+  },
+  {
+   "hablado": "Del dos a cero al dos a cuatro en apenas dieciséis minutos. Un golpe durísimo para un equipo que presume de defensa.",
+   "subtitulo": ""
+  },
+  {
+   "hablado": "Entonces el Cholo movió el banquillo con un triple cambio en el cincuenta y seis: Koke, Julián y Mendoza.",
+   "subtitulo": ""
+  },
+  {
+   "hablado": "Y funcionó: Baena recortó a pase de Giuliano y, tres minutos después, Julián le dejó el empate en bandeja a Jonathan David.",
+   "subtitulo": ""
+  },
+  {
+   "hablado": "En el ochenta y uno, Bartra derribó a David. Valles le paró el penalti a Grimaldo, pero se repitió por invasión del área y esta vez no perdonó. Cinco a cuatro.",
+   "subtitulo": ""
+  },
+  {
+   "hablado": "Parecía hecho. Pero a cinco minutos del final, Ceballos filtró un pase para Parrott, que firmó el cinco a cinco.",
+   "subtitulo": ""
+  },
+  {
+   "hablado": "Y con nueve minutos de añadido, en el noventa y nueve, un córner del Atleti acabó en contra del Betis y en el segundo gol de Abde.",
+   "subtitulo": ""
+  },
+  {
+   "hablado": "Abde lo contaba así: no podía más, pero tenía que dar esa carrera. Y añadía que ganar aquí, metiendo seis goles, es una locura.",
+   "subtitulo": ""
+  },
+  {
+   "hablado": "En el lado rojiblanco, Koke no escondía el enfado: lo tenían dos veces ganado.",
+   "subtitulo": ""
+  },
+  {
+   "hablado": "Y fue claro: no puede volver a pasar que les den la vuelta otra vez, y menos en casa.",
+   "subtitulo": ""
+  },
+  {
+   "hablado": "Los datos de la noche son negros. Es la primera vez que el Betis gana dos visitas seguidas al Atleti en Liga.",
+   "subtitulo": ""
+  },
+  {
+   "hablado": "Además, son dos derrotas ligueras seguidas, Barça y Betis, y seis goles encajados en casa.",
+   "subtitulo": ""
+  },
+  {
+   "hablado": "La tabla: Barça cuarenta y cinco, Madrid treinta y siete y el Atleti treinta y cuatro. El Betis se pone a cuatro, con un partido menos.",
+   "subtitulo": ""
+  },
+  {
+   "hablado": "¿Se ha perdido la identidad defensiva del Cholo? Dime sí o no en comentarios. Esto es Diario Colchonero.",
+   "subtitulo": ""
+  }
+ ],
+ "imagen": {
+  "tipo": "foto",
+  "grande": true,
+  "ruta": "videos/imagenes/post-betis/01_ficha.png"
+ },
+ "suscribete": "medio",
+ "hueco": 0.12,
+ "plato": {
+  "paneles": [
+   {
+    "ruta": "videos/imagenes/post-betis/01_ficha.png",
+    "completa": true,
+    "frases": 2
+   },
+   {
+    "ruta": "videos/imagenes/post-betis/09_numeros.png",
+    "completa": true,
+    "frases": 2
+   },
+   {
+    "ruta": "videos/imagenes/post-betis/02_goles.png",
+    "completa": true,
+    "frases": 2
+   },
+   {
+    "ruta": "videos/imagenes/post-betis/03_montana.png",
+    "completa": true,
+    "frases": 2
+   },
+   {
+    "ruta": "videos/imagenes/post-betis/10_cambios.png",
+    "completa": true,
+    "frases": 2
+   },
+   {
+    "ruta": "videos/imagenes/post-betis/04_grimaldo.png",
+    "completa": true,
+    "frases": 1
+   },
+   {
+    "ruta": "videos/imagenes/post-betis/05_abde.png",
+    "completa": true,
+    "frases": 2
+   },
+   {
+    "ruta": "videos/imagenes/post-betis/12_abde_habla.png",
+    "completa": true,
+    "frases": 1
+   },
+   {
+    "ruta": "videos/imagenes/post-betis/07_koke.png",
+    "completa": true,
+    "frases": 2
+   },
+   {
+    "ruta": "videos/imagenes/post-betis/11_negra.png",
+    "completa": true,
+    "frases": 2
+   },
+   {
+    "ruta": "videos/imagenes/post-betis/06_tabla.png",
+    "completa": true,
+    "frases": 1
+   },
+   {
+    "ruta": "videos/imagenes/post-betis/13_opinion.png",
+    "completa": true,
+    "frases": 1
+   }
+  ]
+ },
+ "portada_horizontal": "videos/imagenes/post-betis/00_portada_horizontal.jpg"
+}
