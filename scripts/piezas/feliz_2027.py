@@ -50,3 +50,21 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+def con_oso_esmoquin():
+    """Versión con el oso de esmoquin que generó el usuario."""
+    im = Image.open(OUT + "originales/oso_esmoquin.png").convert("RGBA").resize((W, H), Image.LANCZOS)
+    g = Image.new("RGBA", im.size, (0, 0, 0, 0)); dg = ImageDraw.Draw(g)
+    dg.ellipse([20, 330, 560, 760], fill=(0, 0, 0, 150)); dg.ellipse([1370, 330, 1900, 760], fill=(0, 0, 0, 150))
+    dg.rectangle([0, 950, W, H], fill=(150, 10, 25, 210))
+    im.alpha_composite(g.filter(ImageFilter.GaussianBlur(30)))
+    d = ImageDraw.Draw(im)
+    borde(d, (290, 470), "¡FELIZ", F(130), BLANCO, 14); borde(d, (290, 620), "AÑO", F(130), BLANCO, 14)
+    borde(d, (1635, 545), "2027!", F(170), AMARILLO, 16)
+    borde(d, (960, 1015), "DIARIO COLCHONERO  ·  ¡AÚPA ATLETI!", F(64), BLANCO, 10)
+    im.convert("RGB").save(OUT + "feliz_2027_oso_esmoquin.jpg", quality=94)
+
+
+if __name__ == "__main__":
+    con_oso_esmoquin()
